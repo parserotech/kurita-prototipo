@@ -6,47 +6,57 @@
 <title>Clínica Odonto Kurita — Painel de gestão (protótipo Parsero)</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F6F7F9;font-family:Inter,system-ui,sans-serif;color:#101828}
+body{margin:0;background:#F7F7F7;font-family:Barlow,system-ui,sans-serif;color:#141414}
 button{font-family:inherit;cursor:pointer}
-h1{margin:0;font-size:24px}h2{margin:0 0 12px;font-size:16px}h3{margin:0 0 8px;font-size:15px}
-p.sub{margin:-8px 0 12px;font-size:13px;color:#475467}
+h1,h2,h3,.k-v,.ttl{font-family:Mulish,Barlow,sans-serif}h1{margin:0;font-size:28px;font-weight:800;color:#7A5F2F}h2{margin:0 0 12px;font-size:17px;font-weight:800;color:#141414}h3{margin:0 0 8px;font-size:15px;font-weight:800}
+p.sub{margin:-8px 0 12px;font-size:13px;color:#595959}
 table{border-collapse:collapse;width:100%}
-th{text-align:left;font-size:12px;font-weight:600;color:#475467;padding:10px 12px;border-bottom:1px solid #E4E7EC;white-space:nowrap}
-td{font-size:14px;padding:12px;border-bottom:1px solid #F2F4F7;white-space:nowrap}
+th{text-align:left;font-size:12px;font-weight:600;color:#595959;padding:10px 12px;border-bottom:1px solid #E5E5E5;white-space:nowrap}
+td{font-size:14px;padding:12px;border-bottom:1px solid #F1EEE8;white-space:nowrap}
 .wrap{display:flex;flex-wrap:wrap;gap:24px;padding:24px;max-width:1440px;margin:0 auto}
-header{background:#fff;border-bottom:1px solid #E4E7EC;padding:16px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.logo{width:36px;height:36px;border-radius:10px;background:#0F766E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px;background:#ECFDF3;color:#067647;border:1px solid #ABEFC6}
+header{background:#fff;border-bottom:1px solid #E5E5E5;padding:16px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.logo{height:48px;width:auto;display:block}.sep{width:1px;height:36px;background:#E5E5E5}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 10px;border-radius:2px;background:#F7F7F7;color:#595959;border:1px solid #E5E5E5}
 .chip i{width:6px;height:6px;border-radius:50%;background:#17B26A}
-select{font-family:inherit;font-size:14px;padding:8px 10px;border:1px solid #D0D5DD;border-radius:8px;background:#fff;min-height:40px}
-.banner{background:#FFFAEB;color:#93370D;font-size:13px;padding:8px 24px;border-bottom:1px solid #FEDF89}
+select{font-family:inherit;font-size:14px;padding:8px 10px;border:1px solid #D0D0D0;border-radius:0;background:#fff;min-height:40px}
+.banner{background:#F6F1E7;color:#6B5226;font-size:13px;padding:8px 24px;border-bottom:1px solid #E8DCC4}
 nav{flex:1 1 200px;max-width:240px;display:flex;flex-direction:column;gap:4px}
-nav button{text-align:left;border:0;border-radius:8px;padding:12px 14px;min-height:44px;font-size:14px;font-weight:600;background:transparent;color:#344054}
-nav button.on{background:#E6F4F1;color:#0F766E}
+nav button{text-align:left;border:0;border-radius:0;padding:12px 14px;min-height:44px;font-size:14px;font-weight:600;background:transparent;color:#3D3D3D}
+nav button.on{background:#fff;color:#7A5F2F;box-shadow:inset 3px 0 0 #99783F}
 main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-.box{background:#fff;border:1px solid #E4E7EC;border-radius:12px;padding:20px}
+.box{background:#fff;border:1px solid #E5E5E5;border-radius:2px;padding:20px}
 .row{display:flex;flex-wrap:wrap;gap:16px}
-.card{font:inherit;color:inherit;text-align:left;width:100%;background:#fff;border:1px solid #E4E7EC;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:#0F766E;box-shadow:0 2px 8px rgba(16,24,40,.08)}
-.card.flat{border-color:transparent;padding:6px;flex-direction:row;align-items:center;gap:12px;min-height:40px;border-radius:8px}
-.k-l{font-size:13px;color:#475467}.k-v{font-size:26px;font-weight:700}.k-n{font-size:12px;color:#475467}
-.k-f{display:flex;justify-content:space-between;width:100%;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#475467}
-.k-f b{color:#0F766E}
-.bar{flex:1;background:#F2F4F7;border-radius:6px;display:block}
-.bar span{display:block;border-radius:6px;height:100%}
-.lnk{font:inherit;font-weight:600;color:#0F766E;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+.card{font:inherit;color:inherit;text-align:left;width:100%;background:#fff;border:1px solid #E5E5E5;border-radius:2px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#99783F;box-shadow:0 2px 8px rgba(16,24,40,.08)}
+.card.flat{border-color:transparent;padding:6px;flex-direction:row;align-items:center;gap:12px;min-height:40px;border-radius:2px}
+.k-l{font-size:14px;color:#595959}.k-v{font-size:28px;font-weight:800}.k-n{font-size:12px;color:#595959}
+.k-f{display:flex;justify-content:space-between;width:100%;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#595959}
+.k-f b{color:#7A5F2F}
+.bar{flex:1;background:#F1EEE8;border-radius:2px;display:block}
+.bar span{display:block;border-radius:2px;height:100%}
+.lnk{font:inherit;font-weight:600;color:#7A5F2F;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
 .pill{font-size:12px;font-weight:600;padding:4px 8px;border-radius:999px}
 .scroll{overflow-x:auto}
 .overlay{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:rgba(16,24,40,.45)}
 .drawer{width:100%;max-width:540px;height:100%;overflow-y:auto;background:#fff;padding:24px;display:flex;flex-direction:column;gap:20px;box-shadow:-8px 0 24px rgba(16,24,40,.15)}
-.btn{min-height:44px;padding:0 14px;border:1px solid #D0D5DD;border-radius:8px;background:#fff;font-size:14px;font-weight:600;color:#344054}
-.stat{background:#F9FAFB;border:1px solid #EAECF0;border-radius:10px;padding:12px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #D0D0D0;border-radius:0;background:#fff;font-size:14px;font-weight:600;color:#3D3D3D}
+.stat{background:#FAF8F4;border:1px solid #EEE6D6;border-radius:2px;padding:12px}
 .msg{background:#E7F8F0;border-radius:12px;padding:16px}
 .msg div{background:#fff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-line;max-width:380px}
+.wa-inbox{display:grid;grid-template-columns:300px minmax(0,1fr) 270px;height:640px;border:1px solid #E5E5E5;background:#fff}
+.wa-col{display:flex;flex-direction:column;min-height:0}.wa-list{border-right:1px solid #E5E5E5}.wa-mid{background:#FBFAF8}
+.wa-rail{border-left:1px solid #E5E5E5;padding:18px;gap:16px;overflow-y:auto}
+.wa-thread{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.wa-item{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #F1F1F1;padding:12px 16px;font:inherit;color:inherit}
+.wa-item:hover{background:#FAF8F4 !important}
+.wa-av{width:36px;height:36px;border-radius:50%;background:#E8DCC4;color:#6B5226;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.wa-unread{min-width:20px;height:20px;border-radius:10px;background:#866832;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+@media (max-width:1200px){.wa-inbox{grid-template-columns:260px minmax(0,1fr)}.wa-rail{display:none}}
+@media (max-width:760px){.wa-inbox{grid-template-columns:1fr;height:auto}.wa-list{max-height:280px;border-right:0;border-bottom:1px solid #E5E5E5}.wa-mid{height:560px}}
 @media (max-width:700px){nav{max-width:none;flex-direction:row;overflow-x:auto}nav button{white-space:nowrap}}
 </style>
 </head>
@@ -55,14 +65,14 @@ main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
 <script>
 var DENT = {
   'Dra. Ana': { ocup: '92%', fat: 'R$ 58.200', cons: 118, faltas: 6, rate: 4, extra: 3, agenda: [['08:00', 'T. R.', 'Clareamento — 3ª sessão'], ['09:30', 'L. F.', 'Avaliação (lead Google)'], ['11:00', 'P. G.', 'Restauração em resina'], ['14:00', 'B. N.', 'Limpeza']] },
-  'Dr. Bruno': { ocup: '75%', fat: 'R$ 41.900', cons: 96, faltas: 12, rate: 13, extra: 11, agenda: [['08:30', 'M. S.', 'Retorno — ajuste oclusal'], ['10:00', 'R. A.', 'Revisão da restauração'], ['13:30', 'E. V.', 'Avaliação (lead Instagram)'], ['15:00', 'H. K.', 'Restauração em resina']] },
+  'Dr. Rafael': { ocup: '75%', fat: 'R$ 41.900', cons: 96, faltas: 12, rate: 13, extra: 11, agenda: [['08:30', 'M. S.', 'Retorno — ajuste oclusal'], ['10:00', 'R. A.', 'Revisão da restauração'], ['13:30', 'E. V.', 'Avaliação (lead Instagram)'], ['15:00', 'H. K.', 'Restauração em resina']] },
   'Dra. Carla': { ocup: '58%', fat: 'R$ 33.700', cons: 84, faltas: 13, rate: 7, extra: 6, agenda: [['09:00', 'C. L.', 'Coroa definitiva'], ['10:30', 'A. D.', 'Faltou — sem confirmação'], ['14:30', 'S. O.', 'Faceta — moldagem']] },
   'Dr. Diego': { ocup: '83%', fat: 'R$ 52.600', cons: 114, faltas: 9, rate: 11, extra: 9, agenda: [['08:00', 'J. P.', 'Canal — 4ª sessão'], ['10:00', 'F. M.', 'Prótese — ajuste de grampo'], ['13:00', 'G. T.', 'Implante — avaliação'], ['16:00', 'V. B.', 'Extração']] }
 };
 var PAC = {
-  'M. S.': { proc: 'Restauração em resina (dente 36)', d: 'Dr. Bruno', prev: 1, real: 3, val: 'R$ 380', orig: 'Instagram', why: 'Sensibilidade, ajuste oclusal', status: 'Em aberto', ses: [['04/11', 'Restauração realizada', 'Plano: 1 sessão'], ['12/11', 'Retorno', 'Sensibilidade ao frio'], ['21/11', 'Retorno', 'Ajuste oclusal']], wa: 'Na pesquisa pós-procedimento (05/11) relatou dor ao mastigar.' },
+  'M. S.': { proc: 'Restauração em resina (dente 36)', d: 'Dr. Rafael', prev: 1, real: 3, val: 'R$ 380', orig: 'Instagram', why: 'Sensibilidade, ajuste oclusal', status: 'Em aberto', ses: [['04/11', 'Restauração realizada', 'Plano: 1 sessão'], ['12/11', 'Retorno', 'Sensibilidade ao frio'], ['21/11', 'Retorno', 'Ajuste oclusal']], wa: 'Na pesquisa pós-procedimento (05/11) relatou dor ao mastigar.' },
   'J. P.': { proc: 'Canal em molar (dente 46)', d: 'Dr. Diego', prev: 2, real: 4, val: 'R$ 1.450', orig: 'Indicação', why: 'Retratamento', status: 'Em aberto', ses: [['03/11', 'Abertura e instrumentação', 'Plano: 2 sessões'], ['10/11', 'Obturação', ''], ['19/11', 'Retorno', 'Dor persistente'], ['28/11', 'Retratamento', 'Canal refeito']], wa: 'Confirmou todas as consultas pelo WhatsApp.' },
-  'R. A.': { proc: 'Restauração em resina (dente 11)', d: 'Dr. Bruno', prev: 1, real: 2, val: 'R$ 420', orig: 'Google', why: 'Fratura da restauração', status: 'Resolvido', ses: [['06/11', 'Restauração realizada', 'Plano: 1 sessão'], ['18/11', 'Retorno', 'Restauração fraturou']], wa: 'Pediu reagendamento pelo WhatsApp em 17/11.' },
+  'R. A.': { proc: 'Restauração em resina (dente 11)', d: 'Dr. Rafael', prev: 1, real: 2, val: 'R$ 420', orig: 'Google', why: 'Fratura da restauração', status: 'Resolvido', ses: [['06/11', 'Restauração realizada', 'Plano: 1 sessão'], ['18/11', 'Retorno', 'Restauração fraturou']], wa: 'Pediu reagendamento pelo WhatsApp em 17/11.' },
   'C. L.': { proc: 'Coroa provisória', d: 'Dra. Carla', prev: 2, real: 3, val: 'R$ 2.100', orig: 'Indicação', why: 'Provisório soltou', status: 'Resolvido', ses: [['05/11', 'Preparo e provisório', 'Plano: 2 sessões'], ['14/11', 'Retorno', 'Provisório soltou'], ['26/11', 'Moldagem', '']], wa: 'Mandou foto do provisório solto pelo WhatsApp.' },
   'F. M.': { proc: 'Prótese parcial removível', d: 'Dr. Diego', prev: 3, real: 5, val: 'R$ 3.200', orig: 'Instagram', why: 'Ajuste de grampo', status: 'Em aberto', ses: [['01/11', 'Moldagem', 'Plano: 3 sessões'], ['08/11', 'Prova', ''], ['15/11', 'Instalação', ''], ['22/11', 'Retorno', 'Grampo machucando'], ['29/11', 'Retorno', 'Novo ajuste']], wa: 'Ainda não respondeu à pesquisa de satisfação.' },
   'T. R.': { proc: 'Clareamento de consultório', d: 'Dra. Ana', prev: 2, real: 3, val: 'R$ 1.200', orig: 'Site', why: 'Sem motivo registrado', status: 'Revisar', ses: [['07/11', '1ª sessão', 'Plano: 2 sessões'], ['21/11', '2ª sessão', ''], ['02/12', '3ª sessão', 'Sem motivo no prontuário']], wa: 'Paciente pediu a 3ª sessão pelo WhatsApp.' }
@@ -74,7 +84,7 @@ var ORIG = {
   'Site': { leads: 39, sched: 16, won: 5, conv: '13%', rev: 'R$ 9.800', tempo: '5 h 20 min', top: [['Clareamento', '3 fechados', 'R$ 3.600'], ['Limpeza', '2 fechados', 'R$ 6.200']] }
 };
 var AUTOS = [
-  { name: 'Lembrete de consulta', trigger: 'Consulta em 24 h', sent: 318, result: '86% confirmaram', msg: 'Olá, Maria! Aqui é a Clínica Odonto Kurita.\nLembrando da sua consulta amanhã, 03/12, às 08:30 com o Dr. Bruno.\n\nResponda 1 para confirmar ou 2 para remarcar.' },
+  { name: 'Lembrete de consulta', trigger: 'Consulta em 24 h', sent: 318, result: '86% confirmaram', msg: 'Olá, Maria! Aqui é a Clínica Odonto Kurita.\nLembrando da sua consulta amanhã, 03/12, às 08:30 com o Dr. Rafael.\n\nResponda 1 para confirmar ou 2 para remarcar.' },
   { name: 'Cobrar orçamento parado', trigger: 'Orçamento aprovado sem agenda há 7 dias', sent: 23, result: '9 agendaram', msg: 'Olá, João! Seu tratamento de canal já está aprovado. Vamos marcar a primeira sessão?\n\nTenho horários na quinta às 10h ou na sexta às 14h. Qual fica melhor?' },
   { name: 'Pesquisa pós-procedimento', trigger: 'Sessão concluída', sent: 205, result: '14 relataram desconforto', msg: 'Oi, Maria! Como você está depois da restauração de ontem?\n\n1 — Tudo bem\n2 — Sinto um pouco de sensibilidade\n3 — Estou com dor' },
   { name: 'Reativação de paciente', trigger: 'Sem consulta há 6 meses', sent: 140, result: '19 marcaram limpeza', msg: 'Olá, Ana! Faz 6 meses desde a sua última visita. Que tal agendar sua limpeza e revisão?\n\nÉ só responder com o melhor dia para você.' }
@@ -88,7 +98,7 @@ var H = [];
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function on(fn) { H.push(fn); return 'data-h="' + (H.length - 1) + '"'; }
 function show(d) { state.stack.push(d); render(); }
-function st(k, v, c) { return { k: k, v: String(v), c: c || '#101828' }; }
+function st(k, v, c) { return { k: k, v: String(v), c: c || '#141414' }; }
 function det(o) { return Object.assign({ stats: [], rows: [], actions: [], note: '', msg: '', hs: ['', '', ''], list: '' }, o); }
 function act(l) { return l; }
 function dOpen(n) { return function () { show(dentist(n)); }; }
@@ -116,7 +126,7 @@ function patient(p) {
 function origin(n) {
   var o = ORIG[n];
   return det({ tag: 'Origem de leads · appCRC', title: n, sub: 'Novembro/2026',
-    stats: [st('Leads', o.leads), st('Conversão', o.conv, '#0F766E'), st('Receita gerada', o.rev), st('Tempo até 1º contato', o.tempo)],
+    stats: [st('Leads', o.leads), st('Conversão', o.conv, '#866832'), st('Receita gerada', o.rev), st('Tempo até 1º contato', o.tempo)],
     list: 'O que esses leads fecharam', hs: ['Tratamento', 'Fechados', 'Receita'], rows: o.top, actions: ['Ver leads no appCRC'] });
 }
 function simple(tag, title, sub, stats, list, hs, rows, note) { return det({ tag: tag, title: title, sub: sub, stats: stats, list: list, hs: hs, rows: rows, note: note || '' }); }
@@ -132,10 +142,10 @@ var KPIS = [
   { l: '1ª resposta no WhatsApp', v: '4 min', n: 'média em horário comercial', s: 'Digisac', d: function () { return simple('Atendimento · Digisac', 'Tempo de 1ª resposta', 'Média de novembro', [st('Horário comercial', '4 min', '#067647'), st('Horário de almoço', '18 min', '#B54708'), st('Fora do horário', '1 min (assistente)', '#067647'), st('Conversas no mês', '1.240')], 'Por atendente', ['Atendente', 'Tempo médio', 'Conversas'], [['Atendente 1', '3 min', '512'], ['Atendente 2', '6 min', '398'], ['Assistente Parsero', '1 min', '330']]); } }
 ];
 var ALERTS = [
-  { dot: '#F04438', t: 'Dr. Bruno: 11 sessões extras neste mês, a maior taxa de retrabalho da clínica.', d: function () { return dentist('Dr. Bruno'); } },
+  { dot: '#F04438', t: 'Dr. Rafael: 11 sessões extras neste mês, a maior taxa de retrabalho da clínica.', d: function () { return dentist('Dr. Rafael'); } },
   { dot: '#F79009', t: '23 orçamentos aprovados sem nenhum agendamento marcado.', d: function () { return simple('Orçamentos · Clinicorp', 'Orçamentos aprovados sem agenda', '23 pacientes · R$ 61.400 parados', [st('Valor parado', 'R$ 61.400', '#B42318'), st('Há mais de 15 dias', '9'), st('Cobrados pelo WhatsApp', '23'), st('Já agendaram', '9', '#067647')], 'Maiores valores', ['Paciente', 'Tratamento', 'Aprovado há'], [['G. T.', 'Implante · R$ 7.000', '18 dias'], ['S. O.', 'Facetas · R$ 9.800', '12 dias'], ['V. B.', 'Prótese · R$ 3.200', '9 dias']]); } },
   { dot: '#F79009', t: '41 leads do Instagram estão há mais de 48 h sem contato no appCRC.', d: function () { return origin('Instagram'); } },
-  { dot: '#2E90FA', t: '12 pacientes ainda não confirmaram a consulta de amanhã pelo WhatsApp.', d: function () { return simple('Confirmações · Digisac', 'Consultas de amanhã sem confirmação', '12 de 41 consultas', [st('Confirmadas', '29', '#067647'), st('Sem resposta', '12', '#B54708'), st('Lembrete enviado', 'hoje 09:00'), st('2º lembrete', 'hoje 17:00')], 'Pendentes', ['Paciente', 'Horário', 'Dentista'], [['A. D.', '08:00', 'Dra. Carla'], ['K. M.', '09:30', 'Dr. Bruno'], ['W. S.', '14:00', 'Dr. Diego']]); } }
+  { dot: '#C7A96E', t: '12 pacientes ainda não confirmaram a consulta de amanhã pelo WhatsApp.', d: function () { return simple('Confirmações · Digisac', 'Consultas de amanhã sem confirmação', '12 de 41 consultas', [st('Confirmadas', '29', '#067647'), st('Sem resposta', '12', '#B54708'), st('Lembrete enviado', 'hoje 09:00'), st('2º lembrete', 'hoje 17:00')], 'Pendentes', ['Paciente', 'Horário', 'Dentista'], [['A. D.', '08:00', 'Dra. Carla'], ['K. M.', '09:30', 'Dr. Rafael'], ['W. S.', '14:00', 'Dr. Diego']]); } }
 ];
 
 function lnk(text, fn) { return '<button type="button" class="lnk" ' + on(fn) + '>' + esc(text) + '</button>'; }
@@ -143,7 +153,7 @@ function table(hs, rows) {
   return '<div class="scroll"><table><thead><tr>' + hs.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
 }
 function kpiCard(k) {
-  return '<button type="button" class="card" ' + on(function () { show(k.d()); }) + '><span class="k-l">' + esc(k.l) + '</span><span class="k-v" style="color:' + (k.c || '#101828') + '">' + esc(k.v) + '</span><span class="k-n">' + esc(k.n) + '</span>' + (k.s ? '<span class="k-f"><span>Fonte: ' + esc(k.s) + '</span><b>Detalhes →</b></span>' : '') + '</button>';
+  return '<button type="button" class="card" ' + on(function () { show(k.d()); }) + '><span class="k-l">' + esc(k.l) + '</span><span class="k-v" style="color:' + (k.c || '#7A5F2F') + '">' + esc(k.v) + '</span><span class="k-n">' + esc(k.n) + '</span>' + (k.s ? '<span class="k-f"><span>Fonte: ' + esc(k.s) + '</span><b>Detalhes →</b></span>' : '') + '</button>';
 }
 
 function overview() {
@@ -154,14 +164,14 @@ function overview() {
         stats: [st('Quantidade', s[1]), st('Do total de leads', pct), st('Da etapa anterior', i ? Math.round(s[1] / STAGES[i - 1][1] * 100) + '%' : '—'), st('Perdidos nesta etapa', i ? STAGES[i - 1][1] - s[1] : '—', '#B42318')],
         list: 'Exemplos de leads nesta etapa', hs: ['Lead', 'Origem', 'Entrou'], rows: [['E. V.', 'Instagram', 'há 3 dias'], ['L. F.', 'Google', 'há 1 dia'], ['N. Q.', 'Site', 'há 5 dias'], ['D. W.', 'Indicação', 'há 2 dias']],
         actions: ['Ver lista completa no appCRC'] }));
-    }) + '><span style="width:150px;font-size:13px;color:#344054;flex-shrink:0">' + esc(s[0]) + '</span><span class="bar" style="height:28px"><span style="background:#0F766E;width:' + pct + '"></span></span><span style="width:90px;text-align:right;font-size:13px;font-weight:600">' + s[1] + ' <span style="color:#475467;font-weight:400">' + pct + '</span></span></button>';
+    }) + '><span style="width:150px;font-size:13px;color:#3D3D3D;flex-shrink:0">' + esc(s[0]) + '</span><span class="bar" style="height:28px"><span style="background:#866832;width:' + pct + '"></span></span><span style="width:90px;text-align:right;font-size:13px;font-weight:600">' + s[1] + ' <span style="color:#595959;font-weight:400">' + pct + '</span></span></button>';
   }).join('');
   var alerts = ALERTS.map(function (a) {
-    return '<button type="button" class="card" style="flex-direction:row;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;padding:10px;border-color:#F2F4F7" ' + on(function () { show(a.d()); }) + '><span style="flex-shrink:0;margin-top:6px;width:8px;height:8px;border-radius:50%;background:' + a.dot + '"></span><span>' + esc(a.t) + '</span></button>';
+    return '<button type="button" class="card" style="flex-direction:row;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;padding:10px;border-color:#F1EEE8" ' + on(function () { show(a.d()); }) + '><span style="flex-shrink:0;margin-top:6px;width:8px;height:8px;border-radius:50%;background:' + a.dot + '"></span><span>' + esc(a.t) + '</span></button>';
   }).join('');
   var agenda = Object.keys(DENT).map(function (n) {
     var d = DENT[n];
-    return '<button type="button" class="card" style="padding:12px;border-color:#F2F4F7;gap:8px" ' + on(dOpen(n)) + '><span style="display:flex;justify-content:space-between;width:100%;font-size:14px"><span style="font-weight:600;color:#0F766E">' + esc(n) + '</span><span>' + d.ocup + '</span></span><span class="bar" style="height:10px;width:100%"><span style="background:#2E90FA;width:' + d.ocup + '"></span></span><span class="k-n">' + d.agenda.length + ' pacientes hoje · clique para ver</span></button>';
+    return '<button type="button" class="card" style="padding:12px;border-color:#F1EEE8;gap:8px" ' + on(dOpen(n)) + '><span style="display:flex;justify-content:space-between;width:100%;font-size:14px"><span style="font-weight:600;color:#866832">' + esc(n) + '</span><span>' + d.ocup + '</span></span><span class="bar" style="height:10px;width:100%"><span style="background:#C7A96E;width:' + d.ocup + '"></span></span><span class="k-n">' + d.agenda.length + ' pacientes hoje · clique para ver</span></button>';
   }).join('');
   return '<h1>Visão geral do mês</h1><div class="grid">' + KPIS.map(kpiCard).join('') + '</div>' +
     '<div class="row"><section class="box" style="flex:3 1 420px;min-width:0"><h2>Funil: do lead ao tratamento</h2><p class="sub">appCRC (leads) + Digisac (contato) + Clinicorp (agenda e orçamentos). Clique numa etapa.</p><div style="display:flex;flex-direction:column;gap:6px">' + funnel + '</div></section>' +
@@ -172,46 +182,167 @@ function returnsTab() {
   var rk = [{ l: 'Sessões extras no mês', v: '29', n: 'além do previsto no plano', c: '#B42318', d: rework }, { l: 'Taxa de retrabalho', v: '9%', n: 'dos tratamentos concluídos', c: '#B42318', d: rework }, { l: 'Procedimento mais afetado', v: 'Restauração', n: '14 das 29 sessões extras', d: byProc }];
   var bars = Object.keys(DENT).map(function (n) {
     var x = DENT[n];
-    return '<button type="button" class="card flat" ' + on(dOpen(n)) + '><span style="width:120px;font-size:13px;font-weight:600;color:#0F766E;flex-shrink:0">' + esc(n) + '</span><span class="bar" style="height:22px"><span style="background:' + (x.rate >= 10 ? '#F04438' : '#0F766E') + ';width:' + Math.round(x.rate / 15 * 100) + '%"></span></span><span style="width:150px;font-size:13px;text-align:right"><strong>' + x.rate + '%</strong> · ' + x.extra + ' sessões extras</span></button>';
+    return '<button type="button" class="card flat" ' + on(dOpen(n)) + '><span style="width:120px;font-size:13px;font-weight:600;color:#866832;flex-shrink:0">' + esc(n) + '</span><span class="bar" style="height:22px"><span style="background:' + (x.rate >= 10 ? '#F04438' : '#866832') + ';width:' + Math.round(x.rate / 15 * 100) + '%"></span></span><span style="width:150px;font-size:13px;text-align:right"><strong>' + x.rate + '%</strong> · ' + x.extra + ' sessões extras</span></button>';
   }).join('');
   var rows = Object.keys(PAC).map(function (p) {
     var x = PAC[p], c = STATUS[x.status];
     return '<tr><td>' + lnk(p, pOpen(p)) + '</td><td>' + esc(x.proc) + '</td><td>' + lnk(x.d, dOpen(x.d)) + '</td><td>' + x.prev + '</td><td style="font-weight:700;color:#B42318">' + x.real + '</td><td>' + esc(x.why) + '</td><td><span class="pill" style="background:' + c[0] + ';color:' + c[1] + '">' + x.status + '</span></td></tr>';
   });
-  return '<h1>Retornos e retrabalho</h1><p style="margin:0;font-size:14px;color:#475467;max-width:760px">Compara as sessões previstas no plano de tratamento com as sessões realmente agendadas na Clinicorp. Toda sessão a mais conta como retrabalho.</p>' +
+  return '<h1>Retornos e retrabalho</h1><p style="margin:0;font-size:14px;color:#595959;max-width:760px">Compara as sessões previstas no plano de tratamento com as sessões realmente agendadas na Clinicorp. Toda sessão a mais conta como retrabalho.</p>' +
     '<div class="grid">' + rk.map(kpiCard).join('') + '</div>' +
     '<section class="box"><h2>Taxa de retrabalho por dentista</h2><div style="display:flex;flex-direction:column;gap:4px">' + bars + '</div></section>' +
     '<section class="box"><h2>Pacientes com sessões além do previsto</h2>' + table(['Paciente', 'Procedimento', 'Dentista', 'Previstas', 'Realizadas', 'Motivo registrado', 'Status'], rows) + '</section>';
 }
 function leadsTab() {
-  var o = Object.keys(ORIG).map(function (n) { var x = ORIG[n]; return '<tr><td>' + lnk(n, oOpen(n)) + '</td><td>' + x.leads + '</td><td>' + x.sched + '</td><td>' + x.won + '</td><td style="font-weight:700;color:#0F766E">' + x.conv + '</td><td>' + x.rev + '</td></tr>'; });
+  var o = Object.keys(ORIG).map(function (n) { var x = ORIG[n]; return '<tr><td>' + lnk(n, oOpen(n)) + '</td><td>' + x.leads + '</td><td>' + x.sched + '</td><td>' + x.won + '</td><td style="font-weight:700;color:#866832">' + x.conv + '</td><td>' + x.rev + '</td></tr>'; });
   var c = CRC.map(function (r) {
     return '<tr><td>' + lnk(r[0], function () { show(simple('Equipe de CRC · appCRC', r[0], 'Novembro/2026', [st('Leads atendidos', r[1]), st('Tempo até 1º contato', r[2]), st('Agendamentos', r[3]), st('Comparecimento', r[4])], 'Últimos leads atendidos', ['Lead', 'Origem', 'Situação'], [['E. V.', 'Instagram', 'Agendou avaliação'], ['L. F.', 'Google', 'Agendou avaliação'], ['N. Q.', 'Site', 'Sem resposta']])); }) + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
   });
   return '<h1>Leads e conversão</h1><section class="box"><h2>Leads por origem · appCRC × Clinicorp</h2><p class="sub">Cruza o lead do appCRC com o paciente cadastrado na Clinicorp (telefone/CPF) para saber quem virou tratamento.</p>' + table(['Origem', 'Leads', 'Agendaram', 'Fecharam orçamento', 'Conversão', 'Receita gerada'], o) + '</section>' +
     '<section class="box"><h2>Desempenho da equipe de CRC</h2>' + table(['Atendente', 'Leads atendidos', 'Tempo até 1º contato', 'Agendamentos', 'Comparecimento'], c) + '</section>';
 }
+var CONVS = [
+  { id: 'c1', name: 'Eduarda V.', phone: '(11) 9••••-4821', time: '14:32', unread: 2, origin: 'Instagram · appCRC', seg: ['Novo', '#F1EAF7', '#5B2B73'],
+    stage: ['Qualificando', '#EAF2FF', '#2F4C7E'], status: 'aguardando aprovação · 6 min', statusColor: '#7A5F2F',
+    facts: [['Interesse', 'Facetas / lentes de contato'], ['Orçamento', 'até R$ 8 mil'], ['Melhor horário', 'sábado de manhã'], ['Como chegou', 'anúncio do Instagram']],
+    tasks: ['Enviar fotos de antes e depois de facetas'], events: [],
+    msgs: [
+      ['in', 'Oi! Vi o anúncio de vocês no Instagram. Quanto custa fazer lente de contato nos dentes?', '14:21'],
+      ['ai', 'Olá, Eduarda! Que bom que você chegou até a gente 😊 O valor das lentes depende de quantos dentes e do material. Na avaliação a Dra. Ana faz o planejamento com você. Posso te contar como funciona?', '14:22'],
+      ['in', 'Pode sim! Queria fazer nos dentes da frente, mas não queria gastar mais de 8 mil', '14:30'],
+      ['in', 'Vocês atendem sábado?', '14:32']
+    ],
+    sugg: 'Atendemos sim, aos sábados de manhã! 😊 Para os dentes da frente, o planejamento costuma caber nesse orçamento, e a avaliação é sem compromisso. Tenho horário neste sábado, 06/12, às 9h ou às 10h30 com a Dra. Ana. Qual fica melhor pra você?' },
+  { id: 'c2', name: 'Maria S.', phone: '(11) 9••••-1307', time: '14:05', unread: 1, origin: 'Paciente · Clinicorp', seg: ['Ativa', '#E4F8E7', '#195C2E'], patient: 'M. S.',
+    stage: ['Convertido', '#E4F8E7', '#195C2E'], status: 'sem resposta há 27 min', statusColor: '#A92227',
+    facts: [['Tratamento', 'Restauração em resina'], ['Dentista', 'Dr. Rafael'], ['Retornos', '2 além do previsto']],
+    tasks: ['Avisar o Dr. Rafael sobre a sensibilidade'], events: [['21/11', 'Retorno — ajuste oclusal'], ['12/11', 'Retorno — sensibilidade'], ['04/11', 'Restauração em resina']],
+    msgs: [
+      ['ai', 'Oi, Maria! Como você está depois da consulta de ontem?\n\n1 — Tudo bem\n2 — Sinto um pouco de sensibilidade\n3 — Estou com dor', '09:00'],
+      ['in', '2', '13:58'],
+      ['in', 'Ainda sinto sensibilidade no dente de trás quando tomo coisa gelada 😕', '14:05']
+    ],
+    sugg: 'Sinto muito, Maria! Vou avisar o Dr. Rafael agora mesmo. Ele tem um horário amanhã, 03/12, às 10h para dar uma olhada. Posso reservar pra você?' },
+  { id: 'c3', name: 'Lucas F.', phone: '(11) 9••••-6650', time: '13:47', unread: 0, origin: 'Google · appCRC', seg: ['Novo', '#F1EAF7', '#5B2B73'],
+    stage: ['Pronto', '#FEEFDC', '#694500'], status: 'pediu atendente', statusColor: '#A92227', human: true,
+    facts: [['Interesse', 'Implante (1 dente)'], ['Pagamento', 'quer parcelar'], ['Melhor horário', 'fim da tarde']],
+    tasks: ['Ligar para o Lucas sobre o parcelamento do implante'], events: [],
+    msgs: [
+      ['in', 'Boa tarde, perdi um dente e queria saber sobre implante', '13:30'],
+      ['ai', 'Boa tarde, Lucas! O Dr. Diego é nosso especialista em implantes. Na avaliação ele faz o escaneamento 3D e já te passa o plano e o valor. Quer agendar?', '13:31'],
+      ['in', 'Quero, mas preciso saber se parcela. Posso falar com alguém?', '13:47'],
+      ['ai', 'Claro! Já chamei alguém da equipe pra falar com você. Em instantes te respondemos por aqui 🙂', '13:47']
+    ],
+    sugg: 'Oi, Lucas! Aqui é a Ana, da recepção. Parcelamos o implante em até 12x no cartão. Posso marcar sua avaliação com o Dr. Diego na quinta às 17h30?' },
+  { id: 'c4', name: 'João P.', phone: '(11) 9••••-2218', time: '09:12', unread: 0, origin: 'Paciente · Clinicorp', seg: ['Campeã', '#E4F8E7', '#195C2E'], patient: 'J. P.',
+    stage: ['Convertido', '#E4F8E7', '#195C2E'], status: 'consulta confirmada', statusColor: '#195C2E',
+    facts: [['Tratamento', 'Canal em molar'], ['Dentista', 'Dr. Diego']], tasks: [], events: [['28/11', 'Retratamento de canal'], ['19/11', 'Retorno']],
+    msgs: [
+      ['ai', 'Olá, João! Aqui é a Clínica Odonto Kurita.\nLembrando da sua consulta amanhã, 03/12, às 08:00 com o Dr. Diego.\n\nResponda 1 para confirmar ou 2 para remarcar.', '09:00'],
+      ['in', '1', '09:12'],
+      ['ai', 'Consulta confirmada! Até amanhã, João 😊', '09:12']
+    ],
+    sugg: 'Qualquer coisa, é só chamar por aqui, João!' },
+  { id: 'c5', name: 'Karina M.', phone: '(11) 9••••-9034', time: 'ontem', unread: 0, origin: 'Paciente · Clinicorp', seg: ['Em risco', '#FEEFDC', '#694500'],
+    stage: ['Qualificando', '#EAF2FF', '#2F4C7E'], status: 'lembrete sem resposta', statusColor: '#694500',
+    facts: [['Última visita', 'há 7 meses'], ['Campanha', 'Reativação de paciente']], tasks: [], events: [['abr/26', 'Limpeza']],
+    msgs: [
+      ['ai', 'Olá, Karina! Faz 6 meses desde a sua última visita. Que tal agendar sua limpeza e revisão?\n\nÉ só responder com o melhor dia para você.', 'ontem 10:00'],
+      ['sel', 'Oi Karina, tudo bem? Temos horários livres essa semana, se quiser 😉', 'ontem 16:40']
+    ],
+    sugg: 'Oi, Karina! Separei dois horários para sua limpeza: quarta às 14h ou sexta às 9h. Algum deles fica bom?' }
+];
+var WA = { view: 'inbox', conv: 'c1', draft: '', sugg: false };
+
+function waConv() { return CONVS.filter(function (c) { return c.id === WA.conv; })[0]; }
+function badge(b) { return '<span class="pill" style="background:' + b[1] + ';color:' + b[2] + '">' + esc(b[0]) + '</span>'; }
+function sparkle() { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 1.9 1.9.8-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8z"/></svg>'; }
+function bubble(m) {
+  var out = m[0] !== 'in';
+  var who = m[0] === 'ai' ? 'Assistente Parsero' : m[0] === 'me' ? 'Você' : m[0] === 'sel' ? 'Enviado pelo WhatsApp do celular' : '';
+  return '<div style="display:flex;flex-direction:column;gap:4px;max-width:74%;align-self:' + (out ? 'flex-end' : 'flex-start') + '">' +
+    '<div style="padding:10px 14px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.45;border:1px solid ' + (out ? '#E8DCC4' : '#E5E5E5') + ';background:' + (out ? '#F6F1E7' : '#fff') + ';border-radius:' + (out ? '12px 12px 2px 12px' : '12px 12px 12px 2px') + '">' + esc(m[1]) + '</div>' +
+    '<span style="font-size:11.5px;color:#595959;align-self:' + (out ? 'flex-end' : 'flex-start') + '">' + (who ? esc(who) + ' · ' : '') + esc(m[2]) + '</span></div>';
+}
+function railSection(t, body) { return '<div style="display:flex;flex-direction:column;gap:8px;padding-bottom:16px;border-bottom:1px solid #EEE">' + '<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">' + esc(t) + '</span>' + body + '</div>'; }
+
+function waInbox() {
+  var c = waConv();
+  var list = CONVS.map(function (x) {
+    var on_ = x.id === WA.conv;
+    return '<button type="button" class="wa-item" style="background:' + (on_ ? '#F6F1E7' : '#fff') + ';box-shadow:' + (on_ ? 'inset 3px 0 0 #99783F' : 'none') + '" ' + on(function () { WA.conv = x.id; WA.sugg = false; WA.draft = ''; x.unread = 0; render(); }) + '>' +
+      '<span class="wa-av">' + esc(x.name.charAt(0)) + '</span>' +
+      '<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">' +
+      '<span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">' + esc(x.name) + '</b><span style="font-size:11.5px;color:#595959">' + esc(x.time) + '</span></span>' +
+      '<span style="font-size:13px;color:#595959;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(x.msgs[x.msgs.length - 1][1].replace(/\n/g, ' ')) + '</span>' +
+      '<span style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:600;color:' + x.statusColor + '">' + esc(x.status) + '</span>' + (x.unread ? '<span class="wa-unread">' + x.unread + '</span>' : '') + '</span>' +
+      '</span></button>';
+  }).join('');
+  var unread = CONVS.filter(function (x) { return x.unread; }).length;
+  var listCol = '<div class="wa-col wa-list"><div style="padding:16px 16px 12px;border-bottom:1px solid #E5E5E5;display:flex;flex-direction:column;gap:10px"><b class="ttl" style="font-size:18px">Conversas</b>' +
+    '<input type="search" placeholder="Buscar por nome ou telefone…" aria-label="Buscar conversa" style="font:inherit;font-size:14px;padding:8px 10px;border:1px solid #D0D0D0;border-radius:0">' +
+    '<div style="display:flex;gap:6px"><span class="chip" style="background:#141414;color:#fff;border-color:#141414">Todas · ' + CONVS.length + '</span><span class="chip">Não lidas · ' + unread + '</span></div></div>' +
+    '<div style="overflow-y:auto;flex:1">' + list + '</div></div>';
+
+  var head = '<div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #E5E5E5;background:#fff">' +
+    '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:12.5px;color:#595959">' + esc(c.phone) + ' · ' + esc(c.origin) + '</span>' + badge(c.stage) + '</span></div>' +
+    '<button type="button" class="btn" style="margin-left:auto" title="Ilustrativo no protótipo">' + (c.human ? 'Fechar atendimento' : 'Concluir') + '</button></div>';
+  var thread = '<div class="wa-thread">' + (c.human ? '<div style="align-self:center;font-size:12.5px;font-weight:600;color:#862726;background:#FFEBE8;padding:6px 12px">O cliente pediu para falar com uma pessoa. A IA parou de responder nesta conversa.</div>' : '') + c.msgs.map(bubble).join('') + '</div>';
+  var suggBox = WA.sugg ? '<div style="border:1px solid #E8DCC4;background:#FAF8F4;padding:12px 14px;display:flex;flex-direction:column;gap:8px">' +
+    '<span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#7A5F2F">' + sparkle() + 'Sugestão da IA · com base na agenda da Clinicorp e na base de conhecimento da clínica</span>' +
+    '<p style="margin:0;font-size:14px;line-height:1.5;white-space:pre-wrap">' + esc(c.sugg) + '</p>' +
+    '<span style="display:flex;gap:8px"><button type="button" class="btn" style="background:#866832;border-color:#866832;color:#fff" ' + on(function () { WA.draft = c.sugg; WA.sugg = false; render(); var t = document.getElementById('wa-draft'); if (t) t.focus(); }) + '>Usar</button>' +
+    '<button type="button" class="btn" ' + on(function () { WA.sugg = false; render(); }) + '>Descartar</button></span></div>' : '';
+  var composer = '<div style="border-top:1px solid #E5E5E5;padding:12px 20px 16px;display:flex;flex-direction:column;gap:10px;background:#fff">' + suggBox +
+    '<div style="display:flex;gap:10px;align-items:flex-end"><textarea id="wa-draft" rows="2" placeholder="Escreva do seu jeito" aria-label="Mensagem" style="flex:1;min-width:0;resize:none;font:inherit;font-size:14.5px;padding:10px 12px;border:1px solid #D0D0D0;border-radius:0">' + esc(WA.draft) + '</textarea>' +
+    '<button type="button" class="btn" aria-label="Sugerir resposta" title="Sugerir resposta" style="color:#7A5F2F" ' + on(function () { WA.sugg = true; render(); }) + '>' + sparkle() + '</button>' +
+    '<button type="button" class="btn" style="background:#866832;border-color:#866832;color:#fff" ' + on(function () {
+      var t = (document.getElementById('wa-draft') || {}).value || '';
+      if (!t.trim()) return;
+      var d = new Date(); c.msgs.push(['me', t.trim(), ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2)]);
+      c.status = 'respondida agora'; c.statusColor = '#195C2E'; c.time = 'agora'; WA.draft = ''; WA.sugg = false; render();
+      var th = document.querySelector('.wa-thread'); if (th) th.scrollTop = th.scrollHeight;
+    }) + '>Enviar</button></div></div>';
+  var mid = '<div class="wa-col wa-mid">' + head + thread + composer + '</div>';
+
+  var facts = '<div style="display:flex;flex-direction:column;gap:6px">' + c.facts.map(function (f) { return '<div style="display:flex;flex-direction:column"><span style="font-size:11.5px;color:#595959">' + esc(f[0]) + '</span><span style="font-size:13.5px">' + esc(f[1]) + '</span></div>'; }).join('') + '</div>';
+  var tasks = c.tasks.length ? c.tasks.map(function (t) { return '<span style="display:flex;gap:8px;font-size:13.5px"><span style="width:16px;height:16px;border:1.5px solid #AAA39D;border-radius:50%;flex:none;margin-top:2px"></span>' + esc(t) + '</span>'; }).join('') : '<span style="font-size:13px;color:#595959">Nenhuma tarefa aberta</span>';
+  var events = c.events.length ? c.events.map(function (e) { return '<span style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' + esc(e[1]) + '</span><span style="color:#595959">' + esc(e[0]) + '</span></span>'; }).join('') : '<span style="font-size:13px;color:#595959">Ainda não é paciente</span>';
+  var rail = '<div class="wa-col wa-rail"><div style="display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:1px solid #EEE"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="font-size:12.5px;color:#595959">' + esc(c.phone) + '</span>' + badge(c.seg) + '</div>' +
+    railSection('Qualificação', badge(c.stage) + facts) +
+    railSection('Tarefas (' + c.tasks.length + ')', tasks) +
+    railSection('Consultas recentes · Clinicorp', events) +
+    (c.patient ? '<button type="button" class="lnk" style="align-self:flex-start" ' + on(pOpen(c.patient)) + '>Ver histórico de retornos →</button>' : '') + '</div>';
+
+  return '<div class="wa-inbox">' + listCol + mid + rail + '</div>';
+}
+function waAutos() {
+  var a = AUTOS.map(function (x) {
+    return '<tr><td>' + lnk(x.name, function () { show(det({ tag: 'Automação · Digisac + Clinicorp', title: x.name, sub: 'Gatilho: ' + x.trigger, msg: x.msg, stats: [st('Enviadas no mês', x.sent), st('Resultado', x.result, '#195C2E')], list: 'Últimos envios', hs: ['Paciente', 'Enviada', 'Resposta'], rows: [['M. S.', 'hoje 09:00', 'Confirmou'], ['K. M.', 'hoje 09:00', 'Sem resposta'], ['J. P.', 'ontem 09:00', 'Confirmou']], actions: ['Editar mensagem', 'Pausar automação'] })); }) + '</td><td>' + esc(x.trigger) + '</td><td>' + x.sent + '</td><td>' + esc(x.result) + '</td></tr>';
+  });
+  return '<section class="box"><h2>Automações do assistente Parsero</h2><p class="sub">Mensagens disparadas pela Digisac a partir de eventos da Clinicorp. Clique para ver a mensagem.</p>' + table(['Automação', 'Gatilho (Clinicorp)', 'Enviadas', 'Resultado'], a) + '</section>';
+}
 function whatsTab() {
   var k = [['Conversas no mês', '1.240', 'pacientes e leads'], ['Consultas confirmadas', '86%', '318 lembretes enviados'], ['Atendidas fora do horário', '27%', 'pelo assistente Parsero'], ['Reagendamentos pelo WhatsApp', '44', 'sem passar pela recepção']];
-  var a = AUTOS.map(function (x) {
-    return '<tr><td>' + lnk(x.name, function () { show(det({ tag: 'Automação · Digisac + Clinicorp', title: x.name, sub: 'Gatilho: ' + x.trigger, msg: x.msg, stats: [st('Enviadas no mês', x.sent), st('Resultado', x.result, '#067647')], list: 'Últimos envios', hs: ['Paciente', 'Enviada', 'Resposta'], rows: [['M. S.', 'hoje 09:00', 'Confirmou'], ['K. M.', 'hoje 09:00', 'Sem resposta'], ['J. P.', 'ontem 09:00', 'Confirmou']], actions: ['Editar mensagem', 'Pausar automação'] })); }) + '</td><td>' + esc(x.trigger) + '</td><td>' + x.sent + '</td><td>' + esc(x.result) + '</td></tr>';
-  });
-  return '<h1>Atendimento no WhatsApp</h1><div class="grid">' + k.map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
-    '<section class="box"><h2>Automações do assistente Parsero</h2><p class="sub">Mensagens disparadas pela Digisac a partir de eventos da Clinicorp. Clique para ver a mensagem.</p>' + table(['Automação', 'Gatilho (Clinicorp)', 'Enviadas', 'Resultado'], a) + '</section>';
+  var views = [['inbox', 'Conversas'], ['autos', 'Automações']];
+  return '<h1>Atendimento no WhatsApp</h1><div class="grid">' + k.map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v" style="color:#7A5F2F">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
+    '<div style="display:flex;gap:0;border-bottom:1px solid #E5E5E5">' + views.map(function (v) { var a = WA.view === v[0]; return '<button type="button" style="border:0;background:none;padding:10px 16px;min-height:44px;font-size:14px;font-weight:600;color:' + (a ? '#7A5F2F' : '#595959') + ';box-shadow:' + (a ? 'inset 0 -2px 0 #99783F' : 'none') + '" ' + on(function () { WA.view = v[0]; render(); }) + '>' + v[1] + '</button>'; }).join('') + '</div>' +
+    (WA.view === 'inbox' ? waInbox() : waAutos());
 }
+
 function drawer() {
   if (!state.stack.length) return '';
   var d = state.stack[state.stack.length - 1];
   var rows = d.rows.map(function (r) { return '<tr><td>' + (r[3] ? lnk(r[0], r[3]) : esc(r[0])) + '</td><td style="white-space:normal">' + esc(r[1]) + '</td><td style="white-space:normal">' + esc(r[2]) + '</td></tr>'; });
   return '<div class="overlay" ' + on(function () { state.stack = []; render(); }) + ' data-bg="1"><div class="drawer" role="dialog" aria-modal="true" aria-label="' + esc(d.title) + '">' +
-    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#0F766E">' + esc(d.tag) + '</span><span style="font-size:22px;font-weight:700">' + esc(d.title) + '</span><span style="font-size:14px;color:#475467">' + esc(d.sub) + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#866832">' + esc(d.tag) + '</span><span style="font-size:22px;font-weight:700">' + esc(d.title) + '</span><span style="font-size:14px;color:#595959">' + esc(d.sub) + '</span></div>' +
     '<div style="display:flex;gap:8px;flex-shrink:0">' + (state.stack.length > 1 ? '<button type="button" class="btn" ' + on(function () { state.stack.pop(); render(); }) + '>← Voltar</button>' : '') +
-    '<button type="button" class="btn" style="width:44px;padding:0;display:flex;align-items:center;justify-content:center" aria-label="Fechar" ' + on(function () { state.stack = []; render(); }) + '><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#344054" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
-    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">' + d.stats.map(function (s) { return '<div class="stat"><div style="font-size:12px;color:#475467">' + esc(s.k) + '</div><div style="font-size:18px;font-weight:700;margin-top:4px;color:' + s.c + '">' + esc(s.v) + '</div></div>'; }).join('') + '</div>' +
+    '<button type="button" class="btn" style="width:44px;padding:0;display:flex;align-items:center;justify-content:center" aria-label="Fechar" ' + on(function () { state.stack = []; render(); }) + '><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D3D3D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">' + d.stats.map(function (s) { return '<div class="stat"><div style="font-size:12px;color:#595959">' + esc(s.k) + '</div><div style="font-size:18px;font-weight:700;margin-top:4px;color:' + s.c + '">' + esc(s.v) + '</div></div>'; }).join('') + '</div>' +
     (d.msg ? '<div class="msg"><p style="margin:0 0 8px;font-size:12px;font-weight:600;color:#067647">Prévia da mensagem no WhatsApp</p><div>' + esc(d.msg) + '</div></div>' : '') +
     '<div><h3>' + esc(d.list) + '</h3>' + table(d.hs, rows) + '</div>' +
-    (d.note ? '<p style="margin:0;font-size:13px;color:#475467;line-height:1.5;background:#F9FAFB;border-radius:8px;padding:12px">' + esc(d.note) + '</p>' : '') +
-    '<div style="display:flex;flex-wrap:wrap;gap:8px">' + d.actions.map(function (a, i) { return '<button type="button" class="btn" style="border-color:#0F766E;background:' + (i ? '#fff' : '#0F766E') + ';color:' + (i ? '#0F766E' : '#fff') + '" title="Ilustrativo no protótipo">' + esc(a) + '</button>'; }).join('') + '</div>' +
+    (d.note ? '<p style="margin:0;font-size:13px;color:#595959;line-height:1.5;background:#F9FAFB;border-radius:8px;padding:12px">' + esc(d.note) + '</p>' : '') +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px">' + d.actions.map(function (a, i) { return '<button type="button" class="btn" style="border-color:#866832;background:' + (i ? '#fff' : '#866832') + ';color:' + (i ? '#866832' : '#fff') + '" title="Ilustrativo no protótipo">' + esc(a) + '</button>'; }).join('') + '</div>' +
     '</div></div>';
 }
 function render() {
@@ -219,9 +350,9 @@ function render() {
   var tabs = [['overview', 'Visão geral'], ['returns', 'Retornos e retrabalho'], ['leads', 'Leads e conversão'], ['whats', 'WhatsApp']];
   var body = { overview: overview, returns: returnsTab, leads: leadsTab, whats: whatsTab }[state.tab]();
   document.getElementById('app').innerHTML =
-    '<header><div style="display:flex;align-items:center;gap:12px"><div class="logo">K</div><div><div style="font-weight:700;font-size:16px">Clínica Odonto Kurita</div><div style="font-size:12px;color:#475467">Painel de gestão · por Parsero</div></div></div>' +
+    '<header><div style="display:flex;align-items:center;gap:12px"><img class="logo" src="https://static.wixstatic.com/media/110553_3a385c804ea64c29b467ccd35aa105b5~mv2.png/v1/crop/x_0,y_248,w_1080,h_591/fill/w_230,h_120,al_c,q_90/logo-odonto-kurita.png" alt="Clínica Odonto Kurita"><span class="sep"></span><div><div class="ttl" style="font-weight:800;font-size:16px">Painel de gestão</div><div style="font-size:12px;color:#595959">Clínica Odonto Kurita · por Parsero</div></div></div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip"><i></i>Clinicorp · agenda e financeiro</span><span class="chip"><i></i>appCRC · leads</span><span class="chip"><i></i>Digisac · WhatsApp</span>' +
-    '<label for="periodo" style="font-size:12px;color:#475467;margin-left:8px">Período</label><select id="periodo"><option>Novembro/2026</option><option>Outubro/2026</option><option>Últimos 90 dias</option></select></div></header>' +
+    '<label for="periodo" style="font-size:12px;color:#595959;margin-left:8px">Período</label><select id="periodo"><option>Novembro/2026</option><option>Outubro/2026</option><option>Últimos 90 dias</option></select></div></header>' +
     '<div class="banner">Protótipo com dados fictícios. Na versão real, os números vêm da API da Clinicorp, do appCRC e da Digisac/WhatsApp. Clique nos cards e nomes para ver os detalhes.</div>' +
     '<div class="wrap"><nav aria-label="Seções">' + tabs.map(function (t) { return '<button type="button" class="' + (state.tab === t[0] ? 'on' : '') + '" ' + on(function () { state.tab = t[0]; state.stack = []; render(); }) + '>' + t[1] + '</button>'; }).join('') + '</nav>' +
     '<main>' + body + '</main></div>' + drawer();
@@ -232,6 +363,7 @@ document.addEventListener('click', function (e) {
   if (el.dataset.bg && e.target !== el) return;
   H[+el.dataset.h]();
 });
+document.addEventListener('input', function (e) { if (e.target.id === 'wa-draft') WA.draft = e.target.value; });
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape' && state.stack.length) { state.stack = []; render(); }
 });

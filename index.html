@@ -47,6 +47,11 @@ main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .stat{background:#FAF8F4;border:1px solid #EEE6D6;border-radius:2px;padding:12px}
 .msg{background:#E7F8F0;border-radius:12px;padding:16px}
 .msg div{background:#fff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-line;max-width:380px}
+.flow-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.flow-step{width:200px;min-height:170px;gap:6px;padding:14px}
+.flow-n{width:24px;height:24px;border-radius:50%;background:#866832;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.flow-arrow{align-self:center;color:#C7A96E;font-size:20px;font-weight:700}
+@media (max-width:700px){.flow-row{flex-direction:column}.flow-step{width:100%;min-height:0}.flow-arrow{transform:rotate(90deg)}}
 .wa-inbox{display:grid;grid-template-columns:300px minmax(0,1fr) 270px;height:640px;border:1px solid #E5E5E5;background:#fff}
 .wa-col{display:flex;flex-direction:column;min-height:0}.wa-list{border-right:1px solid #E5E5E5}.wa-mid{background:#FBFAF8}
 .wa-rail{border-left:1px solid #E5E5E5;padding:18px;gap:16px;overflow-y:auto}
@@ -330,6 +335,88 @@ function whatsTab() {
     (WA.view === 'inbox' ? waInbox() : waAutos());
 }
 
+var WHO = { ia: ['IA Parsero', '#F1EAF7', '#5B2B73'], auto: ['Automático', '#EAF2FF', '#2F4C7E'], rec: ['Recepção', '#F6F1E7', '#6B5226'], dent: ['Dentista', '#E4F8E7', '#195C2E'], fin: ['Financeiro', '#FEEFDC', '#694500'], apr: ['Aprovação humana', '#FFEBE8', '#862726'] };
+var FLOWS = [
+  { id: 'novo', name: 'Paciente novo', desc: 'Do primeiro contato até o tratamento começar. É onde a clínica mais perde dinheiro: lead que esfria e orçamento que fica parado.',
+    kpi: [['Leads no mês', '238'], ['Viraram tratamento', '21%'], ['Tempo até 1º contato', '4 min']],
+    steps: [
+      { t: 'Lead chega', who: 'auto', sys: 'appCRC · Instagram, Google, site', n: 238, d: 'Todo lead entra no appCRC com a origem marcada. O Parsero cria a conversa no WhatsApp na hora.', sla: 'imediato' },
+      { t: '1º contato', who: 'ia', sys: 'Digisac · WhatsApp', n: 201, d: 'A IA responde em minutos, 24h por dia, tira dúvidas com a base de conhecimento da clínica e qualifica: tratamento de interesse, orçamento, melhor horário.', sla: 'até 5 min', msg: 'Olá! Aqui é a Clínica Odonto Kurita 😊 Vi que você tem interesse em lentes de contato. Posso te contar como funciona a avaliação?', warn: '37 leads sem resposta em 48 h' },
+      { t: 'Avaliação agendada', who: 'apr', sys: 'Clinicorp · agenda', n: 112, d: 'A IA propõe um horário livre da agenda da Clinicorp. A recepção aprova com um toque e o paciente recebe a confirmação.', sla: 'no mesmo dia' },
+      { t: 'Lembrete da consulta', who: 'auto', sys: 'Digisac + Clinicorp', n: 112, d: 'Lembrete 24 h antes e outro 2 h antes, com opção de confirmar ou remarcar pelo próprio WhatsApp.', sla: '24 h e 2 h antes', msg: 'Olá, Eduarda! Lembrando da sua avaliação amanhã, 06/12, às 9h com a Dra. Ana.\n\nResponda 1 para confirmar ou 2 para remarcar.' },
+      { t: 'Avaliação realizada', who: 'dent', sys: 'Clinicorp · prontuário', n: 89, d: 'O dentista faz a avaliação e registra o plano de tratamento com o número de sessões previstas. É esse número que alimenta o controle de retrabalho.', sla: '—' },
+      { t: 'Orçamento apresentado', who: 'rec', sys: 'Clinicorp · orçamentos', n: 74, d: 'A recepção apresenta o orçamento e as formas de pagamento. O orçamento fica registrado na Clinicorp.', sla: 'no dia da avaliação' },
+      { t: 'Follow-up do orçamento', who: 'ia', sys: 'Digisac · WhatsApp', n: 41, d: 'Se o orçamento não for aprovado, a IA retoma o contato em D+2 e D+7, responde objeções e oferece parcelamento. Se o paciente pedir, passa para a recepção.', sla: 'D+2 e D+7', msg: 'Oi, Lucas! Ficou alguma dúvida sobre o orçamento do implante? Lembrando que dá para parcelar em até 12x no cartão 🙂', warn: '23 orçamentos aprovados sem agenda' },
+      { t: 'Tratamento iniciado', who: 'rec', sys: 'Clinicorp · agenda', n: 50, d: 'Orçamento aprovado e primeira sessão marcada. O paciente passa para o fluxo de tratamento.', sla: '—' }
+    ] },
+  { id: 'trat', name: 'Durante o tratamento', desc: 'Acompanha cada sessão e pega o retrabalho cedo, antes do paciente voltar com problema.',
+    kpi: [['Tratamentos ativos', '186'], ['Taxa de retrabalho', '9%'], ['Relatos de desconforto', '14']],
+    steps: [
+      { t: 'Sessão realizada', who: 'dent', sys: 'Clinicorp · agenda', n: 412, d: 'Cada sessão marcada como realizada na Clinicorp dispara o restante do fluxo.', sla: '—' },
+      { t: 'Pesquisa pós-procedimento', who: 'auto', sys: 'Digisac · WhatsApp', n: 205, d: 'No dia seguinte, o paciente recebe uma pergunta simples sobre como está. Resposta em 1 toque.', sla: 'D+1', msg: 'Oi, Maria! Como você está depois da restauração de ontem?\n\n1 — Tudo bem\n2 — Sinto um pouco de sensibilidade\n3 — Estou com dor' },
+      { t: 'Relato de desconforto', who: 'apr', sys: 'Parsero · tarefas', n: 14, d: 'Resposta 2 ou 3 vira tarefa para o dentista responsável e a IA oferece um horário de retorno. Nada é decidido sem a equipe.', sla: 'em até 2 h', warn: '3 relatos sem retorno da equipe' },
+      { t: 'Controle de sessões', who: 'auto', sys: 'Clinicorp · plano × agenda', n: 29, d: 'Compara as sessões previstas no plano com as realizadas. Sessão a mais vira alerta de retrabalho por dentista e por procedimento.', sla: 'contínuo', link: 'returns' },
+      { t: 'Tratamento concluído', who: 'dent', sys: 'Clinicorp', n: 132, d: 'O dentista fecha o tratamento e o paciente entra no fluxo de pós-tratamento e retorno.', sla: '—' }
+    ] },
+  { id: 'ret', name: 'Pós-tratamento e retorno', desc: 'Faz o paciente voltar: avaliação no Google, retorno de manutenção no prazo certo e reativação de quem sumiu.',
+    kpi: [['Retornos agendados', '64'], ['Reativados no mês', '19'], ['Avaliações no Google', '+22']],
+    steps: [
+      { t: 'Pedido de avaliação', who: 'auto', sys: 'Digisac · WhatsApp', n: 132, d: 'Três dias depois do fim do tratamento, pede uma avaliação no Google — só para quem respondeu bem à pesquisa.', sla: 'D+3', msg: 'Maria, ficamos felizes em cuidar do seu sorriso! 😊 Se puder, deixe sua avaliação no Google, ajuda muito a clínica: [link]' },
+      { t: 'Retorno de manutenção', who: 'ia', sys: 'Clinicorp + Digisac', n: 88, d: 'Cada procedimento tem seu prazo de retorno: limpeza em 6 meses, implante em 1 ano, troca de alinhadores do Invisalign. A IA chama o paciente na data certa e já oferece horário.', sla: 'conforme o procedimento' },
+      { t: 'Reativação de inativos', who: 'ia', sys: 'Clinicorp · histórico', n: 140, d: 'Paciente sem visita há mais de 6 meses recebe uma mensagem personalizada. Os disparos respeitam limite diário e janela de horário.', sla: 'mensal', msg: 'Olá, Karina! Faz 7 meses desde a sua última visita. Que tal agendar sua limpeza e revisão?\n\nÉ só responder com o melhor dia para você.' },
+      { t: 'Indicação', who: 'rec', sys: 'appCRC', n: 42, d: 'Paciente satisfeito é convidado a indicar. Indicação é a origem que mais converte (38%), então ela entra no appCRC marcada.', sla: '—' }
+    ] },
+  { id: 'falta', name: 'Faltas e agenda', desc: 'Cada horário vazio é faturamento perdido. Este fluxo reduz falta e preenche buraco na agenda.',
+    kpi: [['Taxa de faltas', '9,7%'], ['Horários recuperados', '31'], ['Na lista de espera', '18']],
+    steps: [
+      { t: 'Consulta sem confirmação', who: 'auto', sys: 'Digisac + Clinicorp', n: 12, d: 'Se o paciente não confirmou até 2 h antes, a recepção recebe um alerta para ligar.', sla: '2 h antes', warn: '12 consultas de amanhã sem confirmação' },
+      { t: 'Falta registrada', who: 'rec', sys: 'Clinicorp · agenda', n: 40, d: 'A falta marcada na Clinicorp dispara a mensagem de reagendamento.', sla: '—' },
+      { t: 'Reagendamento', who: 'ia', sys: 'Digisac · WhatsApp', n: 26, d: 'No mesmo dia, a IA manda uma mensagem acolhedora com 2 opções de horário. Sem tom de cobrança.', sla: 'mesmo dia', msg: 'Oi, Ana! Sentimos sua falta hoje 😊 Aconteceu alguma coisa? Tenho horário quinta às 14h ou sexta às 9h para remarcar.' },
+      { t: 'Encaixe da lista de espera', who: 'apr', sys: 'Clinicorp · agenda', n: 18, d: 'Quando um horário abre por cancelamento, a IA oferece para quem está na lista de espera daquele dentista. A recepção confirma.', sla: 'assim que abrir' }
+    ] },
+  { id: 'fin', name: 'Financeiro', desc: 'Cuida do que entra depois do orçamento aprovado, sem a recepção precisar cobrar paciente por paciente.',
+    kpi: [['A receber', 'R$ 44.300'], ['Inadimplência', '3,1%'], ['Pagos após lembrete', '72%']],
+    steps: [
+      { t: 'Orçamento aprovado', who: 'rec', sys: 'Clinicorp · orçamentos', n: 50, d: 'Forma de pagamento e parcelas registradas na Clinicorp.', sla: '—' },
+      { t: 'Lembrete de parcela', who: 'auto', sys: 'Digisac · WhatsApp', n: 96, d: '3 dias antes do vencimento, o paciente recebe o lembrete com o link do boleto ou a chave Pix.', sla: 'D-3', msg: 'Olá, João! Passando para lembrar que a parcela 3/10 do seu tratamento vence na sexta, 05/12. Segue o link para pagamento: [link]' },
+      { t: 'Parcela em atraso', who: 'apr', sys: 'Clinicorp · financeiro', n: 7, d: 'Atraso vira tarefa para o financeiro. A mensagem de cobrança é sugerida pela IA, mas só sai com aprovação.', sla: 'D+3', warn: '7 parcelas em atraso' },
+      { t: 'Quitado', who: 'fin', sys: 'Clinicorp', n: 38, d: 'Pagamento confirmado na Clinicorp, sem mais mensagens para o paciente.', sla: '—' }
+    ] }
+];
+var FL = { flow: 'novo', off: {} };
+function whoBadge(k) { return badge(WHO[k]); }
+function stepDetail(f, s, i) {
+  var key = f.id + i;
+  var rows = [['E. V.', 'Instagram', 'há 2 h'], ['L. F.', 'Google', 'há 1 dia'], ['K. M.', 'Paciente', 'há 3 dias']];
+  return det({ tag: 'Fluxo · ' + f.name, title: s.t, sub: s.sys, msg: s.msg || '',
+    stats: [st('Nesta etapa', s.n + (s.n === 1 ? ' paciente' : ' pacientes')), st('Quem faz', WHO[s.who][0]), st('Prazo', s.sla), st('Situação', s.warn ? s.warn : 'em dia', s.warn ? '#A92227' : '#195C2E')],
+    list: 'Exemplos nesta etapa', hs: ['Paciente', 'Origem', 'Entrou na etapa'], rows: rows, note: s.d,
+    actions: s.msg ? [FL.off[key] ? 'Ativar automação' : 'Pausar automação', 'Editar mensagem'] : ['Ver lista completa'] });
+}
+function fluxosTab() {
+  var f = FLOWS.filter(function (x) { return x.id === FL.flow; })[0];
+  var chips = FLOWS.map(function (x) { var a = x.id === FL.flow; return '<button type="button" ' + on(function () { FL.flow = x.id; render(); }) + ' style="border:1px solid ' + (a ? '#866832' : '#D0D0D0') + ';background:' + (a ? '#866832' : '#fff') + ';color:' + (a ? '#fff' : '#3D3D3D') + ';padding:0 16px;min-height:40px;font-size:14px;font-weight:600">' + esc(x.name) + '</button>'; }).join('');
+  var steps = f.steps.map(function (s, i) {
+    var key = f.id + i, paused = FL.off[key];
+    var card = '<button type="button" class="card flow-step" ' + on(function () { show(stepDetail(f, s, i)); }) + '>' +
+      '<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span class="flow-n">' + (i + 1) + '</span>' + whoBadge(s.who) + '</span>' +
+      '<b class="ttl" style="font-size:15px">' + esc(s.t) + '</b>' +
+      '<span style="font-size:12.5px;color:#595959">' + esc(s.sys) + '</span>' +
+      '<span style="display:flex;justify-content:space-between;width:100%;align-items:baseline;margin-top:auto"><span style="font-size:22px;font-weight:800;color:#7A5F2F" class="ttl">' + s.n + '</span><span style="font-size:12px;color:#595959">prazo: ' + esc(s.sla) + '</span></span>' +
+      (s.warn ? '<span style="font-size:12px;font-weight:600;color:#A92227">⚠ ' + esc(s.warn) + '</span>' : '') +
+      (s.msg ? '<span style="font-size:12px;font-weight:600;color:' + (paused ? '#694500' : '#195C2E') + '">' + (paused ? '⏸ automação pausada' : '● automação ativa') + '</span>' : '') +
+      '</button>';
+    return card + (i < f.steps.length - 1 ? '<span class="flow-arrow" aria-hidden="true">→</span>' : '');
+  }).join('');
+  var legend = Object.keys(WHO).map(function (k) { return whoBadge(k); }).join(' ');
+  return '<h1>Fluxos de trabalho</h1><p style="margin:0;font-size:14px;color:#595959;max-width:820px">As rotinas da clínica, etapa por etapa: o que acontece sozinho, o que a IA faz e onde a equipe entra. Clique numa etapa para ver os pacientes e a mensagem enviada.</p>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px">' + chips + '</div>' +
+    '<section class="box" style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px"><div style="max-width:560px"><h2 style="margin-bottom:4px">' + esc(f.name) + '</h2><p style="margin:0;font-size:14px;color:#595959">' + esc(f.desc) + '</p></div>' +
+    '<div style="display:flex;gap:24px;flex-wrap:wrap">' + f.kpi.map(function (k) { return '<div><div class="k-l" style="font-size:12.5px">' + esc(k[0]) + '</div><div class="ttl" style="font-size:22px;font-weight:800;color:#7A5F2F">' + esc(k[1]) + '</div></div>'; }).join('') + '</div></div>' +
+    '<div class="flow-row">' + steps + '</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:#595959">Quem faz cada etapa: ' + legend + '</div></section>';
+}
+
 function drawer() {
   if (!state.stack.length) return '';
   var d = state.stack[state.stack.length - 1];
@@ -347,8 +434,8 @@ function drawer() {
 }
 function render() {
   H = [];
-  var tabs = [['overview', 'Visão geral'], ['returns', 'Retornos e retrabalho'], ['leads', 'Leads e conversão'], ['whats', 'WhatsApp']];
-  var body = { overview: overview, returns: returnsTab, leads: leadsTab, whats: whatsTab }[state.tab]();
+  var tabs = [['overview', 'Visão geral'], ['returns', 'Retornos e retrabalho'], ['leads', 'Leads e conversão'], ['fluxos', 'Fluxos de trabalho'], ['whats', 'WhatsApp']];
+  var body = { overview: overview, returns: returnsTab, leads: leadsTab, fluxos: fluxosTab, whats: whatsTab }[state.tab]();
   document.getElementById('app').innerHTML =
     '<header><div style="display:flex;align-items:center;gap:12px"><img class="logo" src="https://static.wixstatic.com/media/110553_3a385c804ea64c29b467ccd35aa105b5~mv2.png/v1/crop/x_0,y_248,w_1080,h_591/fill/w_230,h_120,al_c,q_90/logo-odonto-kurita.png" alt="Clínica Odonto Kurita"><span class="sep"></span><div><div class="ttl" style="font-weight:800;font-size:16px">Painel de gestão</div><div style="font-size:12px;color:#595959">Clínica Odonto Kurita · por Parsero</div></div></div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip"><i></i>Clinicorp · agenda e financeiro</span><span class="chip"><i></i>appCRC · leads</span><span class="chip"><i></i>Digisac · WhatsApp</span>' +

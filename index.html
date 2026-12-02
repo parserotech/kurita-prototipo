@@ -3,66 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clínica Odonto Kurita — Painel de gestão (protótipo Parsero)</title>
+<title>Parsero · Clínica Odonto Kurita (protótipo)</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F7F7F7;font-family:Barlow,system-ui,sans-serif;color:#141414}
-button{font-family:inherit;cursor:pointer}
-h1,h2,h3,.k-v,.ttl{font-family:Mulish,Barlow,sans-serif}h1{margin:0;font-size:28px;font-weight:800;color:#7A5F2F}h2{margin:0 0 12px;font-size:17px;font-weight:800;color:#141414}h3{margin:0 0 8px;font-size:15px;font-weight:800}
-p.sub{margin:-8px 0 12px;font-size:13px;color:#595959}
+body{margin:0;background:#FAF6F1;font-family:'Instrument Sans',-apple-system,'Segoe UI',Roboto,system-ui,sans-serif;color:#231E19;font-size:14px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+h1,h2,h3,.k-v,.ttl{font-family:'Instrument Sans',system-ui,sans-serif}
+h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em}
+h2{margin:0 0 12px;font-size:16px;font-weight:600}
+h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.lead{margin:6px 0 0;font-size:14px;color:#68625C;max-width:760px}
+p.sub{margin:-8px 0 12px;font-size:13px;color:#68625C}
 table{border-collapse:collapse;width:100%}
-th{text-align:left;font-size:12px;font-weight:600;color:#595959;padding:10px 12px;border-bottom:1px solid #E5E5E5;white-space:nowrap}
-td{font-size:14px;padding:12px;border-bottom:1px solid #F1EEE8;white-space:nowrap}
-.wrap{display:flex;flex-wrap:wrap;gap:24px;padding:24px;max-width:1440px;margin:0 auto}
-header{background:#fff;border-bottom:1px solid #E5E5E5;padding:16px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.logo{height:48px;width:auto;display:block}.sep{width:1px;height:36px;background:#E5E5E5}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 10px;border-radius:2px;background:#F7F7F7;color:#595959;border:1px solid #E5E5E5}
-.chip i{width:6px;height:6px;border-radius:50%;background:#17B26A}
-select{font-family:inherit;font-size:14px;padding:8px 10px;border:1px solid #D0D0D0;border-radius:0;background:#fff;min-height:40px}
-.banner{background:#F6F1E7;color:#6B5226;font-size:13px;padding:8px 24px;border-bottom:1px solid #E8DCC4}
-nav{flex:1 1 200px;max-width:240px;display:flex;flex-direction:column;gap:4px}
-nav button{text-align:left;border:0;border-radius:0;padding:12px 14px;min-height:44px;font-size:14px;font-weight:600;background:transparent;color:#3D3D3D}
-nav button.on{background:#fff;color:#7A5F2F;box-shadow:inset 3px 0 0 #99783F}
-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-.box{background:#fff;border:1px solid #E5E5E5;border-radius:2px;padding:20px}
-.row{display:flex;flex-wrap:wrap;gap:16px}
-.card{font:inherit;color:inherit;text-align:left;width:100%;background:#fff;border:1px solid #E5E5E5;border-radius:2px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:#99783F;box-shadow:0 2px 8px rgba(16,24,40,.08)}
-.card.flat{border-color:transparent;padding:6px;flex-direction:row;align-items:center;gap:12px;min-height:40px;border-radius:2px}
-.k-l{font-size:14px;color:#595959}.k-v{font-size:28px;font-weight:800}.k-n{font-size:12px;color:#595959}
-.k-f{display:flex;justify-content:space-between;width:100%;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#595959}
-.k-f b{color:#7A5F2F}
-.bar{flex:1;background:#F1EEE8;border-radius:2px;display:block}
-.bar span{display:block;border-radius:2px;height:100%}
-.lnk{font:inherit;font-weight:600;color:#7A5F2F;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
-.pill{font-size:12px;font-weight:600;padding:4px 8px;border-radius:999px}
+th{text-align:left;font-size:12px;font-weight:600;color:#68625C;padding:10px 12px;border-bottom:1px solid #E2DDD7;white-space:nowrap;background:#F6F0EA}
+td{font-size:14px;padding:12px;border-bottom:1px solid #F0EAE4;white-space:nowrap}
+select{font-family:inherit;font-size:14px;padding:7px 10px;border:1px solid #D5D0CA;border-radius:8px;background:#fff;min-height:36px;color:#231E19}
+.shell{display:flex;min-height:100vh}
+.side{width:244px;flex:none;background:#F6F0EA;border-right:1px solid #E2DDD7;padding:18px 12px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.plogo{height:30px;width:auto;align-self:flex-start;margin-left:6px}
+.tenant{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #F1E2F5;border-radius:12px;padding:10px;box-shadow:inset 3px 0 0 #8A3AA0}
+.tenant img{height:34px;width:auto;flex:none}
+.tenant b{font-size:13px;display:block}.tenant span{font-size:11.5px;color:#7A2A90}
+.navg{display:flex;flex-direction:column;gap:2px}
+.navg-t{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#68625C;padding:6px 10px 4px;display:flex;align-items:center;gap:6px}
+.navg-t.k{color:#7A2A90}.navg-t.k::before{content:'';width:7px;height:7px;border-radius:50%;background:#8A3AA0}
+.navi{display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px;font-size:14px;font-weight:500;color:#231E19;min-height:38px}
+.navi:hover{background:#F0EAE4}.navi.on{background:#fff;color:#611C74;font-weight:600;box-shadow:0 1px 2px rgba(35,30,25,.06)}
+.navi.on svg{color:#8A3AA0}
+.side-foot{margin-top:auto;font-size:11.5px;color:#68625C;padding:0 6px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:12px 28px;border-bottom:1px solid #E2DDD7;background:#FAF6F1}
+.proto{margin-right:auto;font-size:12.5px;font-weight:600;color:#7A2A90;background:#F9F2FB;border:1px solid #F1E2F5;border-radius:999px;padding:4px 10px}
+.content{padding:24px 28px 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px;background:#fff;color:#68625C;border:1px solid #E2DDD7}
+.chip i{width:6px;height:6px;border-radius:50%;background:#C69D63}
+.chipbtn{border:1px solid #D5D0CA;background:#fff;border-radius:8px;padding:0 14px;min-height:36px;font-size:13.5px;font-weight:500}
+.chipbtn.on{background:#8A3AA0;border-color:#8A3AA0;color:#fff}
+.seg{display:flex;border:1px solid #D5D0CA;border-radius:8px;overflow:hidden;background:#fff;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:0 12px;min-height:36px;font-size:13px;font-weight:500;border-right:1px solid #E2DDD7}
+.seg button:last-child{border-right:0}.seg button.on{background:#F1E2F5;color:#611C74;font-weight:600}
+.ktag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#7A2A90;background:#F9F2FB;border:1px solid #F1E2F5;border-radius:999px;padding:4px 12px 4px 6px}
+.ktag img{height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.box{background:#fff;border:1px solid #E2DDD7;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(35,30,25,.04)}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.card{font:inherit;color:inherit;text-align:left;width:100%;background:#fff;border:1px solid #E2DDD7;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s;box-shadow:0 1px 2px rgba(35,30,25,.04)}
+.card:hover{border-color:#AFAAA4;box-shadow:0 4px 12px rgba(35,30,25,.08)}
+.card.flat{border-color:transparent;padding:6px;flex-direction:row;align-items:center;gap:12px;min-height:40px;border-radius:8px;box-shadow:none}
+.k-l{font-size:13px;color:#68625C}.k-v{font-size:28px;font-weight:600;letter-spacing:-.02em}.k-n{font-size:12.5px;color:#68625C}
+.k-f{display:flex;justify-content:space-between;width:100%;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#68625C}
+.k-f b{color:#8A3AA0}
+.bar{flex:1;background:#F0EAE4;border-radius:6px;display:block}
+.bar span{display:block;border-radius:6px;height:100%}
+.lnk{font:inherit;font-weight:600;color:#8A3AA0;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#7A2A90}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .scroll{overflow-x:auto}
-.overlay{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:rgba(16,24,40,.45)}
-.drawer{width:100%;max-width:540px;height:100%;overflow-y:auto;background:#fff;padding:24px;display:flex;flex-direction:column;gap:20px;box-shadow:-8px 0 24px rgba(16,24,40,.15)}
-.btn{min-height:44px;padding:0 16px;border:1px solid #D0D0D0;border-radius:0;background:#fff;font-size:14px;font-weight:600;color:#3D3D3D}
-.stat{background:#FAF8F4;border:1px solid #EEE6D6;border-radius:2px;padding:12px}
-.msg{background:#E7F8F0;border-radius:12px;padding:16px}
-.msg div{background:#fff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-line;max-width:380px}
+.overlay{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:rgba(35,30,25,.40)}
+.drawer{width:100%;max-width:540px;height:100%;overflow-y:auto;background:#fff;padding:24px;display:flex;flex-direction:column;gap:20px;box-shadow:0 18px 44px rgba(35,30,25,.20)}
+.btn{min-height:40px;padding:0 16px;border:1px solid #D5D0CA;border-radius:8px;background:#fff;font-size:14px;font-weight:600;color:#231E19}
+.btn:hover{border-color:#AFAAA4}
+.stat{background:#FAF6F1;border:1px solid #E2DDD7;border-radius:12px;padding:12px}
+.msg{background:#E4F8E7;border-radius:12px;padding:16px}
+.msg div{background:#fff;border-radius:13px 13px 13px 4px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-line;max-width:380px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid #F0EAE4}
+.task:last-child{border-bottom:0}.task.done span{text-decoration:line-through;color:#8A8580}
+.check{width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid #AFAAA4;background:#fff;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.task.done .check{background:#2C974F;border-color:#2C974F}
+.ag-grid{display:flex;min-width:880px}
+.ag-hours{position:relative;width:58px;flex:none;margin-top:52px}
+.ag-hour{position:absolute;left:0;right:8px;text-align:right;font-size:11.5px;color:#68625C;transform:translateY(-7px)}
+.ag-col{flex:1;min-width:190px;border-left:1px solid #E2DDD7}
+.ag-head{width:100%;height:52px;border:0;border-bottom:1px solid #E2DDD7;background:#F6F0EA;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 12px;font-size:14px;font-weight:600}
+.ag-head span{font-size:11.5px;font-weight:500;color:#68625C}.ag-head:hover{color:#611C74}
+.ag-body{position:relative}
+.ag-line{position:absolute;left:0;right:0;border-top:1px dashed #F0EAE4}
+.ag-block{position:absolute;left:6px;right:6px;border:1px solid rgba(35,30,25,.08);border-left:4px solid;border-radius:8px;padding:5px 8px;text-align:left;display:flex;flex-direction:column;gap:1px;overflow:hidden;font-size:12px;line-height:1.3}
+.ag-block b{font-size:12.5px}.ag-block:hover{box-shadow:0 4px 12px rgba(35,30,25,.12);z-index:2}
+.kb{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;align-items:flex-start}
+.kb-col{flex:0 0 250px;background:#F6F0EA;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.kb-head{background:#fff;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.kb-head span{font-size:12px;color:#68625C}
+.kb-card{background:#fff;border:1px solid #E2DDD7;border-radius:12px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#68625C}
+.kb-card b{font-size:14px;color:#231E19}.kb-card:hover{border-color:#AFAAA4}
 .flow-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
 .flow-step{width:200px;min-height:170px;gap:6px;padding:14px}
-.flow-n{width:24px;height:24px;border-radius:50%;background:#866832;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.flow-arrow{align-self:center;color:#C7A96E;font-size:20px;font-weight:700}
-@media (max-width:700px){.flow-row{flex-direction:column}.flow-step{width:100%;min-height:0}.flow-arrow{transform:rotate(90deg)}}
-.wa-inbox{display:grid;grid-template-columns:300px minmax(0,1fr) 270px;height:640px;border:1px solid #E5E5E5;background:#fff}
-.wa-col{display:flex;flex-direction:column;min-height:0}.wa-list{border-right:1px solid #E5E5E5}.wa-mid{background:#FBFAF8}
-.wa-rail{border-left:1px solid #E5E5E5;padding:18px;gap:16px;overflow-y:auto}
+.flow-n{width:24px;height:24px;border-radius:50%;background:#8A3AA0;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.flow-arrow{align-self:center;color:#B574C9;font-size:20px;font-weight:700}
+.wa-inbox{display:grid;grid-template-columns:300px minmax(0,1fr) 270px;height:660px;border:1px solid #E2DDD7;background:#fff;border-radius:14px;overflow:hidden}
+.wa-col{display:flex;flex-direction:column;min-height:0}.wa-list{border-right:1px solid #E2DDD7}.wa-mid{background:#FCF8F5}
+.wa-rail{border-left:1px solid #E2DDD7;padding:18px;gap:16px;overflow-y:auto}
 .wa-thread{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
-.wa-item{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #F1F1F1;padding:12px 16px;font:inherit;color:inherit}
-.wa-item:hover{background:#FAF8F4 !important}
-.wa-av{width:36px;height:36px;border-radius:50%;background:#E8DCC4;color:#6B5226;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
-.wa-unread{min-width:20px;height:20px;border-radius:10px;background:#866832;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.wa-item{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #F0EAE4;padding:12px 16px;font:inherit;color:inherit}
+.wa-item:hover{background:#FAF6F1 !important}
+.wa-av{width:36px;height:36px;border-radius:50%;background:#E6CEED;color:#611C74;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.wa-unread{min-width:20px;height:20px;border-radius:10px;background:#8A3AA0;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
 @media (max-width:1200px){.wa-inbox{grid-template-columns:260px minmax(0,1fr)}.wa-rail{display:none}}
-@media (max-width:760px){.wa-inbox{grid-template-columns:1fr;height:auto}.wa-list{max-height:280px;border-right:0;border-bottom:1px solid #E5E5E5}.wa-mid{height:560px}}
-@media (max-width:700px){nav{max-width:none;flex-direction:row;overflow-x:auto}nav button{white-space:nowrap}}
+@media (max-width:900px){.shell{flex-direction:column}.side{width:auto;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.side nav{display:flex;gap:4px;overflow-x:auto;width:100%}.navg{flex-direction:row}.navg-t,.side-foot{display:none}.navi{white-space:nowrap}.content,.topbar{padding-left:16px;padding-right:16px}}
+@media (max-width:760px){.wa-inbox{grid-template-columns:1fr;height:auto}.wa-list{max-height:280px;border-right:0;border-bottom:1px solid #E2DDD7}.wa-mid{height:560px}.flow-row{flex-direction:column}.flow-step{width:100%;min-height:0}.flow-arrow{transform:rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -75,11 +116,11 @@ var DENT = {
   'Dr. Diego': { ocup: '83%', fat: 'R$ 52.600', cons: 114, faltas: 9, rate: 11, extra: 9, agenda: [['08:00', 'J. P.', 'Canal — 4ª sessão'], ['10:00', 'F. M.', 'Prótese — ajuste de grampo'], ['13:00', 'G. T.', 'Implante — avaliação'], ['16:00', 'V. B.', 'Extração']] }
 };
 var PAC = {
-  'M. S.': { proc: 'Restauração em resina (dente 36)', d: 'Dr. Rafael', prev: 1, real: 3, val: 'R$ 380', orig: 'Instagram', why: 'Sensibilidade, ajuste oclusal', status: 'Em aberto', ses: [['04/11', 'Restauração realizada', 'Plano: 1 sessão'], ['12/11', 'Retorno', 'Sensibilidade ao frio'], ['21/11', 'Retorno', 'Ajuste oclusal']], wa: 'Na pesquisa pós-procedimento (05/11) relatou dor ao mastigar.' },
-  'J. P.': { proc: 'Canal em molar (dente 46)', d: 'Dr. Diego', prev: 2, real: 4, val: 'R$ 1.450', orig: 'Indicação', why: 'Retratamento', status: 'Em aberto', ses: [['03/11', 'Abertura e instrumentação', 'Plano: 2 sessões'], ['10/11', 'Obturação', ''], ['19/11', 'Retorno', 'Dor persistente'], ['28/11', 'Retratamento', 'Canal refeito']], wa: 'Confirmou todas as consultas pelo WhatsApp.' },
-  'R. A.': { proc: 'Restauração em resina (dente 11)', d: 'Dr. Rafael', prev: 1, real: 2, val: 'R$ 420', orig: 'Google', why: 'Fratura da restauração', status: 'Resolvido', ses: [['06/11', 'Restauração realizada', 'Plano: 1 sessão'], ['18/11', 'Retorno', 'Restauração fraturou']], wa: 'Pediu reagendamento pelo WhatsApp em 17/11.' },
-  'C. L.': { proc: 'Coroa provisória', d: 'Dra. Carla', prev: 2, real: 3, val: 'R$ 2.100', orig: 'Indicação', why: 'Provisório soltou', status: 'Resolvido', ses: [['05/11', 'Preparo e provisório', 'Plano: 2 sessões'], ['14/11', 'Retorno', 'Provisório soltou'], ['26/11', 'Moldagem', '']], wa: 'Mandou foto do provisório solto pelo WhatsApp.' },
-  'F. M.': { proc: 'Prótese parcial removível', d: 'Dr. Diego', prev: 3, real: 5, val: 'R$ 3.200', orig: 'Instagram', why: 'Ajuste de grampo', status: 'Em aberto', ses: [['01/11', 'Moldagem', 'Plano: 3 sessões'], ['08/11', 'Prova', ''], ['15/11', 'Instalação', ''], ['22/11', 'Retorno', 'Grampo machucando'], ['29/11', 'Retorno', 'Novo ajuste']], wa: 'Ainda não respondeu à pesquisa de satisfação.' },
+  'M. S.': { proc: 'Restauração em resina (dente 36)', d: 'Dr. Rafael', prev: 1, real: 3, val: 'R$ 380', orig: 'Instagram', why: 'Ajuste oclusal', status: 'Em aberto', ses: [['04/11', 'Restauração realizada', 'Plano: 1 sessão'], ['12/11', 'Retorno', 'Não previsto no plano'], ['21/11', 'Retorno', 'Ajuste oclusal']], wa: 'Na pesquisa pós-procedimento (05/11) relatou dor ao mastigar.' },
+  'J. P.': { proc: 'Canal em molar (dente 46)', d: 'Dr. Diego', prev: 2, real: 4, val: 'R$ 1.450', orig: 'Indicação', why: 'Retratamento', status: 'Em aberto', ses: [['03/11', 'Abertura e instrumentação', 'Plano: 2 sessões'], ['10/11', 'Obturação', ''], ['19/11', 'Retorno', 'Não previsto no plano'], ['28/11', 'Retratamento', 'Canal refeito']], wa: 'Confirmou todas as consultas pelo WhatsApp.' },
+  'R. A.': { proc: 'Restauração em resina (dente 11)', d: 'Dr. Rafael', prev: 1, real: 2, val: 'R$ 420', orig: 'Google', why: 'Refação da restauração', status: 'Resolvido', ses: [['06/11', 'Restauração realizada', 'Plano: 1 sessão'], ['18/11', 'Retorno', 'Refação']], wa: 'Pediu reagendamento pelo WhatsApp em 17/11.' },
+  'C. L.': { proc: 'Coroa provisória', d: 'Dra. Carla', prev: 2, real: 3, val: 'R$ 2.100', orig: 'Indicação', why: 'Recolocação do provisório', status: 'Resolvido', ses: [['05/11', 'Preparo e provisório', 'Plano: 2 sessões'], ['14/11', 'Retorno', 'Recolocação do provisório'], ['26/11', 'Moldagem', '']], wa: 'Mandou foto do provisório solto pelo WhatsApp.' },
+  'F. M.': { proc: 'Prótese parcial removível', d: 'Dr. Diego', prev: 3, real: 5, val: 'R$ 3.200', orig: 'Instagram', why: 'Ajuste de grampo', status: 'Em aberto', ses: [['01/11', 'Moldagem', 'Plano: 3 sessões'], ['08/11', 'Prova', ''], ['15/11', 'Instalação', ''], ['22/11', 'Retorno', 'Ajuste'], ['29/11', 'Retorno', 'Novo ajuste']], wa: 'Ainda não respondeu à pesquisa de satisfação.' },
   'T. R.': { proc: 'Clareamento de consultório', d: 'Dra. Ana', prev: 2, real: 3, val: 'R$ 1.200', orig: 'Site', why: 'Sem motivo registrado', status: 'Revisar', ses: [['07/11', '1ª sessão', 'Plano: 2 sessões'], ['21/11', '2ª sessão', ''], ['02/12', '3ª sessão', 'Sem motivo no prontuário']], wa: 'Paciente pediu a 3ª sessão pelo WhatsApp.' }
 };
 var ORIG = {
@@ -94,7 +135,7 @@ var AUTOS = [
   { name: 'Pesquisa pós-procedimento', trigger: 'Sessão concluída', sent: 205, result: '14 relataram desconforto', msg: 'Oi, Maria! Como você está depois da restauração de ontem?\n\n1 — Tudo bem\n2 — Sinto um pouco de sensibilidade\n3 — Estou com dor' },
   { name: 'Reativação de paciente', trigger: 'Sem consulta há 6 meses', sent: 140, result: '19 marcaram limpeza', msg: 'Olá, Ana! Faz 6 meses desde a sua última visita. Que tal agendar sua limpeza e revisão?\n\nÉ só responder com o melhor dia para você.' }
 ];
-var STATUS = { 'Em aberto': ['#FEF3F2', '#B42318'], 'Resolvido': ['#ECFDF3', '#067647'], 'Revisar': ['#FFFAEB', '#B54708'] };
+var STATUS = { 'Em aberto': ['#FEF3F2', '#A92227'], 'Resolvido': ['#ECFDF3', '#067647'], 'Revisar': ['#FFFAEB', '#B54708'] };
 var CRC = [['Atendente 1', 104, '22 min', 54, '81%'], ['Atendente 2', 87, '1 h 40 min', 38, '76%'], ['Assistente Parsero (fora do horário)', 47, '1 min', 20, '80%']];
 var STAGES = [['Leads recebidos', 238, 'Entraram no appCRC'], ['Contatados', 201, 'Receberam o 1º contato pela Digisac'], ['Agendaram', 112, 'Têm consulta marcada na Clinicorp'], ['Compareceram', 89, 'Consulta realizada'], ['Aprovaram orçamento', 50, 'Orçamento aprovado na Clinicorp']];
 
@@ -103,7 +144,7 @@ var H = [];
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function on(fn) { H.push(fn); return 'data-h="' + (H.length - 1) + '"'; }
 function show(d) { state.stack.push(d); render(); }
-function st(k, v, c) { return { k: k, v: String(v), c: c || '#141414' }; }
+function st(k, v, c) { return { k: k, v: String(v), c: c || '#231E19' }; }
 function det(o) { return Object.assign({ stats: [], rows: [], actions: [], note: '', msg: '', hs: ['', '', ''], list: '' }, o); }
 function act(l) { return l; }
 function dOpen(n) { return function () { show(dentist(n)); }; }
@@ -114,7 +155,7 @@ function dentRows(fn) { return Object.keys(DENT).map(function (n) { return fn(n,
 function dentist(n) {
   var d = DENT[n];
   return det({ tag: 'Dentista', title: n, sub: 'Novembro/2026 · dados da Clinicorp',
-    stats: [st('Faturamento no mês', d.fat), st('Consultas / faltas', d.cons + ' / ' + d.faltas), st('Ocupação hoje', d.ocup), st('Retrabalho', d.rate + '% · ' + d.extra + ' sessões extras', d.rate >= 10 ? '#B42318' : '#067647')],
+    stats: [st('Faturamento no mês', d.fat), st('Consultas / faltas', d.cons + ' / ' + d.faltas), st('Ocupação hoje', d.ocup), st('Retrabalho', d.rate + '% · ' + d.extra + ' sessões extras', d.rate >= 10 ? '#A92227' : '#067647')],
     list: 'Agenda de hoje', hs: ['Paciente', 'Horário', 'Procedimento'],
     rows: d.agenda.map(function (a) { return [a[1], a[0], a[2], PAC[a[1]] ? pOpen(a[1]) : null]; }),
     note: d.rate >= 10 ? 'Retrabalho acima da média da clínica (9%). A maior parte vem de restaurações e retornos para ajuste: vale revisar os casos com a equipe.' : '',
@@ -123,7 +164,7 @@ function dentist(n) {
 function patient(p) {
   var x = PAC[p];
   return det({ tag: 'Paciente', title: p, sub: x.proc,
-    stats: [st('Sessões previstas / realizadas', x.prev + ' / ' + x.real, '#B42318'), st('Valor do tratamento', x.val), st('Origem do lead', x.orig), st('Motivo registrado', x.why)],
+    stats: [st('Sessões previstas / realizadas', x.prev + ' / ' + x.real, '#A92227'), st('Valor do tratamento', x.val), st('Origem do lead', x.orig), st('Motivo registrado', x.why)],
     list: 'Histórico de sessões', hs: ['Data', 'Sessão', 'Observação'],
     rows: x.ses.concat([[x.d, 'Dentista responsável', 'Clique para ver o perfil', dOpen(x.d)]]),
     note: 'WhatsApp: ' + x.wa, actions: ['Enviar mensagem no WhatsApp', 'Abrir ficha na Clinicorp'] });
@@ -131,26 +172,26 @@ function patient(p) {
 function origin(n) {
   var o = ORIG[n];
   return det({ tag: 'Origem de leads · appCRC', title: n, sub: 'Novembro/2026',
-    stats: [st('Leads', o.leads), st('Conversão', o.conv, '#866832'), st('Receita gerada', o.rev), st('Tempo até 1º contato', o.tempo)],
+    stats: [st('Leads', o.leads), st('Conversão', o.conv, '#8A3AA0'), st('Receita gerada', o.rev), st('Tempo até 1º contato', o.tempo)],
     list: 'O que esses leads fecharam', hs: ['Tratamento', 'Fechados', 'Receita'], rows: o.top, actions: ['Ver leads no appCRC'] });
 }
 function simple(tag, title, sub, stats, list, hs, rows, note) { return det({ tag: tag, title: title, sub: sub, stats: stats, list: list, hs: hs, rows: rows, note: note || '' }); }
-function rework() { return simple('Retrabalho · Clinicorp', 'Retornos não previstos', '29 sessões extras em novembro', [st('Taxa de retrabalho', '9%', '#B42318'), st('Custo estimado', 'R$ 14.800', '#B42318'), st('Horas de cadeira', '≈ 49 h'), st('Custo por sessão extra', '≈ R$ 510')], 'Por dentista', ['Dentista', 'Sessões extras', 'Custo estimado'], dentRows(function (n, x) { return [n, x.extra + ' sessões', 'R$ ' + (x.extra * 510).toLocaleString('pt-BR')]; }), 'Custo = horas de cadeira ocupadas por sessões não previstas × valor médio da hora clínica. O valor da hora pode ser ajustado pela clínica.'); }
-function byProc() { return simple('Retrabalho · Clinicorp', 'Retrabalho por procedimento', '29 sessões extras em novembro', [st('Restauração', '14 sessões', '#B42318'), st('Canal', '6 sessões'), st('Prótese', '5 sessões'), st('Outros', '4 sessões')], 'Detalhe', ['Procedimento', 'Sessões extras', 'Motivo mais comum'], [['Restauração em resina', '14', 'Sensibilidade / fratura'], ['Canal', '6', 'Retratamento'], ['Prótese', '5', 'Ajuste'], ['Coroa / clareamento', '4', 'Provisório solto']]); }
+function rework() { return simple('Retrabalho · Clinicorp', 'Retornos não previstos', '29 sessões extras em novembro', [st('Taxa de retrabalho', '9%', '#A92227'), st('Custo estimado', 'R$ 14.800', '#A92227'), st('Horas de cadeira', '≈ 49 h'), st('Custo por sessão extra', '≈ R$ 510')], 'Por dentista', ['Dentista', 'Sessões extras', 'Custo estimado'], dentRows(function (n, x) { return [n, x.extra + ' sessões', 'R$ ' + (x.extra * 510).toLocaleString('pt-BR')]; }), 'Custo = horas de cadeira ocupadas por sessões não previstas × valor médio da hora clínica. O valor da hora pode ser ajustado pela clínica.'); }
+function byProc() { return simple('Retrabalho · Clinicorp', 'Retrabalho por procedimento', '29 sessões extras em novembro', [st('Restauração', '14 sessões', '#A92227'), st('Canal', '6 sessões'), st('Prótese', '5 sessões'), st('Outros', '4 sessões')], 'Detalhe', ['Procedimento', 'Sessões extras', 'Motivo mais comum'], [['Restauração em resina', '14', 'Ajuste / refação'], ['Canal', '6', 'Retratamento'], ['Prótese', '5', 'Ajuste'], ['Coroa / clareamento', '4', 'Recolocação']]); }
 
 var KPIS = [
-  { l: 'Faturamento', v: 'R$ 186.400', n: '+8% vs. mês anterior', s: 'Clinicorp', d: function () { return simple('Financeiro · Clinicorp', 'Faturamento de novembro', 'R$ 186.400 · +8% vs. outubro', [st('Recebido', 'R$ 142.100', '#067647'), st('A receber', 'R$ 44.300'), st('Ticket médio', 'R$ 452'), st('Inadimplência', '3,1%', '#B42318')], 'Por dentista', ['Dentista', 'Faturamento', 'Consultas'], dentRows(function (n, x) { return [n, x.fat, x.cons + ' consultas']; })); } },
-  { l: 'Consultas realizadas', v: '412', n: 'Faltas: 9,7%', s: 'Clinicorp', d: function () { return simple('Agenda · Clinicorp', 'Consultas de novembro', '412 realizadas', [st('Faltas', '40 (9,7%)', '#B42318'), st('Cancelamentos', '18'), st('Reagendadas', '44'), st('Confirmadas pelo WhatsApp', '86%', '#067647')], 'Por dentista', ['Dentista', 'Consultas', 'Faltas'], dentRows(function (n, x) { return [n, x.cons + ' consultas', x.faltas + ' faltas']; }), 'Dra. Carla tem a maior taxa de faltas (15%). Vale ativar o lembrete de consulta também 2 horas antes.'); } },
-  { l: 'Leads novos', v: '238', n: '21% viraram tratamento', s: 'appCRC', d: function () { return simple('Leads · appCRC', 'Leads de novembro', '238 novos leads', [st('Viraram tratamento', '50 (21%)', '#067647'), st('Sem contato há +48 h', '41', '#B42318'), st('Melhor origem', 'Indicação · 38%'), st('Receita gerada', 'R$ 142.200')], 'Por origem', ['Origem', 'Leads', 'Conversão'], Object.keys(ORIG).map(function (n) { return [n, ORIG[n].leads + ' leads', ORIG[n].conv, oOpen(n)]; })); } },
-  { l: 'Retornos não previstos', v: '29', n: '9% dos tratamentos', s: 'Clinicorp', c: '#B42318', d: rework },
-  { l: 'Custo estimado do retrabalho', v: 'R$ 14.800', n: '≈ 49 h de cadeira', s: 'Clinicorp', c: '#B42318', d: rework },
+  { l: 'Faturamento', v: 'R$ 186.400', n: '+8% vs. mês anterior', s: 'Clinicorp', d: function () { return simple('Financeiro · Clinicorp', 'Faturamento de novembro', 'R$ 186.400 · +8% vs. outubro', [st('Recebido', 'R$ 142.100', '#067647'), st('A receber', 'R$ 44.300'), st('Ticket médio', 'R$ 452'), st('Inadimplência', '3,1%', '#A92227')], 'Por dentista', ['Dentista', 'Faturamento', 'Consultas'], dentRows(function (n, x) { return [n, x.fat, x.cons + ' consultas']; })); } },
+  { l: 'Consultas realizadas', v: '412', n: 'Faltas: 9,7%', s: 'Clinicorp', d: function () { return simple('Agenda · Clinicorp', 'Consultas de novembro', '412 realizadas', [st('Faltas', '40 (9,7%)', '#A92227'), st('Cancelamentos', '18'), st('Reagendadas', '44'), st('Confirmadas pelo WhatsApp', '86%', '#067647')], 'Por dentista', ['Dentista', 'Consultas', 'Faltas'], dentRows(function (n, x) { return [n, x.cons + ' consultas', x.faltas + ' faltas']; }), 'Dra. Carla tem a maior taxa de faltas (15%). Vale ativar o lembrete de consulta também 2 horas antes.'); } },
+  { l: 'Leads novos', v: '238', n: '21% viraram tratamento', s: 'appCRC', d: function () { return simple('Leads · appCRC', 'Leads de novembro', '238 novos leads', [st('Viraram tratamento', '50 (21%)', '#067647'), st('Sem contato há +48 h', '41', '#A92227'), st('Melhor origem', 'Indicação · 38%'), st('Receita gerada', 'R$ 142.200')], 'Por origem', ['Origem', 'Leads', 'Conversão'], Object.keys(ORIG).map(function (n) { return [n, ORIG[n].leads + ' leads', ORIG[n].conv, oOpen(n)]; })); } },
+  { l: 'Retornos não previstos', v: '29', n: '9% dos tratamentos', s: 'Clinicorp', c: '#A92227', d: rework },
+  { l: 'Custo estimado do retrabalho', v: 'R$ 14.800', n: '≈ 49 h de cadeira', s: 'Clinicorp', c: '#A92227', d: rework },
   { l: '1ª resposta no WhatsApp', v: '4 min', n: 'média em horário comercial', s: 'Digisac', d: function () { return simple('Atendimento · Digisac', 'Tempo de 1ª resposta', 'Média de novembro', [st('Horário comercial', '4 min', '#067647'), st('Horário de almoço', '18 min', '#B54708'), st('Fora do horário', '1 min (assistente)', '#067647'), st('Conversas no mês', '1.240')], 'Por atendente', ['Atendente', 'Tempo médio', 'Conversas'], [['Atendente 1', '3 min', '512'], ['Atendente 2', '6 min', '398'], ['Assistente Parsero', '1 min', '330']]); } }
 ];
 var ALERTS = [
   { dot: '#F04438', t: 'Dr. Rafael: 11 sessões extras neste mês, a maior taxa de retrabalho da clínica.', d: function () { return dentist('Dr. Rafael'); } },
-  { dot: '#F79009', t: '23 orçamentos aprovados sem nenhum agendamento marcado.', d: function () { return simple('Orçamentos · Clinicorp', 'Orçamentos aprovados sem agenda', '23 pacientes · R$ 61.400 parados', [st('Valor parado', 'R$ 61.400', '#B42318'), st('Há mais de 15 dias', '9'), st('Cobrados pelo WhatsApp', '23'), st('Já agendaram', '9', '#067647')], 'Maiores valores', ['Paciente', 'Tratamento', 'Aprovado há'], [['G. T.', 'Implante · R$ 7.000', '18 dias'], ['S. O.', 'Facetas · R$ 9.800', '12 dias'], ['V. B.', 'Prótese · R$ 3.200', '9 dias']]); } },
+  { dot: '#F79009', t: '23 orçamentos aprovados sem nenhum agendamento marcado.', d: function () { return simple('Orçamentos · Clinicorp', 'Orçamentos aprovados sem agenda', '23 pacientes · R$ 61.400 parados', [st('Valor parado', 'R$ 61.400', '#A92227'), st('Há mais de 15 dias', '9'), st('Cobrados pelo WhatsApp', '23'), st('Já agendaram', '9', '#067647')], 'Maiores valores', ['Paciente', 'Tratamento', 'Aprovado há'], [['G. T.', 'Implante · R$ 7.000', '18 dias'], ['S. O.', 'Facetas · R$ 9.800', '12 dias'], ['V. B.', 'Prótese · R$ 3.200', '9 dias']]); } },
   { dot: '#F79009', t: '41 leads do Instagram estão há mais de 48 h sem contato no appCRC.', d: function () { return origin('Instagram'); } },
-  { dot: '#C7A96E', t: '12 pacientes ainda não confirmaram a consulta de amanhã pelo WhatsApp.', d: function () { return simple('Confirmações · Digisac', 'Consultas de amanhã sem confirmação', '12 de 41 consultas', [st('Confirmadas', '29', '#067647'), st('Sem resposta', '12', '#B54708'), st('Lembrete enviado', 'hoje 09:00'), st('2º lembrete', 'hoje 17:00')], 'Pendentes', ['Paciente', 'Horário', 'Dentista'], [['A. D.', '08:00', 'Dra. Carla'], ['K. M.', '09:30', 'Dr. Rafael'], ['W. S.', '14:00', 'Dr. Diego']]); } }
+  { dot: '#B574C9', t: '12 pacientes ainda não confirmaram a consulta de amanhã pelo WhatsApp.', d: function () { return simple('Confirmações · Digisac', 'Consultas de amanhã sem confirmação', '12 de 41 consultas', [st('Confirmadas', '29', '#067647'), st('Sem resposta', '12', '#B54708'), st('Lembrete enviado', 'hoje 09:00'), st('2º lembrete', 'hoje 17:00')], 'Pendentes', ['Paciente', 'Horário', 'Dentista'], [['A. D.', '08:00', 'Dra. Carla'], ['K. M.', '09:30', 'Dr. Rafael'], ['W. S.', '14:00', 'Dr. Diego']]); } }
 ];
 
 function lnk(text, fn) { return '<button type="button" class="lnk" ' + on(fn) + '>' + esc(text) + '</button>'; }
@@ -158,7 +199,7 @@ function table(hs, rows) {
   return '<div class="scroll"><table><thead><tr>' + hs.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
 }
 function kpiCard(k) {
-  return '<button type="button" class="card" ' + on(function () { show(k.d()); }) + '><span class="k-l">' + esc(k.l) + '</span><span class="k-v" style="color:' + (k.c || '#7A5F2F') + '">' + esc(k.v) + '</span><span class="k-n">' + esc(k.n) + '</span>' + (k.s ? '<span class="k-f"><span>Fonte: ' + esc(k.s) + '</span><b>Detalhes →</b></span>' : '') + '</button>';
+  return '<button type="button" class="card" ' + on(function () { show(k.d()); }) + '><span class="k-l">' + esc(k.l) + '</span><span class="k-v" style="color:' + (k.c || '#231E19') + '">' + esc(k.v) + '</span><span class="k-n">' + esc(k.n) + '</span>' + (k.s ? '<span class="k-f"><span>Fonte: ' + esc(k.s) + '</span><b>Detalhes →</b></span>' : '') + '</button>';
 }
 
 function overview() {
@@ -166,49 +207,49 @@ function overview() {
     var pct = Math.round(s[1] / 238 * 100) + '%';
     return '<button type="button" class="card flat" ' + on(function () {
       show(det({ tag: 'Funil de leads', title: s[0], sub: s[2],
-        stats: [st('Quantidade', s[1]), st('Do total de leads', pct), st('Da etapa anterior', i ? Math.round(s[1] / STAGES[i - 1][1] * 100) + '%' : '—'), st('Perdidos nesta etapa', i ? STAGES[i - 1][1] - s[1] : '—', '#B42318')],
+        stats: [st('Quantidade', s[1]), st('Do total de leads', pct), st('Da etapa anterior', i ? Math.round(s[1] / STAGES[i - 1][1] * 100) + '%' : '—'), st('Perdidos nesta etapa', i ? STAGES[i - 1][1] - s[1] : '—', '#A92227')],
         list: 'Exemplos de leads nesta etapa', hs: ['Lead', 'Origem', 'Entrou'], rows: [['E. V.', 'Instagram', 'há 3 dias'], ['L. F.', 'Google', 'há 1 dia'], ['N. Q.', 'Site', 'há 5 dias'], ['D. W.', 'Indicação', 'há 2 dias']],
         actions: ['Ver lista completa no appCRC'] }));
-    }) + '><span style="width:150px;font-size:13px;color:#3D3D3D;flex-shrink:0">' + esc(s[0]) + '</span><span class="bar" style="height:28px"><span style="background:#866832;width:' + pct + '"></span></span><span style="width:90px;text-align:right;font-size:13px;font-weight:600">' + s[1] + ' <span style="color:#595959;font-weight:400">' + pct + '</span></span></button>';
+    }) + '><span style="width:150px;font-size:13px;color:#231E19;flex-shrink:0">' + esc(s[0]) + '</span><span class="bar" style="height:28px"><span style="background:#8A3AA0;width:' + pct + '"></span></span><span style="width:90px;text-align:right;font-size:13px;font-weight:600">' + s[1] + ' <span style="color:#68625C;font-weight:400">' + pct + '</span></span></button>';
   }).join('');
   var alerts = ALERTS.map(function (a) {
-    return '<button type="button" class="card" style="flex-direction:row;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;padding:10px;border-color:#F1EEE8" ' + on(function () { show(a.d()); }) + '><span style="flex-shrink:0;margin-top:6px;width:8px;height:8px;border-radius:50%;background:' + a.dot + '"></span><span>' + esc(a.t) + '</span></button>';
+    return '<button type="button" class="card" style="flex-direction:row;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;padding:10px;border-color:#F0EAE4" ' + on(function () { show(a.d()); }) + '><span style="flex-shrink:0;margin-top:6px;width:8px;height:8px;border-radius:50%;background:' + a.dot + '"></span><span>' + esc(a.t) + '</span></button>';
   }).join('');
   var agenda = Object.keys(DENT).map(function (n) {
     var d = DENT[n];
-    return '<button type="button" class="card" style="padding:12px;border-color:#F1EEE8;gap:8px" ' + on(dOpen(n)) + '><span style="display:flex;justify-content:space-between;width:100%;font-size:14px"><span style="font-weight:600;color:#866832">' + esc(n) + '</span><span>' + d.ocup + '</span></span><span class="bar" style="height:10px;width:100%"><span style="background:#C7A96E;width:' + d.ocup + '"></span></span><span class="k-n">' + d.agenda.length + ' pacientes hoje · clique para ver</span></button>';
+    return '<button type="button" class="card" style="padding:12px;border-color:#F0EAE4;gap:8px" ' + on(dOpen(n)) + '><span style="display:flex;justify-content:space-between;width:100%;font-size:14px"><span style="font-weight:600;color:#8A3AA0">' + esc(n) + '</span><span>' + d.ocup + '</span></span><span class="bar" style="height:10px;width:100%"><span style="background:#B574C9;width:' + d.ocup + '"></span></span><span class="k-n">' + d.agenda.length + ' pacientes hoje · clique para ver</span></button>';
   }).join('');
-  return '<h1>Visão geral do mês</h1><div class="grid">' + KPIS.map(kpiCard).join('') + '</div>' +
+  return pageHead('Painel', 'Novembro/2026 · Clínica Odonto Kurita') + '<div class="grid">' + KPIS.map(kpiCard).join('') + '</div>' +
     '<div class="row"><section class="box" style="flex:3 1 420px;min-width:0"><h2>Funil: do lead ao tratamento</h2><p class="sub">appCRC (leads) + Digisac (contato) + Clinicorp (agenda e orçamentos). Clique numa etapa.</p><div style="display:flex;flex-direction:column;gap:6px">' + funnel + '</div></section>' +
     '<section class="box" style="flex:2 1 280px;min-width:0"><h2>Alertas</h2><div style="display:flex;flex-direction:column;gap:6px">' + alerts + '</div></section></div>' +
     '<section class="box"><h2>Ocupação da agenda hoje · Clinicorp</h2><div class="grid" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">' + agenda + '</div></section>';
 }
 function returnsTab() {
-  var rk = [{ l: 'Sessões extras no mês', v: '29', n: 'além do previsto no plano', c: '#B42318', d: rework }, { l: 'Taxa de retrabalho', v: '9%', n: 'dos tratamentos concluídos', c: '#B42318', d: rework }, { l: 'Procedimento mais afetado', v: 'Restauração', n: '14 das 29 sessões extras', d: byProc }];
+  var rk = [{ l: 'Sessões extras no mês', v: '29', n: 'além do previsto no plano', c: '#A92227', d: rework }, { l: 'Taxa de retrabalho', v: '9%', n: 'dos tratamentos concluídos', c: '#A92227', d: rework }, { l: 'Procedimento mais afetado', v: 'Restauração', n: '14 das 29 sessões extras', d: byProc }];
   var bars = Object.keys(DENT).map(function (n) {
     var x = DENT[n];
-    return '<button type="button" class="card flat" ' + on(dOpen(n)) + '><span style="width:120px;font-size:13px;font-weight:600;color:#866832;flex-shrink:0">' + esc(n) + '</span><span class="bar" style="height:22px"><span style="background:' + (x.rate >= 10 ? '#F04438' : '#866832') + ';width:' + Math.round(x.rate / 15 * 100) + '%"></span></span><span style="width:150px;font-size:13px;text-align:right"><strong>' + x.rate + '%</strong> · ' + x.extra + ' sessões extras</span></button>';
+    return '<button type="button" class="card flat" ' + on(dOpen(n)) + '><span style="width:120px;font-size:13px;font-weight:600;color:#8A3AA0;flex-shrink:0">' + esc(n) + '</span><span class="bar" style="height:22px"><span style="background:' + (x.rate >= 10 ? '#F04438' : '#8A3AA0') + ';width:' + Math.round(x.rate / 15 * 100) + '%"></span></span><span style="width:150px;font-size:13px;text-align:right"><strong>' + x.rate + '%</strong> · ' + x.extra + ' sessões extras</span></button>';
   }).join('');
   var rows = Object.keys(PAC).map(function (p) {
     var x = PAC[p], c = STATUS[x.status];
-    return '<tr><td>' + lnk(p, pOpen(p)) + '</td><td>' + esc(x.proc) + '</td><td>' + lnk(x.d, dOpen(x.d)) + '</td><td>' + x.prev + '</td><td style="font-weight:700;color:#B42318">' + x.real + '</td><td>' + esc(x.why) + '</td><td><span class="pill" style="background:' + c[0] + ';color:' + c[1] + '">' + x.status + '</span></td></tr>';
+    return '<tr><td>' + lnk(p, pOpen(p)) + '</td><td>' + esc(x.proc) + '</td><td>' + lnk(x.d, dOpen(x.d)) + '</td><td>' + x.prev + '</td><td style="font-weight:700;color:#A92227">' + x.real + '</td><td>' + esc(x.why) + '</td><td><span class="pill" style="background:' + c[0] + ';color:' + c[1] + '">' + x.status + '</span></td></tr>';
   });
-  return '<h1>Retornos e retrabalho</h1><p style="margin:0;font-size:14px;color:#595959;max-width:760px">Compara as sessões previstas no plano de tratamento com as sessões realmente agendadas na Clinicorp. Toda sessão a mais conta como retrabalho.</p>' +
+  return pageHead('Retrabalho', 'Compara as sessões previstas no plano de tratamento com as realizadas na Clinicorp. Toda sessão a mais conta como retrabalho.', kuritaTag()) +
     '<div class="grid">' + rk.map(kpiCard).join('') + '</div>' +
     '<section class="box"><h2>Taxa de retrabalho por dentista</h2><div style="display:flex;flex-direction:column;gap:4px">' + bars + '</div></section>' +
     '<section class="box"><h2>Pacientes com sessões além do previsto</h2>' + table(['Paciente', 'Procedimento', 'Dentista', 'Previstas', 'Realizadas', 'Motivo registrado', 'Status'], rows) + '</section>';
 }
 function leadsTab() {
-  var o = Object.keys(ORIG).map(function (n) { var x = ORIG[n]; return '<tr><td>' + lnk(n, oOpen(n)) + '</td><td>' + x.leads + '</td><td>' + x.sched + '</td><td>' + x.won + '</td><td style="font-weight:700;color:#866832">' + x.conv + '</td><td>' + x.rev + '</td></tr>'; });
+  var o = Object.keys(ORIG).map(function (n) { var x = ORIG[n]; return '<tr><td>' + lnk(n, oOpen(n)) + '</td><td>' + x.leads + '</td><td>' + x.sched + '</td><td>' + x.won + '</td><td style="font-weight:700;color:#8A3AA0">' + x.conv + '</td><td>' + x.rev + '</td></tr>'; });
   var c = CRC.map(function (r) {
     return '<tr><td>' + lnk(r[0], function () { show(simple('Equipe de CRC · appCRC', r[0], 'Novembro/2026', [st('Leads atendidos', r[1]), st('Tempo até 1º contato', r[2]), st('Agendamentos', r[3]), st('Comparecimento', r[4])], 'Últimos leads atendidos', ['Lead', 'Origem', 'Situação'], [['E. V.', 'Instagram', 'Agendou avaliação'], ['L. F.', 'Google', 'Agendou avaliação'], ['N. Q.', 'Site', 'Sem resposta']])); }) + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
   });
-  return '<h1>Leads e conversão</h1><section class="box"><h2>Leads por origem · appCRC × Clinicorp</h2><p class="sub">Cruza o lead do appCRC com o paciente cadastrado na Clinicorp (telefone/CPF) para saber quem virou tratamento.</p>' + table(['Origem', 'Leads', 'Agendaram', 'Fecharam orçamento', 'Conversão', 'Receita gerada'], o) + '</section>' +
+  return pageHead('Origens dos leads', 'Cruza o appCRC com a Clinicorp para saber quais origens viram tratamento.', kuritaTag()) + '<section class="box"><h2>Leads por origem · appCRC × Clinicorp</h2><p class="sub">Cruza o lead do appCRC com o paciente cadastrado na Clinicorp (telefone/CPF) para saber quem virou tratamento.</p>' + table(['Origem', 'Leads', 'Agendaram', 'Fecharam orçamento', 'Conversão', 'Receita gerada'], o) + '</section>' +
     '<section class="box"><h2>Desempenho da equipe de CRC</h2>' + table(['Atendente', 'Leads atendidos', 'Tempo até 1º contato', 'Agendamentos', 'Comparecimento'], c) + '</section>';
 }
 var CONVS = [
   { id: 'c1', name: 'Eduarda V.', phone: '(11) 9••••-4821', time: '14:32', unread: 2, origin: 'Instagram · appCRC', seg: ['Novo', '#F1EAF7', '#5B2B73'],
-    stage: ['Qualificando', '#EAF2FF', '#2F4C7E'], status: 'aguardando aprovação · 6 min', statusColor: '#7A5F2F',
+    stage: ['Qualificando', '#EAF2FF', '#2F4C7E'], status: 'aguardando aprovação · 6 min', statusColor: '#611C74',
     facts: [['Interesse', 'Facetas / lentes de contato'], ['Orçamento', 'até R$ 8 mil'], ['Melhor horário', 'sábado de manhã'], ['Como chegou', 'anúncio do Instagram']],
     tasks: ['Enviar fotos de antes e depois de facetas'], events: [],
     msgs: [
@@ -266,42 +307,42 @@ function bubble(m) {
   var out = m[0] !== 'in';
   var who = m[0] === 'ai' ? 'Assistente Parsero' : m[0] === 'me' ? 'Você' : m[0] === 'sel' ? 'Enviado pelo WhatsApp do celular' : '';
   return '<div style="display:flex;flex-direction:column;gap:4px;max-width:74%;align-self:' + (out ? 'flex-end' : 'flex-start') + '">' +
-    '<div style="padding:10px 14px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.45;border:1px solid ' + (out ? '#E8DCC4' : '#E5E5E5') + ';background:' + (out ? '#F6F1E7' : '#fff') + ';border-radius:' + (out ? '12px 12px 2px 12px' : '12px 12px 12px 2px') + '">' + esc(m[1]) + '</div>' +
-    '<span style="font-size:11.5px;color:#595959;align-self:' + (out ? 'flex-end' : 'flex-start') + '">' + (who ? esc(who) + ' · ' : '') + esc(m[2]) + '</span></div>';
+    '<div style="padding:10px 14px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.45;border:1px solid ' + (out ? '#F1E2F5' : '#E2DDD7') + ';background:' + (out ? '#F9F2FB' : '#fff') + ';border-radius:' + (out ? '12px 12px 2px 12px' : '12px 12px 12px 2px') + '">' + esc(m[1]) + '</div>' +
+    '<span style="font-size:11.5px;color:#68625C;align-self:' + (out ? 'flex-end' : 'flex-start') + '">' + (who ? esc(who) + ' · ' : '') + esc(m[2]) + '</span></div>';
 }
-function railSection(t, body) { return '<div style="display:flex;flex-direction:column;gap:8px;padding-bottom:16px;border-bottom:1px solid #EEE">' + '<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">' + esc(t) + '</span>' + body + '</div>'; }
+function railSection(t, body) { return '<div style="display:flex;flex-direction:column;gap:8px;padding-bottom:16px;border-bottom:1px solid #E2DDD7">' + '<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#68625C">' + esc(t) + '</span>' + body + '</div>'; }
 
 function waInbox() {
   var c = waConv();
   var list = CONVS.map(function (x) {
     var on_ = x.id === WA.conv;
-    return '<button type="button" class="wa-item" style="background:' + (on_ ? '#F6F1E7' : '#fff') + ';box-shadow:' + (on_ ? 'inset 3px 0 0 #99783F' : 'none') + '" ' + on(function () { WA.conv = x.id; WA.sugg = false; WA.draft = ''; x.unread = 0; render(); }) + '>' +
+    return '<button type="button" class="wa-item" style="background:' + (on_ ? '#F9F2FB' : '#fff') + ';box-shadow:' + (on_ ? 'inset 3px 0 0 #8A3AA0' : 'none') + '" ' + on(function () { WA.conv = x.id; WA.sugg = false; WA.draft = ''; x.unread = 0; render(); }) + '>' +
       '<span class="wa-av">' + esc(x.name.charAt(0)) + '</span>' +
       '<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">' +
-      '<span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">' + esc(x.name) + '</b><span style="font-size:11.5px;color:#595959">' + esc(x.time) + '</span></span>' +
-      '<span style="font-size:13px;color:#595959;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(x.msgs[x.msgs.length - 1][1].replace(/\n/g, ' ')) + '</span>' +
+      '<span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">' + esc(x.name) + '</b><span style="font-size:11.5px;color:#68625C">' + esc(x.time) + '</span></span>' +
+      '<span style="font-size:13px;color:#68625C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(x.msgs[x.msgs.length - 1][1].replace(/\n/g, ' ')) + '</span>' +
       '<span style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:600;color:' + x.statusColor + '">' + esc(x.status) + '</span>' + (x.unread ? '<span class="wa-unread">' + x.unread + '</span>' : '') + '</span>' +
       '</span></button>';
   }).join('');
   var unread = CONVS.filter(function (x) { return x.unread; }).length;
-  var listCol = '<div class="wa-col wa-list"><div style="padding:16px 16px 12px;border-bottom:1px solid #E5E5E5;display:flex;flex-direction:column;gap:10px"><b class="ttl" style="font-size:18px">Conversas</b>' +
-    '<input type="search" placeholder="Buscar por nome ou telefone…" aria-label="Buscar conversa" style="font:inherit;font-size:14px;padding:8px 10px;border:1px solid #D0D0D0;border-radius:0">' +
-    '<div style="display:flex;gap:6px"><span class="chip" style="background:#141414;color:#fff;border-color:#141414">Todas · ' + CONVS.length + '</span><span class="chip">Não lidas · ' + unread + '</span></div></div>' +
+  var listCol = '<div class="wa-col wa-list"><div style="padding:16px 16px 12px;border-bottom:1px solid #E2DDD7;display:flex;flex-direction:column;gap:10px"><b class="ttl" style="font-size:18px">Conversas</b>' +
+    '<input type="search" placeholder="Buscar por nome ou telefone…" aria-label="Buscar conversa" style="font:inherit;font-size:14px;padding:8px 10px;border:1px solid #D5D0CA;border-radius:0">' +
+    '<div style="display:flex;gap:6px"><span class="chip" style="background:#231E19;color:#fff;border-color:#231E19">Todas · ' + CONVS.length + '</span><span class="chip">Não lidas · ' + unread + '</span></div></div>' +
     '<div style="overflow-y:auto;flex:1">' + list + '</div></div>';
 
-  var head = '<div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #E5E5E5;background:#fff">' +
-    '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:12.5px;color:#595959">' + esc(c.phone) + ' · ' + esc(c.origin) + '</span>' + badge(c.stage) + '</span></div>' +
+  var head = '<div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #E2DDD7;background:#fff">' +
+    '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:12.5px;color:#68625C">' + esc(c.phone) + ' · ' + esc(c.origin) + '</span>' + badge(c.stage) + '</span></div>' +
     '<button type="button" class="btn" style="margin-left:auto" title="Ilustrativo no protótipo">' + (c.human ? 'Fechar atendimento' : 'Concluir') + '</button></div>';
   var thread = '<div class="wa-thread">' + (c.human ? '<div style="align-self:center;font-size:12.5px;font-weight:600;color:#862726;background:#FFEBE8;padding:6px 12px">O cliente pediu para falar com uma pessoa. A IA parou de responder nesta conversa.</div>' : '') + c.msgs.map(bubble).join('') + '</div>';
-  var suggBox = WA.sugg ? '<div style="border:1px solid #E8DCC4;background:#FAF8F4;padding:12px 14px;display:flex;flex-direction:column;gap:8px">' +
-    '<span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#7A5F2F">' + sparkle() + 'Sugestão da IA · com base na agenda da Clinicorp e na base de conhecimento da clínica</span>' +
+  var suggBox = WA.sugg ? '<div style="border:1px solid #F1E2F5;background:#FCF8F5;padding:12px 14px;display:flex;flex-direction:column;gap:8px">' +
+    '<span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#611C74">' + sparkle() + 'Sugestão da IA · com base na agenda da Clinicorp e na base de conhecimento da clínica</span>' +
     '<p style="margin:0;font-size:14px;line-height:1.5;white-space:pre-wrap">' + esc(c.sugg) + '</p>' +
-    '<span style="display:flex;gap:8px"><button type="button" class="btn" style="background:#866832;border-color:#866832;color:#fff" ' + on(function () { WA.draft = c.sugg; WA.sugg = false; render(); var t = document.getElementById('wa-draft'); if (t) t.focus(); }) + '>Usar</button>' +
+    '<span style="display:flex;gap:8px"><button type="button" class="btn" style="background:#8A3AA0;border-color:#8A3AA0;color:#fff" ' + on(function () { WA.draft = c.sugg; WA.sugg = false; render(); var t = document.getElementById('wa-draft'); if (t) t.focus(); }) + '>Usar</button>' +
     '<button type="button" class="btn" ' + on(function () { WA.sugg = false; render(); }) + '>Descartar</button></span></div>' : '';
-  var composer = '<div style="border-top:1px solid #E5E5E5;padding:12px 20px 16px;display:flex;flex-direction:column;gap:10px;background:#fff">' + suggBox +
-    '<div style="display:flex;gap:10px;align-items:flex-end"><textarea id="wa-draft" rows="2" placeholder="Escreva do seu jeito" aria-label="Mensagem" style="flex:1;min-width:0;resize:none;font:inherit;font-size:14.5px;padding:10px 12px;border:1px solid #D0D0D0;border-radius:0">' + esc(WA.draft) + '</textarea>' +
-    '<button type="button" class="btn" aria-label="Sugerir resposta" title="Sugerir resposta" style="color:#7A5F2F" ' + on(function () { WA.sugg = true; render(); }) + '>' + sparkle() + '</button>' +
-    '<button type="button" class="btn" style="background:#866832;border-color:#866832;color:#fff" ' + on(function () {
+  var composer = '<div style="border-top:1px solid #E2DDD7;padding:12px 20px 16px;display:flex;flex-direction:column;gap:10px;background:#fff">' + suggBox +
+    '<div style="display:flex;gap:10px;align-items:flex-end"><textarea id="wa-draft" rows="2" placeholder="Escreva do seu jeito" aria-label="Mensagem" style="flex:1;min-width:0;resize:none;font:inherit;font-size:14.5px;padding:10px 12px;border:1px solid #D5D0CA;border-radius:0">' + esc(WA.draft) + '</textarea>' +
+    '<button type="button" class="btn" aria-label="Sugerir resposta" title="Sugerir resposta" style="color:#611C74" ' + on(function () { WA.sugg = true; render(); }) + '>' + sparkle() + '</button>' +
+    '<button type="button" class="btn" style="background:#8A3AA0;border-color:#8A3AA0;color:#fff" ' + on(function () {
       var t = (document.getElementById('wa-draft') || {}).value || '';
       if (!t.trim()) return;
       var d = new Date(); c.msgs.push(['me', t.trim(), ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2)]);
@@ -310,10 +351,10 @@ function waInbox() {
     }) + '>Enviar</button></div></div>';
   var mid = '<div class="wa-col wa-mid">' + head + thread + composer + '</div>';
 
-  var facts = '<div style="display:flex;flex-direction:column;gap:6px">' + c.facts.map(function (f) { return '<div style="display:flex;flex-direction:column"><span style="font-size:11.5px;color:#595959">' + esc(f[0]) + '</span><span style="font-size:13.5px">' + esc(f[1]) + '</span></div>'; }).join('') + '</div>';
-  var tasks = c.tasks.length ? c.tasks.map(function (t) { return '<span style="display:flex;gap:8px;font-size:13.5px"><span style="width:16px;height:16px;border:1.5px solid #AAA39D;border-radius:50%;flex:none;margin-top:2px"></span>' + esc(t) + '</span>'; }).join('') : '<span style="font-size:13px;color:#595959">Nenhuma tarefa aberta</span>';
-  var events = c.events.length ? c.events.map(function (e) { return '<span style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' + esc(e[1]) + '</span><span style="color:#595959">' + esc(e[0]) + '</span></span>'; }).join('') : '<span style="font-size:13px;color:#595959">Ainda não é paciente</span>';
-  var rail = '<div class="wa-col wa-rail"><div style="display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:1px solid #EEE"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="font-size:12.5px;color:#595959">' + esc(c.phone) + '</span>' + badge(c.seg) + '</div>' +
+  var facts = '<div style="display:flex;flex-direction:column;gap:6px">' + c.facts.map(function (f) { return '<div style="display:flex;flex-direction:column"><span style="font-size:11.5px;color:#68625C">' + esc(f[0]) + '</span><span style="font-size:13.5px">' + esc(f[1]) + '</span></div>'; }).join('') + '</div>';
+  var tasks = c.tasks.length ? c.tasks.map(function (t) { return '<span style="display:flex;gap:8px;font-size:13.5px"><span style="width:16px;height:16px;border:1.5px solid #AAA39D;border-radius:50%;flex:none;margin-top:2px"></span>' + esc(t) + '</span>'; }).join('') : '<span style="font-size:13px;color:#68625C">Nenhuma tarefa aberta</span>';
+  var events = c.events.length ? c.events.map(function (e) { return '<span style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' + esc(e[1]) + '</span><span style="color:#68625C">' + esc(e[0]) + '</span></span>'; }).join('') : '<span style="font-size:13px;color:#68625C">Ainda não é paciente</span>';
+  var rail = '<div class="wa-col wa-rail"><div style="display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:1px solid #E2DDD7"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="font-size:12.5px;color:#68625C">' + esc(c.phone) + '</span>' + badge(c.seg) + '</div>' +
     railSection('Qualificação', badge(c.stage) + facts) +
     railSection('Tarefas (' + c.tasks.length + ')', tasks) +
     railSection('Consultas recentes · Clinicorp', events) +
@@ -330,12 +371,12 @@ function waAutos() {
 function whatsTab() {
   var k = [['Conversas no mês', '1.240', 'pacientes e leads'], ['Consultas confirmadas', '86%', '318 lembretes enviados'], ['Atendidas fora do horário', '27%', 'pelo assistente Parsero'], ['Reagendamentos pelo WhatsApp', '44', 'sem passar pela recepção']];
   var views = [['inbox', 'Conversas'], ['autos', 'Automações']];
-  return '<h1>Atendimento no WhatsApp</h1><div class="grid">' + k.map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v" style="color:#7A5F2F">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
-    '<div style="display:flex;gap:0;border-bottom:1px solid #E5E5E5">' + views.map(function (v) { var a = WA.view === v[0]; return '<button type="button" style="border:0;background:none;padding:10px 16px;min-height:44px;font-size:14px;font-weight:600;color:' + (a ? '#7A5F2F' : '#595959') + ';box-shadow:' + (a ? 'inset 0 -2px 0 #99783F' : 'none') + '" ' + on(function () { WA.view = v[0]; render(); }) + '>' + v[1] + '</button>'; }).join('') + '</div>' +
+  return '<h1>Atendimento no WhatsApp</h1><div class="grid">' + k.map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v" style="color:#611C74">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
+    '<div style="display:flex;gap:0;border-bottom:1px solid #E2DDD7">' + views.map(function (v) { var a = WA.view === v[0]; return '<button type="button" style="border:0;background:none;padding:10px 16px;min-height:44px;font-size:14px;font-weight:600;color:' + (a ? '#611C74' : '#68625C') + ';box-shadow:' + (a ? 'inset 0 -2px 0 #8A3AA0' : 'none') + '" ' + on(function () { WA.view = v[0]; render(); }) + '>' + v[1] + '</button>'; }).join('') + '</div>' +
     (WA.view === 'inbox' ? waInbox() : waAutos());
 }
 
-var WHO = { ia: ['IA Parsero', '#F1EAF7', '#5B2B73'], auto: ['Automático', '#EAF2FF', '#2F4C7E'], rec: ['Recepção', '#F6F1E7', '#6B5226'], dent: ['Dentista', '#E4F8E7', '#195C2E'], fin: ['Financeiro', '#FEEFDC', '#694500'], apr: ['Aprovação humana', '#FFEBE8', '#862726'] };
+var WHO = { ia: ['IA Parsero', '#F1EAF7', '#5B2B73'], auto: ['Automático', '#EAF2FF', '#2F4C7E'], rec: ['Recepção', '#F9F2FB', '#7A2A90'], dent: ['Dentista', '#E4F8E7', '#195C2E'], fin: ['Financeiro', '#FEEFDC', '#694500'], apr: ['Aprovação humana', '#FFEBE8', '#862726'] };
 var FLOWS = [
   { id: 'novo', name: 'Paciente novo', desc: 'Do primeiro contato até o tratamento começar. É onde a clínica mais perde dinheiro: lead que esfria e orçamento que fica parado.',
     kpi: [['Leads no mês', '238'], ['Viraram tratamento', '21%'], ['Tempo até 1º contato', '4 min']],
@@ -395,54 +436,231 @@ function stepDetail(f, s, i) {
 }
 function fluxosTab() {
   var f = FLOWS.filter(function (x) { return x.id === FL.flow; })[0];
-  var chips = FLOWS.map(function (x) { var a = x.id === FL.flow; return '<button type="button" ' + on(function () { FL.flow = x.id; render(); }) + ' style="border:1px solid ' + (a ? '#866832' : '#D0D0D0') + ';background:' + (a ? '#866832' : '#fff') + ';color:' + (a ? '#fff' : '#3D3D3D') + ';padding:0 16px;min-height:40px;font-size:14px;font-weight:600">' + esc(x.name) + '</button>'; }).join('');
+  var chips = FLOWS.map(function (x) { var a = x.id === FL.flow; return '<button type="button" ' + on(function () { FL.flow = x.id; render(); }) + ' style="border:1px solid ' + (a ? '#8A3AA0' : '#D5D0CA') + ';background:' + (a ? '#8A3AA0' : '#fff') + ';color:' + (a ? '#fff' : '#231E19') + ';padding:0 16px;min-height:40px;font-size:14px;font-weight:600">' + esc(x.name) + '</button>'; }).join('');
   var steps = f.steps.map(function (s, i) {
     var key = f.id + i, paused = FL.off[key];
     var card = '<button type="button" class="card flow-step" ' + on(function () { show(stepDetail(f, s, i)); }) + '>' +
       '<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span class="flow-n">' + (i + 1) + '</span>' + whoBadge(s.who) + '</span>' +
       '<b class="ttl" style="font-size:15px">' + esc(s.t) + '</b>' +
-      '<span style="font-size:12.5px;color:#595959">' + esc(s.sys) + '</span>' +
-      '<span style="display:flex;justify-content:space-between;width:100%;align-items:baseline;margin-top:auto"><span style="font-size:22px;font-weight:800;color:#7A5F2F" class="ttl">' + s.n + '</span><span style="font-size:12px;color:#595959">prazo: ' + esc(s.sla) + '</span></span>' +
+      '<span style="font-size:12.5px;color:#68625C">' + esc(s.sys) + '</span>' +
+      '<span style="display:flex;justify-content:space-between;width:100%;align-items:baseline;margin-top:auto"><span style="font-size:22px;font-weight:800;color:#611C74" class="ttl">' + s.n + '</span><span style="font-size:12px;color:#68625C">prazo: ' + esc(s.sla) + '</span></span>' +
       (s.warn ? '<span style="font-size:12px;font-weight:600;color:#A92227">⚠ ' + esc(s.warn) + '</span>' : '') +
       (s.msg ? '<span style="font-size:12px;font-weight:600;color:' + (paused ? '#694500' : '#195C2E') + '">' + (paused ? '⏸ automação pausada' : '● automação ativa') + '</span>' : '') +
       '</button>';
     return card + (i < f.steps.length - 1 ? '<span class="flow-arrow" aria-hidden="true">→</span>' : '');
   }).join('');
   var legend = Object.keys(WHO).map(function (k) { return whoBadge(k); }).join(' ');
-  return '<h1>Fluxos de trabalho</h1><p style="margin:0;font-size:14px;color:#595959;max-width:820px">As rotinas da clínica, etapa por etapa: o que acontece sozinho, o que a IA faz e onde a equipe entra. Clique numa etapa para ver os pacientes e a mensagem enviada.</p>' +
+  return pageHead('Fluxos de trabalho', 'As rotinas da clínica, etapa por etapa: o que acontece sozinho, o que a IA faz e onde a equipe entra.', kuritaTag()) +
     '<div style="display:flex;flex-wrap:wrap;gap:8px">' + chips + '</div>' +
-    '<section class="box" style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px"><div style="max-width:560px"><h2 style="margin-bottom:4px">' + esc(f.name) + '</h2><p style="margin:0;font-size:14px;color:#595959">' + esc(f.desc) + '</p></div>' +
-    '<div style="display:flex;gap:24px;flex-wrap:wrap">' + f.kpi.map(function (k) { return '<div><div class="k-l" style="font-size:12.5px">' + esc(k[0]) + '</div><div class="ttl" style="font-size:22px;font-weight:800;color:#7A5F2F">' + esc(k[1]) + '</div></div>'; }).join('') + '</div></div>' +
+    '<section class="box" style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px"><div style="max-width:560px"><h2 style="margin-bottom:4px">' + esc(f.name) + '</h2><p style="margin:0;font-size:14px;color:#68625C">' + esc(f.desc) + '</p></div>' +
+    '<div style="display:flex;gap:24px;flex-wrap:wrap">' + f.kpi.map(function (k) { return '<div><div class="k-l" style="font-size:12.5px">' + esc(k[0]) + '</div><div class="ttl" style="font-size:22px;font-weight:800;color:#611C74">' + esc(k[1]) + '</div></div>'; }).join('') + '</div></div>' +
     '<div class="flow-row">' + steps + '</div>' +
-    '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:#595959">Quem faz cada etapa: ' + legend + '</div></section>';
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:#68625C">Quem faz cada etapa: ' + legend + '</div></section>';
 }
+
+var KLOGO = 'https://static.wixstatic.com/media/110553_3a385c804ea64c29b467ccd35aa105b5~mv2.png/v1/crop/x_0,y_248,w_1080,h_591/fill/w_230,h_120,al_c,q_90/logo-odonto-kurita.png';
+var BK = { good: ['#E4F8E7', '#195C2E'], warn: ['#FEEFDC', '#694500'], bad: ['#FFEBE8', '#862726'], info: ['#EAF2FF', '#2F4C7E'], accent: ['#F1E2F5', '#611C74'], neutral: ['#F0EAE4', '#68625C'], kurita: ['#F6F1E7', '#6B5226'] };
+function pill(label, kind) { var c = BK[kind] || BK.neutral; return '<span class="pill" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(label) + '</span>'; }
+function pageHead(title, sub, extra) { return '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div><h1>' + esc(title) + '</h1>' + (sub ? '<p class="lead">' + esc(sub) + '</p>' : '') + '</div>' + (extra || '') + '</div>'; }
+function kuritaTag() { return '<span class="ktag"><img src="' + KLOGO + '" alt="" aria-hidden="true">Sob medida para a Kurita</span>'; }
+
+/* ---------- Tarefas ---------- */
+var TASKS = [
+  { id: 't1', t: 'Avisar o Dr. Rafael sobre o retorno da Maria S.', who: 'M. S.', src: ['Pesquisa pós-procedimento', 'warn'], due: 'Hoje', late: false },
+  { id: 't2', t: 'Ligar para o Lucas F. sobre o parcelamento do implante', who: null, src: ['Pediu atendente', 'bad'], due: 'Hoje', late: false },
+  { id: 't3', t: 'Enviar fotos de antes e depois de facetas para a Eduarda V.', who: null, src: ['Qualificação: pronto', 'accent'], due: 'Hoje', late: false },
+  { id: 't4', t: 'Confirmar por telefone as 12 consultas de amanhã sem resposta', who: null, src: ['Lembrete sem resposta', 'info'], due: 'Hoje', late: false },
+  { id: 't5', t: 'Revisar o caso da T. R. — 3ª sessão sem motivo registrado', who: 'T. R.', src: ['Controle de retrabalho', 'kurita'], due: 'Ontem', late: true },
+  { id: 't6', t: 'Cobrar a parcela em atraso do V. B.', who: null, src: ['Financeiro', 'warn'], due: '28/11', late: true },
+  { id: 't7', t: 'Retomar orçamento de facetas do S. O. (aprovado há 12 dias)', who: null, src: ['Orçamento parado', 'kurita'], due: 'Amanhã', late: false }
+];
+var TK = { done: {} };
+function tarefasTab() {
+  var open = TASKS.filter(function (t) { return !TK.done[t.id]; }).length;
+  function row(t) {
+    var d = TK.done[t.id];
+    return '<div class="task' + (d ? ' done' : '') + '"><button type="button" class="check" aria-label="' + (d ? 'Reabrir' : 'Concluir') + ' tarefa: ' + esc(t.t) + '" ' + on(function () { TK.done[t.id] = !d; render(); }) + '>' + (d ? '✓' : '') + '</button>' +
+      '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:14.5px">' + esc(t.t) + '</span><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' + pill(t.src[0], t.src[1]) + (t.who && PAC[t.who] ? lnk('Ver paciente', pOpen(t.who)) : '') + '</span></div>' +
+      '<span style="font-size:12.5px;font-weight:600;color:' + (t.late ? '#A92227' : '#68625C') + ';white-space:nowrap">' + esc(t.due) + '</span></div>';
+  }
+  var late = TASKS.filter(function (t) { return t.late; }), now = TASKS.filter(function (t) { return !t.late; });
+  return pageHead('Tarefas', open + ' abertas. A IA e as automações criam tarefas quando algo precisa de uma pessoa.') +
+    '<section class="box"><h2>Atrasadas</h2>' + late.map(row).join('') + '</section><section class="box"><h2>Hoje e próximas</h2>' + now.map(row).join('') + '</section>';
+}
+
+/* ---------- Agenda ---------- */
+var AG = { day: 'Qua, 03/12' };
+var APPTS = [
+  { d: 'Dra. Ana', h: 8, len: 1, p: 'T. R.', proc: 'Clareamento — 3ª sessão', s: 'conf' },
+  { d: 'Dra. Ana', h: 9.5, len: 1, p: 'L. F.', proc: 'Avaliação', s: 'conf', src: 'Lead Google' },
+  { d: 'Dra. Ana', h: 11, len: 1.5, p: 'P. G.', proc: 'Restauração em resina', s: 'wait' },
+  { d: 'Dra. Ana', h: 14, len: 1, p: 'B. N.', proc: 'Limpeza', s: 'conf' },
+  { d: 'Dra. Ana', h: 16, len: 1, p: 'E. V.', proc: 'Avaliação — lentes', s: 'ia', src: 'Proposto pela IA' },
+  { d: 'Dr. Rafael', h: 8.5, len: 1, p: 'M. S.', proc: 'Retorno — ajuste', s: 'conf', extra: true },
+  { d: 'Dr. Rafael', h: 10, len: 1, p: 'R. A.', proc: 'Revisão da restauração', s: 'conf', extra: true },
+  { d: 'Dr. Rafael', h: 13.5, len: 1, p: 'E. V.', proc: 'Avaliação', s: 'wait', src: 'Lead Instagram' },
+  { d: 'Dr. Rafael', h: 15, len: 1.5, p: 'H. K.', proc: 'Restauração em resina', s: 'conf' },
+  { d: 'Dra. Carla', h: 9, len: 1.5, p: 'C. L.', proc: 'Coroa definitiva', s: 'conf' },
+  { d: 'Dra. Carla', h: 10.5, len: 1, p: 'A. D.', proc: 'Consulta', s: 'miss' },
+  { d: 'Dra. Carla', h: 14.5, len: 1.5, p: 'S. O.', proc: 'Faceta — moldagem', s: 'wait' },
+  { d: 'Dr. Diego', h: 8, len: 1.5, p: 'J. P.', proc: 'Canal — 4ª sessão', s: 'conf', extra: true },
+  { d: 'Dr. Diego', h: 10, len: 1, p: 'F. M.', proc: 'Prótese — ajuste de grampo', s: 'conf', extra: true },
+  { d: 'Dr. Diego', h: 13, len: 1, p: 'G. T.', proc: 'Implante — avaliação', s: 'conf' },
+  { d: 'Dr. Diego', h: 16, len: 1, p: 'V. B.', proc: 'Extração', s: 'wait' }
+];
+var APS = { conf: ['Confirmada', 'good', '#E4F8E7', '#2C974F'], wait: ['Aguardando confirmação', 'warn', '#FEEFDC', '#C69D63'], ia: ['Proposta da IA — aprovar', 'accent', '#F9F2FB', '#8A3AA0'], miss: ['Faltou', 'bad', '#FFEBE8', '#A92227'] };
+function hh(h) { var m = Math.round((h % 1) * 60); return ('0' + Math.floor(h)).slice(-2) + ':' + ('0' + m).slice(-2); }
+function apptDetail(a) {
+  var s = APS[a.s];
+  return det({ tag: 'Agenda · sincronizada com a Clinicorp', title: a.p + ' — ' + a.proc, sub: AG.day + ', ' + hh(a.h) + ' às ' + hh(a.h + a.len) + ' · ' + a.d,
+    stats: [st('Situação', s[0], s[3]), st('Origem', a.src || 'Recepção'), st('Lembrete', a.s === 'ia' ? 'após aprovação' : 'enviado ontem 09:00'), st('Sessão prevista no plano', a.extra ? 'não — sessão extra' : 'sim', a.extra ? '#A92227' : '#195C2E')],
+    list: 'Histórico do paciente', hs: ['Data', 'Atendimento', 'Profissional'], rows: PAC[a.p] ? PAC[a.p].ses.map(function (x) { return [x[0], x[1], PAC[a.p].d]; }) : [['—', 'Primeira consulta', a.d]],
+    note: a.s === 'ia' ? 'A IA encontrou este horário livre na conversa com a paciente e está esperando um responsável aprovar. Aprovado, a consulta é criada na Clinicorp e a paciente recebe a confirmação no WhatsApp.' : a.extra ? 'Esta sessão não estava no plano de tratamento e entra na conta de retrabalho do profissional.' : '',
+    actions: a.s === 'ia' ? ['Aprovar horário', 'Recusar'] : ['Marcar presença', 'Marcar falta', 'Abrir conversa'] });
+}
+function agendaTab() {
+  var docs = Object.keys(DENT), H0 = 8, H1 = 18, PX = 56;
+  var hours = ''; for (var h = H0; h <= H1; h++) hours += '<div class="ag-hour" style="top:' + ((h - H0) * PX) + 'px">' + ('0' + h).slice(-2) + ':00</div>';
+  var cols = docs.map(function (d) {
+    var blocks = APPTS.filter(function (a) { return a.d === d; }).map(function (a) {
+      var s = APS[a.s];
+      return '<button type="button" class="ag-block" style="top:' + ((a.h - H0) * PX + 2) + 'px;height:' + (a.len * PX - 4) + 'px;background:' + s[2] + ';border-left-color:' + s[3] + (a.s === 'ia' ? ';border-style:dashed;border-left-style:solid' : '') + '" ' + on(function () { show(apptDetail(a)); }) + '>' +
+        '<b>' + hh(a.h) + ' · ' + esc(a.p) + '</b><span>' + esc(a.proc) + '</span>' + (a.extra ? '<span style="color:#862726;font-weight:600">sessão extra</span>' : '') + '</button>';
+    }).join('');
+    var lines = ''; for (var h2 = H0; h2 < H1; h2++) lines += '<div class="ag-line" style="top:' + ((h2 - H0) * PX) + 'px"></div>';
+    return '<div class="ag-col"><button type="button" class="ag-head" ' + on(dOpen(d)) + '>' + esc(d) + '<span>' + DENT[d].ocup + ' ocupada</span></button><div class="ag-body" style="height:' + ((H1 - H0) * PX) + 'px">' + lines + blocks + '</div></div>';
+  }).join('');
+  var legend = Object.keys(APS).map(function (k) { return pill(APS[k][0], APS[k][1]); }).join(' ');
+  var days = ['Seg, 01/12', 'Ter, 02/12', 'Qua, 03/12', 'Qui, 04/12', 'Sex, 05/12'];
+  return pageHead('Agenda', 'Sincronizada com a Clinicorp. Lembrete e confirmação pelo WhatsApp, e a IA propõe horários livres.',
+    '<div class="seg">' + days.map(function (d) { return '<button type="button" class="' + (AG.day === d ? 'on' : '') + '" ' + on(function () { AG.day = d; render(); }) + '>' + d + '</button>'; }).join('') + '</div>') +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px">' + legend + '</div>' +
+    '<section class="box" style="padding:0;overflow-x:auto"><div class="ag-grid"><div class="ag-hours" style="height:' + ((H1 - H0) * PX) + 'px">' + hours + '</div>' + cols + '</div></section>';
+}
+
+/* ---------- Funis ---------- */
+var FUNNEL = [
+  { n: 'Interessado', type: 'normal', cards: [['Eduarda V.', 'Facetas / lentes', 'R$ 8.000', 'Instagram', '6 min'], ['Paula R.', 'Clareamento', 'R$ 1.200', 'Google', '1 dia'], ['N. Q.', 'Avaliação geral', '—', 'Site', '5 dias']] },
+  { n: 'Consulta agendada', type: 'normal', cards: [['Lucas F.', 'Implante', 'R$ 7.000', 'Google', '2 h'], ['G. T.', 'Implante', 'R$ 7.000', 'Indicação', '3 dias']] },
+  { n: 'Orçamento enviado', type: 'normal', cards: [['S. O.', 'Facetas (6 dentes)', 'R$ 9.800', 'Instagram', '12 dias'], ['V. B.', 'Prótese parcial', 'R$ 3.200', 'Indicação', '9 dias'], ['D. W.', 'Invisalign', 'R$ 14.500', 'Indicação', '4 dias']] },
+  { n: 'Tratamento fechado', type: 'won', cards: [['J. P.', 'Canal em molar', 'R$ 1.450', 'Indicação', '1 mês'], ['C. L.', 'Coroa', 'R$ 2.100', 'Indicação', '1 mês']] },
+  { n: 'Retorno agendado', type: 'normal', cards: [['B. N.', 'Limpeza (6 meses)', 'R$ 250', 'Paciente', 'amanhã']] },
+  { n: 'Perdido', type: 'lost', cards: [['K. M.', 'Clareamento', 'R$ 1.200', 'Site', '2 meses']] }
+];
+function funisTab() {
+  var cols = FUNNEL.map(function (c) {
+    var total = c.cards.reduce(function (s, x) { var v = parseInt(String(x[2]).replace(/\D/g, ''), 10); return s + (isNaN(v) ? 0 : v); }, 0);
+    var color = c.type === 'won' ? '#2C974F' : c.type === 'lost' ? '#A92227' : '#8A3AA0';
+    return '<div class="kb-col"><div class="kb-head" style="box-shadow:inset 0 3px 0 ' + color + '"><b>' + esc(c.n) + '</b><span>' + c.cards.length + ' · R$ ' + total.toLocaleString('pt-BR') + '</span></div>' +
+      c.cards.map(function (x) {
+        return '<button type="button" class="kb-card" ' + on(function () { show(det({ tag: 'Funil · Pacientes', title: x[0], sub: x[1] + ' · etapa ' + c.n, stats: [st('Valor', x[2]), st('Origem', x[3]), st('Na etapa há', x[4]), st('Próximo passo', c.n === 'Orçamento enviado' ? 'follow-up da IA em D+2' : c.n === 'Interessado' ? 'IA qualificando' : '—')], list: 'Linha do tempo', hs: ['Quando', 'O quê', 'Por'], rows: [['há ' + x[4], 'Entrou na etapa ' + c.n, 'IA Parsero'], ['antes', 'Primeiro contato pelo WhatsApp', 'IA Parsero']], actions: ['Abrir conversa', 'Mover de etapa'] })); }) + '>' +
+          '<b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span><span style="display:flex;justify-content:space-between;width:100%"><span style="font-weight:600;color:#231E19">' + esc(x[2]) + '</span><span>' + esc(x[4]) + '</span></span><span>' + pill(x[3], x[3] === 'Indicação' ? 'good' : 'neutral') + '</span></button>';
+      }).join('') + '</div>';
+  }).join('');
+  return pageHead('Funis', 'Funil de pacientes do ramo odontologia: da primeira dúvida ao retorno. A IA move os cards pela conversa.') + '<div class="kb">' + cols + '</div>';
+}
+
+/* ---------- Clientes ---------- */
+var CLIENTS = [
+  ['J. P.', 'Campeã', 'good', '28/11', 'R$ 4.890', 'Indicação'], ['C. L.', 'Ativa', 'good', '26/11', 'R$ 2.100', 'Indicação'], ['M. S.', 'Ativa', 'good', '21/11', 'R$ 380', 'Instagram'],
+  ['F. M.', 'Ativa', 'good', '29/11', 'R$ 3.200', 'Instagram'], ['T. R.', 'Ativa', 'good', '02/12', 'R$ 1.200', 'Site'], ['R. A.', 'Ativa', 'good', '18/11', 'R$ 420', 'Google'],
+  ['Eduarda V.', 'Novo', 'accent', '—', 'R$ 0', 'Instagram'], ['Lucas F.', 'Novo', 'accent', '—', 'R$ 0', 'Google'],
+  ['Karina M.', 'Em risco', 'warn', 'abr/26', 'R$ 650', 'Site'], ['A. D.', 'Em risco', 'warn', 'mai/26', 'R$ 900', 'Google'], ['W. S.', 'Perdido', 'bad', 'mar/26', 'R$ 1.750', 'Indicação']
+];
+var CL = { seg: 'Todos' };
+function clientesTab() {
+  var segs = ['Todos', 'Novo', 'Ativa', 'Campeã', 'Em risco', 'Perdido'];
+  var list = CLIENTS.filter(function (c) { return CL.seg === 'Todos' || c[1] === CL.seg; });
+  var rows = list.map(function (c) {
+    var open = PAC[c[0]] ? pOpen(c[0]) : function () { show(det({ tag: 'Cliente', title: c[0], sub: 'Origem: ' + c[5], stats: [st('Segmento', c[1]), st('Última consulta', c[3]), st('Total gasto', c[4]), st('Origem', c[5])], list: 'Consultas', hs: ['Data', 'Atendimento', 'Profissional'], rows: c[3] === '—' ? [] : [[c[3], 'Consulta', 'Dra. Ana']], note: c[1] === 'Em risco' ? 'Entra na próxima campanha de reativação.' : '', actions: ['Abrir conversa'] })); };
+    return '<tr><td>' + lnk(c[0], open) + '</td><td>' + pill(c[1], c[2]) + '</td><td>' + esc(c[3]) + '</td><td>' + esc(c[4]) + '</td><td>' + esc(c[5]) + '</td></tr>';
+  });
+  return pageHead('Clientes', '1.874 pacientes e leads. Segmentos calculados pela régua de clínica: novo até 60 dias, perdido sem visita há 240 dias, campeã a partir de R$ 3.000.') +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + segs.map(function (s) { return '<button type="button" class="chipbtn' + (CL.seg === s ? ' on' : '') + '" ' + on(function () { CL.seg = s; render(); }) + '>' + s + '</button>'; }).join('') + '</div>' +
+    '<section class="box">' + table(['Paciente', 'Segmento', 'Última consulta', 'Total gasto', 'Origem'], rows) + '</section>';
+}
+
+/* ---------- Campanhas ---------- */
+var CAMPS = [
+  { n: 'Retorno de limpeza (6 meses)', kind: 'Retorno', st: ['Aprovação pendente', 'warn'], aud: '64 pacientes', next: 'amanhã 09:00', msg: 'Oi, {nome}! Já faz 6 meses da sua última limpeza aqui na Kurita 😊 Tenho horários na próxima semana. Quer que eu reserve um pra você?' },
+  { n: 'Reativação — sem visita há 6 meses', kind: 'Reengajamento', st: ['Ativa', 'good'], aud: '140 pacientes', next: 'em andamento · 19 marcaram', msg: AUTOS[3].msg },
+  { n: 'Quem faltou em novembro', kind: 'Retorno de falta', st: ['Ativa', 'good'], aud: '40 pacientes', next: 'em andamento · 26 reagendaram', msg: 'Oi, {nome}! Sentimos sua falta na consulta 😊 Quer remarcar? Tenho quinta às 14h ou sexta às 9h.' },
+  { n: 'Revisão anual de implante', kind: 'Retorno', st: ['Rascunho', 'neutral'], aud: '22 pacientes', next: '—', msg: 'Olá, {nome}! Está na hora da revisão anual do seu implante com o Dr. Diego. Posso agendar?' }
+];
+function campanhasTab() {
+  var k = [['Conversas no mês', '1.240', 'pacientes e leads'], ['Consultas confirmadas', '86%', '318 lembretes enviados'], ['Atendidas fora do horário', '27%', 'pelo assistente Parsero'], ['Reagendamentos pelo WhatsApp', '44', 'sem passar pela recepção']];
+  var cards = CAMPS.map(function (c) {
+    return '<button type="button" class="card" style="gap:8px" ' + on(function () { show(det({ tag: 'Campanha · ' + c.kind, title: c.n, sub: 'Público: ' + c.aud, msg: c.msg, stats: [st('Situação', c.st[0]), st('Público', c.aud), st('Próximo envio', c.next), st('Limite', '40 mensagens/dia, 9h às 19h')], list: 'Prévia dos primeiros envios', hs: ['Paciente', 'Mensagem', 'Status'], rows: [['B. N.', 'rascunho da IA', 'aguardando aprovação'], ['K. M.', 'rascunho da IA', 'aguardando aprovação']], note: 'A IA escreve uma mensagem para cada paciente a partir do modelo. Com a aprovação ligada, nada sai sem alguém da equipe revisar o lote.', actions: c.st[0] === 'Aprovação pendente' ? ['Aprovar lote', 'Revisar um a um'] : ['Ver resultados', 'Pausar'] })); }) + '>' +
+      '<span style="display:flex;justify-content:space-between;width:100%;gap:8px">' + pill(c.kind, 'accent') + pill(c.st[0], c.st[1]) + '</span><b class="ttl" style="font-size:15.5px">' + esc(c.n) + '</b><span class="k-n">' + esc(c.aud) + ' · ' + esc(c.next) + '</span></button>';
+  }).join('');
+  return pageHead('Campanhas', 'Retorno por procedimento, reativação e falta. Disparos com limite diário, janela de horário e aprovação.') +
+    '<div class="grid">' + k.map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' + cards + '</div>' + waAutos();
+}
+
+/* ---------- Procedimentos ---------- */
+var PROCS = [
+  ['Avaliação', 'Prevenção', 'Gratuita', '—'], ['Limpeza e profilaxia', 'Prevenção', 'R$ 250', '6 meses'], ['Restauração em resina', 'Restauração', 'R$ 380', '—'],
+  ['Canal (molar)', 'Endodontia', 'R$ 1.450', '1 ano'], ['Implante unitário', 'Cirurgia', 'R$ 7.000', '1 ano'], ['Facetas / lentes de contato (por dente)', 'Estética dental', 'R$ 1.630', '1 ano'],
+  ['Clareamento de consultório', 'Estética dental', 'R$ 1.200', '1 ano'], ['Invisalign', 'Ortodontia', 'a partir de R$ 12.000', '6 semanas'], ['Harmonização facial', 'Estética dental', 'sob avaliação', '6 meses']
+];
+function procedimentosTab() {
+  return pageHead('Procedimentos', 'O catálogo que a IA usa para responder preço e o prazo de retorno de cada procedimento.') +
+    '<section class="box">' + table(['Procedimento', 'Categoria', 'Preço', 'Retorno'], PROCS.map(function (p) { return '<tr><td style="font-weight:600">' + esc(p[0]) + '</td><td>' + pill(p[1], 'neutral') + '</td><td>' + esc(p[2]) + '</td><td>' + esc(p[3]) + '</td></tr>'; })) +
+    '<p class="lead" style="margin-top:12px">Preços ilustrativos. A base de conhecimento também recebe os textos do site da clínica (tratamentos, especialistas, convênios).</p></section>';
+}
+
+/* ---------- Integrações (Kurita) ---------- */
+var INTEG = [
+  { n: 'Clinicorp', what: 'Agenda, pacientes, orçamentos e financeiro', st: ['A conectar', 'warn'], how: 'API REST (Usuário API + Token API, módulo API Externa)', feeds: ['Agenda', 'Retrabalho', 'Painel', 'Fluxos'], note: 'Limite informado de 25 requisições por hora: a sincronização roda em lotes e guarda cópia local.' },
+  { n: 'appCRC', what: 'Leads e origem de cada lead', st: ['Aguardando ICOM', 'neutral'], how: 'API a confirmar com a ICOM; sem API, importação de planilha', feeds: ['Funis', 'Origens dos leads'], note: 'Sem documentação pública. Pendente de conversa com a ICOM.' },
+  { n: 'Digisac', what: 'WhatsApp da clínica', st: ['A conectar', 'warn'], how: 'API REST com token de acesso pessoal', feeds: ['Conversas', 'Campanhas', 'Lembretes'], note: 'Alternativa: levar o número para o WhatsApp da Parsero (Whatsmiau).' },
+  { n: 'Parsero', what: 'IA de atendimento, qualificação, campanhas e tarefas', st: ['Pronto', 'good'], how: 'Já em produção (app.parsero.co)', feeds: ['Todas as telas'], note: '' }
+];
+function integracoesTab() {
+  return pageHead('Integrações', 'De onde vem cada número do painel.', kuritaTag()) +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">' + INTEG.map(function (x) {
+      return '<button type="button" class="card" style="gap:8px" ' + on(function () { show(det({ tag: 'Integração', title: x.n, sub: x.what, stats: [st('Situação', x.st[0]), st('Como conecta', x.how)], list: 'Alimenta', hs: ['Tela', '', ''], rows: x.feeds.map(function (f) { return [f, '', '']; }), note: x.note })); }) + '>' +
+        '<span style="display:flex;justify-content:space-between;width:100%"><b class="ttl" style="font-size:17px">' + esc(x.n) + '</b>' + pill(x.st[0], x.st[1]) + '</span><span class="k-n" style="font-size:13.5px">' + esc(x.what) + '</span><span style="display:flex;gap:4px;flex-wrap:wrap">' + x.feeds.map(function (f) { return pill(f, 'neutral'); }).join('') + '</span></button>';
+    }).join('') + '</div>';
+}
+
+/* ---------- Shell ---------- */
+var NAV = [
+  { g: 'Hoje', items: [['overview', 'Painel'], ['conversas', 'Conversas'], ['tarefas', 'Tarefas'], ['agenda', 'Agenda']] },
+  { g: 'Vender mais', items: [['funis', 'Funis'], ['clientes', 'Clientes'], ['campanhas', 'Campanhas']] },
+  { g: 'Sob medida · Kurita', k: true, items: [['returns', 'Retrabalho'], ['fluxos', 'Fluxos de trabalho'], ['leads', 'Origens dos leads'], ['integ', 'Integrações']] },
+  { g: 'Meu negócio', items: [['procs', 'Procedimentos']] }
+];
+var ICONS = { overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', conversas: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5A8.4 8.4 0 1 1 21 11.5z', tarefas: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', agenda: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', funis: 'M3 3h5v18H3zM10 3h5v12h-5zM17 3h4v8h-4z', clientes: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 .01M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', campanhas: 'M3 11l18-8v18L3 13zM7 13v6a2 2 0 0 0 4 0v-5', returns: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5', fluxos: 'M5 6a2 2 0 1 0 0 .01M19 18a2 2 0 1 0 0 .01M5 8v4a4 4 0 0 0 4 4h8', leads: 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z', integ: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', procs: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01' };
+function icon(k) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (ICONS[k] || '') + '"/></svg>'; }
+function conversasTab() { return pageHead('Conversas', 'Atendimento no WhatsApp com a IA da Parsero. Clique no ✦ para ver a sugestão de resposta.') + waInbox(); }
 
 function drawer() {
   if (!state.stack.length) return '';
   var d = state.stack[state.stack.length - 1];
   var rows = d.rows.map(function (r) { return '<tr><td>' + (r[3] ? lnk(r[0], r[3]) : esc(r[0])) + '</td><td style="white-space:normal">' + esc(r[1]) + '</td><td style="white-space:normal">' + esc(r[2]) + '</td></tr>'; });
   return '<div class="overlay" ' + on(function () { state.stack = []; render(); }) + ' data-bg="1"><div class="drawer" role="dialog" aria-modal="true" aria-label="' + esc(d.title) + '">' +
-    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#866832">' + esc(d.tag) + '</span><span style="font-size:22px;font-weight:700">' + esc(d.title) + '</span><span style="font-size:14px;color:#595959">' + esc(d.sub) + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#8A3AA0">' + esc(d.tag) + '</span><span style="font-size:22px;font-weight:700">' + esc(d.title) + '</span><span style="font-size:14px;color:#68625C">' + esc(d.sub) + '</span></div>' +
     '<div style="display:flex;gap:8px;flex-shrink:0">' + (state.stack.length > 1 ? '<button type="button" class="btn" ' + on(function () { state.stack.pop(); render(); }) + '>← Voltar</button>' : '') +
-    '<button type="button" class="btn" style="width:44px;padding:0;display:flex;align-items:center;justify-content:center" aria-label="Fechar" ' + on(function () { state.stack = []; render(); }) + '><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D3D3D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
-    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">' + d.stats.map(function (s) { return '<div class="stat"><div style="font-size:12px;color:#595959">' + esc(s.k) + '</div><div style="font-size:18px;font-weight:700;margin-top:4px;color:' + s.c + '">' + esc(s.v) + '</div></div>'; }).join('') + '</div>' +
+    '<button type="button" class="btn" style="width:44px;padding:0;display:flex;align-items:center;justify-content:center" aria-label="Fechar" ' + on(function () { state.stack = []; render(); }) + '><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#231E19" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">' + d.stats.map(function (s) { return '<div class="stat"><div style="font-size:12px;color:#68625C">' + esc(s.k) + '</div><div style="font-size:18px;font-weight:700;margin-top:4px;color:' + s.c + '">' + esc(s.v) + '</div></div>'; }).join('') + '</div>' +
     (d.msg ? '<div class="msg"><p style="margin:0 0 8px;font-size:12px;font-weight:600;color:#067647">Prévia da mensagem no WhatsApp</p><div>' + esc(d.msg) + '</div></div>' : '') +
     '<div><h3>' + esc(d.list) + '</h3>' + table(d.hs, rows) + '</div>' +
-    (d.note ? '<p style="margin:0;font-size:13px;color:#595959;line-height:1.5;background:#F9FAFB;border-radius:8px;padding:12px">' + esc(d.note) + '</p>' : '') +
-    '<div style="display:flex;flex-wrap:wrap;gap:8px">' + d.actions.map(function (a, i) { return '<button type="button" class="btn" style="border-color:#866832;background:' + (i ? '#fff' : '#866832') + ';color:' + (i ? '#866832' : '#fff') + '" title="Ilustrativo no protótipo">' + esc(a) + '</button>'; }).join('') + '</div>' +
+    (d.note ? '<p style="margin:0;font-size:13px;color:#68625C;line-height:1.5;background:#FAF6F1;border-radius:8px;padding:12px">' + esc(d.note) + '</p>' : '') +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px">' + d.actions.map(function (a, i) { return '<button type="button" class="btn" style="border-color:#8A3AA0;background:' + (i ? '#fff' : '#8A3AA0') + ';color:' + (i ? '#8A3AA0' : '#fff') + '" title="Ilustrativo no protótipo">' + esc(a) + '</button>'; }).join('') + '</div>' +
     '</div></div>';
 }
 function render() {
   H = [];
-  var tabs = [['overview', 'Visão geral'], ['returns', 'Retornos e retrabalho'], ['leads', 'Leads e conversão'], ['fluxos', 'Fluxos de trabalho'], ['whats', 'WhatsApp']];
-  var body = { overview: overview, returns: returnsTab, leads: leadsTab, fluxos: fluxosTab, whats: whatsTab }[state.tab]();
-  document.getElementById('app').innerHTML =
-    '<header><div style="display:flex;align-items:center;gap:12px"><img class="logo" src="https://static.wixstatic.com/media/110553_3a385c804ea64c29b467ccd35aa105b5~mv2.png/v1/crop/x_0,y_248,w_1080,h_591/fill/w_230,h_120,al_c,q_90/logo-odonto-kurita.png" alt="Clínica Odonto Kurita"><span class="sep"></span><div><div class="ttl" style="font-weight:800;font-size:16px">Painel de gestão</div><div style="font-size:12px;color:#595959">Clínica Odonto Kurita · por Parsero</div></div></div>' +
-    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip"><i></i>Clinicorp · agenda e financeiro</span><span class="chip"><i></i>appCRC · leads</span><span class="chip"><i></i>Digisac · WhatsApp</span>' +
-    '<label for="periodo" style="font-size:12px;color:#595959;margin-left:8px">Período</label><select id="periodo"><option>Novembro/2026</option><option>Outubro/2026</option><option>Últimos 90 dias</option></select></div></header>' +
-    '<div class="banner">Protótipo com dados fictícios. Na versão real, os números vêm da API da Clinicorp, do appCRC e da Digisac/WhatsApp. Clique nos cards e nomes para ver os detalhes.</div>' +
-    '<div class="wrap"><nav aria-label="Seções">' + tabs.map(function (t) { return '<button type="button" class="' + (state.tab === t[0] ? 'on' : '') + '" ' + on(function () { state.tab = t[0]; state.stack = []; render(); }) + '>' + t[1] + '</button>'; }).join('') + '</nav>' +
-    '<main>' + body + '</main></div>' + drawer();
+  var views = { overview: overview, conversas: conversasTab, tarefas: tarefasTab, agenda: agendaTab, funis: funisTab, clientes: clientesTab, campanhas: campanhasTab, returns: returnsTab, fluxos: fluxosTab, leads: leadsTab, integ: integracoesTab, procs: procedimentosTab };
+  var nav = NAV.map(function (g) { return '<div class="navg"><span class="navg-t' + (g.k ? ' k' : '') + '">' + esc(g.g) + '</span>' + g.items.map(function (t) { return '<button type="button" class="navi' + (state.tab === t[0] ? ' on' : '') + '" ' + on(function () { state.tab = t[0]; state.stack = []; render(); window.scrollTo(0, 0); }) + '>' + icon(t[0]) + esc(t[1]) + '</button>'; }).join('') + '</div>'; }).join('');
+  document.getElementById('app').innerHTML = '<div class="shell"><aside class="side"><img class="plogo" src="parsero-logo.svg" alt="Parsero">' +
+    '<div class="tenant"><img src="' + KLOGO + '" alt=""><div><b>Clínica Odonto Kurita</b><span>Odontologia · 4 dentistas</span></div></div>' +
+    '<nav aria-label="Menu">' + nav + '</nav><div class="side-foot">Protótipo da Parsero para a Kurita. Dados fictícios.</div></aside>' +
+    '<div class="main"><div class="topbar"><span class="proto">Protótipo · dados fictícios</span><span class="chip"><i></i>Clinicorp</span><span class="chip"><i></i>appCRC</span><span class="chip"><i></i>Digisac</span>' +
+    '<label for="periodo" style="font-size:12px;color:#68625C;margin-left:6px">Período</label><select id="periodo"><option>Novembro/2026</option><option>Outubro/2026</option><option>Últimos 90 dias</option></select></div>' +
+    '<main class="content">' + views[state.tab]() + '</main></div></div>' + drawer();
 }
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-h]');

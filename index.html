@@ -142,7 +142,7 @@ body.is-mobile .k-f{flex-direction:column;gap:2px}
 body.is-mobile h1{font-size:22px}
 body.is-mobile .box{padding:14px;border-radius:12px}
 body.is-mobile .row>section{flex-basis:100% !important}
-body.is-mobile .card.flat span:first-child{width:104px !important}
+body.is-mobile .card.flat>span:first-child{width:118px !important}body.is-mobile .card.flat>span:first-child .pill{white-space:normal}
 body.is-mobile .flow-row{flex-direction:column}body.is-mobile .flow-step{width:100%;min-height:0}body.is-mobile .flow-arrow{transform:rotate(90deg);align-self:flex-start;margin-left:20px}
 body.is-mobile .kb{scroll-snap-type:x mandatory}body.is-mobile .kb-col{flex-basis:82%;scroll-snap-align:start}
 body.is-mobile .drawer{max-width:none;height:auto;max-height:92vh;margin-top:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
@@ -744,13 +744,13 @@ function icon(k) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill=
 function conversasTab() { if (MOB.on && WA.mopen) return waInbox(); return pageHead('Conversas', 'Atendimento no WhatsApp com a IA da Parsero. Clique no ✦ para ver a sugestão de resposta.') + waInbox(); }
 
 var POSTS = [
-  { id: 'p1', ch: 'meta-ad', title: 'Lentes de contato dental — avaliação gratuita', fmt: 'Anúncio · vídeo · clique para WhatsApp', date: '03/11', reach: 48200, act: 612, actL: 'conversas iniciadas', leads: 41, sched: 19, won: 8, rev: 39200, cost: 1850, how: 'A Meta manda o ID do anúncio na primeira mensagem do WhatsApp (anúncio de clique para WhatsApp).' },
+  { id: 'p1', ch: 'meta-ad', title: 'Lentes de contato dental — avaliação gratuita', fmt: 'Anúncio · vídeo · clique para WhatsApp', date: '03/11', reach: 48200, act: 612, actL: 'conversas iniciadas', leads: 41, sched: 19, won: 8, rev: 39200, cost: 3850, how: 'A Meta manda o ID do anúncio na primeira mensagem do WhatsApp (anúncio de clique para WhatsApp).' },
   { id: 'p2', ch: 'ig-post', title: 'Reels "Antes e depois: facetas em 2 sessões"', fmt: 'Reels orgânico', date: '12/11', reach: 31400, act: 1840, actL: 'interações', leads: 22, sched: 9, won: 4, rev: 15600, cost: 0, how: 'Link do WhatsApp na legenda e no perfil com mensagem pronta contendo um código do post (#R12).' },
-  { id: 'p3', ch: 'meta-ad', title: 'Clareamento em 1 sessão — dezembro', fmt: 'Anúncio · imagem · clique para WhatsApp', date: '18/11', reach: 22900, act: 287, actL: 'conversas iniciadas', leads: 18, sched: 7, won: 4, rev: 4800, cost: 720, how: 'ID do anúncio na primeira mensagem do WhatsApp.' },
+  { id: 'p3', ch: 'meta-ad', title: 'Clareamento em 1 sessão — dezembro', fmt: 'Anúncio · imagem · clique para WhatsApp', date: '18/11', reach: 22900, act: 287, actL: 'conversas iniciadas', leads: 18, sched: 7, won: 4, rev: 4800, cost: 1720, how: 'ID do anúncio na primeira mensagem do WhatsApp.' },
   { id: 'p4', ch: 'ig-post', title: 'Carrossel "5 dúvidas sobre implante"', fmt: 'Post orgânico · carrossel', date: '07/11', reach: 9800, act: 402, actL: 'interações', leads: 9, sched: 4, won: 1, rev: 7000, cost: 0, how: 'Link com código do post (#C07).' },
   { id: 'p5', ch: 'ig-post', title: 'Stories "Horários aos sábados"', fmt: 'Stories orgânico', date: '22/11', reach: 3100, act: 96, actL: 'toques no link', leads: 6, sched: 3, won: 0, rev: 0, cost: 0, how: 'Link do stories com código (#S22). Métricas de stories só ficam disponíveis por 24 h e precisam ser salvas no dia.' },
-  { id: 'p6', ch: 'g-ads', title: 'Pesquisa: "dentista jardim esmeralda"', fmt: 'Google Ads · pesquisa', date: 'novembro', reach: 6400, act: 512, actL: 'cliques', leads: 27, sched: 14, won: 9, rev: 21500, cost: 1240, how: 'Clique no anúncio leva ao site com marcação de campanha (UTM / gclid); o botão de WhatsApp do site leva o código junto.' },
-  { id: 'p7', ch: 'g-ads', title: 'Pesquisa: "implante dentário são paulo"', fmt: 'Google Ads · pesquisa', date: 'novembro', reach: 3900, act: 233, actL: 'cliques', leads: 14, sched: 6, won: 3, rev: 21000, cost: 1580, how: 'Marcação de campanha no site, levada até o WhatsApp.' },
+  { id: 'p6', ch: 'g-ads', title: 'Pesquisa: "dentista jardim esmeralda"', fmt: 'Google Ads · pesquisa', date: 'novembro', reach: 6400, act: 512, actL: 'cliques', leads: 27, sched: 14, won: 9, rev: 21500, cost: 2240, how: 'Clique no anúncio leva ao site com marcação de campanha (UTM / gclid); o botão de WhatsApp do site leva o código junto.' },
+  { id: 'p7', ch: 'g-ads', title: 'Pesquisa: "implante dentário são paulo"', fmt: 'Google Ads · pesquisa', date: 'novembro', reach: 3900, act: 233, actL: 'cliques', leads: 14, sched: 6, won: 3, rev: 21000, cost: 2580, how: 'Marcação de campanha no site, levada até o WhatsApp.' },
   { id: 'p8', ch: 'g-gbp', title: 'Perfil da Empresa no Google (Maps e Busca)', fmt: 'Orgânico · Google Maps', date: 'novembro', reach: 14700, act: 318, actL: 'ligações, rotas e cliques', leads: 20, sched: 11, won: 6, rev: 10400, cost: 0, how: 'Link do WhatsApp e do site no perfil com código próprio. O Google informa ligações, rotas e cliques no total do dia, não por pessoa.' }
 ];
 var CH = { 'meta-ad': ['Anúncio Meta', 'accent'], 'ig-post': ['Instagram orgânico', 'warn'], 'g-ads': ['Google Ads', 'info'], 'g-gbp': ['Google Perfil da Empresa', 'good'] };

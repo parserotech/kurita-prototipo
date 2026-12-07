@@ -151,11 +151,11 @@ body.is-mobile .overlay:not(.m-sheet-bg){align-items:flex-end}
 body.is-mobile .drawer>div:nth-child(2){grid-template-columns:1fr 1fr !important}
 body.is-mobile .seg{display:none}
 .m-sheet .navg{flex-direction:column !important}.m-sheet .navg-t{display:flex !important}.m-sheet .navi{white-space:normal;min-height:46px;font-size:15px}
-.post{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid #E2DDD7;border-radius:12px;padding:12px;font:inherit;color:inherit;width:100%}
-.post:hover{border-color:#AFAAA4;box-shadow:0 4px 12px rgba(35,30,25,.08)}
+.post{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid #C9C3BC;border-radius:12px;padding:12px;font:inherit;color:inherit;width:100%}
+.post:hover{border-color:#76706A;box-shadow:0 4px 12px rgba(35,30,25,.08)}
 .post-thumb{width:56px;height:56px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#fff}
 .post-thumb.meta-ad{background:linear-gradient(135deg,#8A3AA0,#C65B93)}.post-thumb.ig-post{background:linear-gradient(135deg,#C65B93,#C69D63)}.post-thumb.g-ads{background:#5E86C8}.post-thumb.g-gbp{background:#2C974F}
-.post-m{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#68625C}.post-m b{color:#231E19}
+.post-m{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#57514C}.post-m b{color:#1E1A15}
 </style>
 </head>
 <body>
@@ -788,9 +788,9 @@ function mktTab() {
   return pageHead('Marketing e origens', 'De qual publicação ou anúncio veio cada lead, e quanto cada um virou em tratamento.', kuritaTag()) +
     '<div class="grid">' + kpi.map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
     '<section class="box"><h2>Leads por canal</h2><div style="display:flex;flex-direction:column;gap:4px">' + bars + '</div></section>' +
-    '<section class="box"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px"><h2 style="margin:0">Publicações e anúncios</h2><label style="display:flex;gap:6px;align-items:center;font-size:12.5px;color:#68625C">Ordenar<select id="mk-sort" data-sort="1">' + sorts.map(function (s) { return '<option value="' + s[0] + '"' + (MK.sort === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label></div>' +
+    '<section class="box"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px"><h2 style="margin:0">Publicações e anúncios</h2><label style="display:flex;gap:6px;align-items:center;font-size:12.5px;color:#57514C">Ordenar<select id="mk-sort" data-sort="1">' + sorts.map(function (s) { return '<option value="' + s[0] + '"' + (MK.sort === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label></div>' +
     '<div class="m-scroll" style="margin-bottom:12px;flex-wrap:wrap">' + chips + '</div><div style="display:flex;flex-direction:column;gap:8px">' + cards + '</div></section>' +
-    '<section class="box"><h2>Como cada lead é identificado</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' + how.map(function (h) { return '<div class="stat"><b style="font-size:13.5px">' + esc(h[0]) + '</b><p style="margin:6px 0 0;font-size:13px;color:#68625C;line-height:1.45">' + esc(h[1]) + '</p></div>'; }).join('') + '</div></section>' +
+    '<section class="box"><h2>Como cada lead é identificado</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' + how.map(function (h) { return '<div class="stat"><b style="font-size:13.5px">' + esc(h[0]) + '</b><p style="margin:6px 0 0;font-size:13px;color:#57514C;line-height:1.45">' + esc(h[1]) + '</p></div>'; }).join('') + '</div></section>' +
     leadsTab().replace(/^[\s\S]*?<section class="box">/, '<section class="box">');
 }
 document.addEventListener('change', function (e) { if (e.target.id === 'mk-sort') { MK.sort = e.target.value; render(); } });

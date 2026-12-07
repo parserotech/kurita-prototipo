@@ -156,6 +156,10 @@ body.is-mobile .seg{display:none}
 .post-thumb{width:56px;height:56px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#fff}
 .post-thumb.meta-ad{background:linear-gradient(135deg,#8A3AA0,#C65B93)}.post-thumb.ig-post{background:linear-gradient(135deg,#C65B93,#C69D63)}.post-thumb.g-ads{background:#5E86C8}.post-thumb.g-gbp{background:#2C974F}
 .post-m{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#57514C}.post-m b{color:#1E1A15}
+.att{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#EAF2FF;color:#2F4C7E;white-space:nowrap}
+.att.bad{background:#FFEBE8;color:#862726}
+.cf{display:flex;flex-direction:column;gap:4px;width:100%}
+.cf-row{display:grid;grid-template-columns:96px 1fr 32px;gap:8px;align-items:center;font-size:12px;color:#57514C}.cf-row b{text-align:right;color:#1E1A15}
 </style>
 </head>
 <body>
@@ -438,6 +442,7 @@ function waInbox() {
   var events = c.events.length ? c.events.map(function (e) { return '<span style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' + esc(e[1]) + '</span><span style="color:#57514C">' + esc(e[0]) + '</span></span>'; }).join('') : '<span style="font-size:13px;color:#57514C">Ainda não é paciente</span>';
   var rail = '<div class="wa-col wa-rail"><div style="display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:1px solid #C9C3BC"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="font-size:12.5px;color:#57514C">' + esc(c.phone) + '</span>' + badge(c.seg) + '</div>' +
     railSection('Qualificação', badge(c.stage) + facts) +
+    (attOf(c.name).length ? railSection('Tentativas de contato (' + attOf(c.name).length + ')', attOf(c.name).map(function (x) { return '<span style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' + esc(x[1]) + ' · ' + esc(x[2]) + '</span><span style="color:#57514C">' + esc(x[3]) + '</span></span>'; }).join('')) : '') +
     railSection('Tarefas (' + c.tasks.length + ')', tasks) +
     railSection('Consultas recentes · Clinicorp', events) +
     (c.patient ? '<button type="button" class="lnk" style="align-self:flex-start" ' + on(pOpen(c.patient)) + '>Ver histórico de retornos →</button>' : '') + '</div>';
@@ -653,18 +658,6 @@ var FUNNEL = [
   { n: 'Retorno agendado', type: 'normal', cards: [['B. N.', 'Limpeza (6 meses)', 'R$ 250', 'Paciente', 'amanhã']] },
   { n: 'Perdido', type: 'lost', cards: [['K. M.', 'Clareamento', 'R$ 1.200', 'Site', '2 meses']] }
 ];
-function funisTab() {
-  var cols = FUNNEL.map(function (c) {
-    var total = c.cards.reduce(function (s, x) { var v = parseInt(String(x[2]).replace(/\D/g, ''), 10); return s + (isNaN(v) ? 0 : v); }, 0);
-    var color = c.type === 'won' ? '#2C974F' : c.type === 'lost' ? '#A92227' : '#8A3AA0';
-    return '<div class="kb-col"><div class="kb-head" style="box-shadow:inset 0 3px 0 ' + color + '"><b>' + esc(c.n) + '</b><span>' + c.cards.length + ' · R$ ' + total.toLocaleString('pt-BR') + '</span></div>' +
-      c.cards.map(function (x) {
-        return '<button type="button" class="kb-card" ' + on(function () { show(det({ tag: 'Funil · Pacientes', title: x[0], sub: x[1] + ' · etapa ' + c.n, stats: [st('Valor', x[2]), st('Origem', x[3]), st('Na etapa há', x[4]), st('Próximo passo', c.n === 'Orçamento enviado' ? 'follow-up da IA em D+2' : c.n === 'Interessado' ? 'IA qualificando' : '—')], list: 'Linha do tempo', hs: ['Quando', 'O quê', 'Por'], rows: [['há ' + x[4], 'Entrou na etapa ' + c.n, 'IA Parsero'], ['antes', 'Primeiro contato pelo WhatsApp', 'IA Parsero']], actions: ['Abrir conversa', 'Mover de etapa'] })); }) + '>' +
-          '<b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span><span style="display:flex;justify-content:space-between;width:100%"><span style="font-weight:600;color:#1E1A15">' + esc(x[2]) + '</span><span>' + esc(x[4]) + '</span></span><span>' + pill(x[3], x[3] === 'Indicação' ? 'good' : 'neutral') + '</span></button>';
-      }).join('') + '</div>';
-  }).join('');
-  return pageHead('Funis', 'Funil de pacientes do ramo odontologia: da primeira dúvida ao retorno. A IA move os cards pela conversa.') + '<div class="kb">' + cols + '</div>';
-}
 
 /* ---------- Clientes ---------- */
 var CLIENTS = [
@@ -693,16 +686,6 @@ var CAMPS = [
   { n: 'Quem faltou em novembro', kind: 'Retorno de falta', st: ['Ativa', 'good'], aud: '40 pacientes', next: 'em andamento · 26 reagendaram', msg: 'Oi, {nome}! Sentimos sua falta na consulta 😊 Quer remarcar? Tenho quinta às 14h ou sexta às 9h.' },
   { n: 'Revisão anual de implante', kind: 'Retorno', st: ['Rascunho', 'neutral'], aud: '22 pacientes', next: '—', msg: 'Olá, {nome}! Está na hora da revisão anual do seu implante com o Dr. Diego. Posso agendar?' }
 ];
-function campanhasTab() {
-  var k = [['Conversas no mês', '1.240', 'pacientes e leads'], ['Consultas confirmadas', '86%', '318 lembretes enviados'], ['Atendidas fora do horário', '27%', 'pelo assistente Parsero'], ['Reagendamentos pelo WhatsApp', '44', 'sem passar pela recepção']];
-  var cards = CAMPS.map(function (c) {
-    return '<button type="button" class="card" style="gap:8px" ' + on(function () { show(det({ tag: 'Campanha · ' + c.kind, title: c.n, sub: 'Público: ' + c.aud, msg: c.msg, stats: [st('Situação', c.st[0]), st('Público', c.aud), st('Próximo envio', c.next), st('Limite', '40 mensagens/dia, 9h às 19h')], list: 'Prévia dos primeiros envios', hs: ['Paciente', 'Mensagem', 'Status'], rows: [['B. N.', 'rascunho da IA', 'aguardando aprovação'], ['K. M.', 'rascunho da IA', 'aguardando aprovação']], note: 'A IA escreve uma mensagem para cada paciente a partir do modelo. Com a aprovação ligada, nada sai sem alguém da equipe revisar o lote.', actions: c.st[0] === 'Aprovação pendente' ? ['Aprovar lote', 'Revisar um a um'] : ['Ver resultados', 'Pausar'] })); }) + '>' +
-      '<span style="display:flex;justify-content:space-between;width:100%;gap:8px">' + pill(c.kind, 'accent') + pill(c.st[0], c.st[1]) + '</span><b class="ttl" style="font-size:15.5px">' + esc(c.n) + '</b><span class="k-n">' + esc(c.aud) + ' · ' + esc(c.next) + '</span></button>';
-  }).join('');
-  return pageHead('Campanhas', 'Retorno por procedimento, reativação e falta. Disparos com limite diário, janela de horário e aprovação.') +
-    '<div class="grid">' + k.map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
-    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' + cards + '</div>' + waAutos();
-}
 
 /* ---------- Procedimentos ---------- */
 var PROCS = [
@@ -730,7 +713,7 @@ function integracoesTab() {
     '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">' + INTEG.map(function (x) {
       return '<button type="button" class="card" style="gap:8px" ' + on(function () { show(det({ tag: 'Integração', title: x.n, sub: x.what, stats: [st('Situação', x.st[0]), st('Como conecta', x.how)], list: 'Alimenta', hs: ['Tela', '', ''], rows: x.feeds.map(function (f) { return [f, '', '']; }), note: x.note })); }) + '>' +
         '<span style="display:flex;justify-content:space-between;width:100%"><b class="ttl" style="font-size:17px">' + esc(x.n) + '</b>' + pill(x.st[0], x.st[1]) + '</span><span class="k-n" style="font-size:13.5px">' + esc(x.what) + '</span><span style="display:flex;gap:4px;flex-wrap:wrap">' + x.feeds.map(function (f) { return pill(f, 'neutral'); }).join('') + '</span></button>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' + autofillBox();
 }
 
 /* ---------- Shell ---------- */
@@ -794,6 +777,109 @@ function mktTab() {
     leadsTab().replace(/^[\s\S]*?<section class="box">/, '<section class="box">');
 }
 document.addEventListener('change', function (e) { if (e.target.id === 'mk-sort') { MK.sort = e.target.value; render(); } });
+
+/* ---------- Tentativas de contato por lead ---------- */
+var ATT = {
+  'Eduarda V.': [['hoje 14:22', 'WhatsApp', 'IA Parsero', 'respondeu']],
+  'Paula R.': [['ontem 10:12', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['ontem 18:00', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['hoje 09:30', 'Ligação', 'Recepção', 'não atendeu']],
+  'N. Q.': [['02/12', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['03/12', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['04/12', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['05/12', 'Ligação', 'Recepção', 'caixa postal']],
+  'Lucas F.': [['hoje 13:31', 'WhatsApp', 'IA Parsero', 'respondeu'], ['hoje 13:50', 'Ligação', 'Recepção', 'agendou']],
+  'G. T.': [['04/12', 'WhatsApp', 'IA Parsero', 'agendou']],
+  'S. O.': [['26/11', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['30/11', 'WhatsApp', 'IA Parsero', 'respondeu: vai pensar']],
+  'V. B.': [['29/11', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['01/12', 'Ligação', 'Recepção', 'não atendeu'], ['03/12', 'WhatsApp', 'IA Parsero', 'sem resposta']],
+  'D. W.': [['03/12', 'WhatsApp', 'IA Parsero', 'respondeu']],
+  'J. P.': [['01/11', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['02/11', 'WhatsApp', 'IA Parsero', 'agendou']],
+  'C. L.': [['30/10', 'WhatsApp', 'Recepção', 'agendou']],
+  'B. N.': [['06/12', 'WhatsApp', 'IA Parsero', 'agendou']],
+  'K. M.': [['out', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['out', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['out', 'WhatsApp', 'IA Parsero', 'sem resposta'], ['out', 'Ligação', 'Recepção', 'não atendeu'], ['nov', 'WhatsApp', 'Campanha de reativação', 'sem resposta']]
+};
+function attOf(name) { return ATT[name] || []; }
+function attNoReply(name) { var a = attOf(name); return a.length && !a.some(function (x) { return /respondeu|agendou/.test(x[3]); }); }
+function attBadge(name) {
+  var a = attOf(name); if (!a.length) return '';
+  var bad = attNoReply(name);
+  return '<span class="att' + (bad ? ' bad' : '') + '">' + a.length + (a.length === 1 ? ' tentativa' : ' tentativas') + (bad ? ' · sem resposta' : '') + '</span>';
+}
+function attRows(name) { return attOf(name).map(function (x) { return [x[0], x[1] + ' · ' + x[2], x[3]]; }); }
+function attNext(name) {
+  var a = attOf(name); if (!a.length) return '—';
+  if (!attNoReply(name)) return 'respondeu na ' + (a.findIndex(function (x) { return /respondeu|agendou/.test(x[3]); }) + 1) + 'ª tentativa';
+  return a.length >= 4 ? 'limite atingido: tarefa para a recepção' : 'próxima tentativa amanhã 10h';
+}
+
+function funisTab() {
+  var all = []; FUNNEL.forEach(function (c) { c.cards.forEach(function (x) { all.push(x[0]); }); });
+  var withAtt = all.filter(function (n) { return attOf(n).length; });
+  var avg = withAtt.reduce(function (s, n) { return s + attOf(n).length; }, 0) / withAtt.length;
+  var first = withAtt.filter(function (n) { var a = attOf(n); return /respondeu|agendou/.test(a[0][3]); }).length;
+  var stuck = withAtt.filter(attNoReply).length;
+  var kpi = [['Tentativas por lead', avg.toFixed(1).replace('.', ','), 'média entre WhatsApp e ligação'], ['Responderam na 1ª tentativa', Math.round(first / withAtt.length * 100) + '%', first + ' de ' + withAtt.length + ' leads'], ['Sem resposta', stuck, 'leads que ainda não responderam a nenhuma tentativa'], ['Regra de insistência', '3 + 1', '3 mensagens da IA em 48 h, depois 1 ligação da recepção']];
+  var cols = FUNNEL.map(function (c) {
+    var total = c.cards.reduce(function (s, x) { var v = parseInt(String(x[2]).replace(/\D/g, ''), 10); return s + (isNaN(v) ? 0 : v); }, 0);
+    var color = c.type === 'won' ? '#2C974F' : c.type === 'lost' ? '#A92227' : '#8A3AA0';
+    return '<div class="kb-col"><div class="kb-head" style="box-shadow:inset 0 3px 0 ' + color + '"><b>' + esc(c.n) + '</b><span>' + c.cards.length + ' · R$ ' + total.toLocaleString('pt-BR') + '</span></div>' +
+      c.cards.map(function (x) {
+        return '<button type="button" class="kb-card" ' + on(function () { show(det({ tag: 'Funil · Pacientes', title: x[0], sub: x[1] + ' · etapa ' + c.n, stats: [st('Valor', x[2]), st('Origem', x[3]), st('Na etapa há', x[4]), st('Tentativas de contato', attOf(x[0]).length || '—', attNoReply(x[0]) ? '#A92227' : '#1E1A15'), st('Situação do contato', attNext(x[0]), attNoReply(x[0]) ? '#A92227' : '#195C2E'), st('Próximo passo', c.n === 'Orçamento enviado' ? 'follow-up da IA em D+2' : c.n === 'Interessado' ? 'IA qualificando' : '—')], list: 'Tentativas de contato', hs: ['Quando', 'Canal · por', 'Resultado'], rows: attRows(x[0]), note: 'Toda mensagem da IA ou da equipe e toda ligação registrada contam como tentativa. Depois de 3 mensagens sem resposta em 48 h, a recepção recebe a tarefa de ligar; depois disso o lead esfria e volta só nas campanhas.', actions: ['Abrir conversa', 'Registrar ligação', 'Mover de etapa'] })); }) + '>' +
+          '<b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span><span style="display:flex;justify-content:space-between;width:100%"><span style="font-weight:600;color:#1E1A15">' + esc(x[2]) + '</span><span>' + esc(x[4]) + '</span></span><span style="display:flex;gap:4px;flex-wrap:wrap">' + pill(x[3], x[3] === 'Indicação' ? 'good' : 'neutral') + attBadge(x[0]) + '</span></button>';
+      }).join('') + '</div>';
+  }).join('');
+  return pageHead('Funis', 'Funil de pacientes do ramo odontologia: da primeira dúvida ao retorno. A IA move os cards pela conversa e conta cada tentativa de contato.') +
+    '<div class="grid">' + kpi.map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
+    '<div class="kb">' + cols + '</div>';
+}
+
+/* ---------- Resultado das campanhas ---------- */
+var CRES = {
+  'Reativação — sem visita há 6 meses': { sent: 140, resp: 52, sched: 23, came: 19, rev: 6850 },
+  'Quem faltou em novembro': { sent: 40, resp: 31, sched: 26, came: 22, rev: 9400 },
+  'Clareamento de fim de ano': { sent: 210, resp: 64, sched: 21, came: 18, rev: 21600 }
+};
+CAMPS.push({ n: 'Clareamento de fim de ano', kind: 'Reengajamento', st: ['Concluída', 'neutral'], aud: '210 pacientes', next: 'concluída em 30/11', msg: 'Oi, {nome}! Que tal chegar nas festas com o sorriso mais branco? Clareamento de consultório em 1 sessão. Quer ver os horários de dezembro?' });
+function cfunnel(r) {
+  var steps = [['Enviadas', r.sent], ['Responderam', r.resp], ['Agendaram', r.sched], ['Compareceram', r.came]];
+  return '<span class="cf">' + steps.map(function (s) { return '<span class="cf-row"><span>' + s[0] + '</span><span class="bar" style="height:8px"><span style="background:#8A3AA0;width:' + Math.round(s[1] / r.sent * 100) + '%"></span></span><b>' + s[1] + '</b></span>'; }).join('') + '</span>';
+}
+function campanhasTab() {
+  var k = [['Conversas no mês', '1.240', 'pacientes e leads'], ['Consultas confirmadas', '86%', '318 lembretes enviados'], ['Atendidas fora do horário', '27%', 'pelo assistente Parsero'], ['Reagendamentos pelo WhatsApp', '44', 'sem passar pela recepção']];
+  var tot = Object.keys(CRES).reduce(function (a, n) { var r = CRES[n]; a.sent += r.sent; a.came += r.came; a.rev += r.rev; return a; }, { sent: 0, came: 0, rev: 0 });
+  var cards = CAMPS.map(function (c) {
+    var r = CRES[c.n];
+    var open = function () {
+      show(det({ tag: 'Campanha · ' + c.kind, title: c.n, sub: 'Público: ' + c.aud, msg: c.msg,
+        stats: r ? [st('Enviadas', r.sent), st('Responderam', r.resp + ' (' + Math.round(r.resp / r.sent * 100) + '%)'), st('Agendaram', r.sched + ' (' + Math.round(r.sched / r.sent * 100) + '%)'), st('Compareceram', r.came, '#195C2E'), st('Receita gerada', brl(r.rev), '#195C2E'), st('Receita por mensagem', brl(r.rev / r.sent))] : [st('Situação', c.st[0]), st('Público', c.aud), st('Próximo envio', c.next), st('Limite', '40 mensagens/dia, 9h às 19h')],
+        list: r ? 'Quem voltou pela campanha' : 'Prévia dos primeiros envios', hs: r ? ['Paciente', 'Agendou', 'Compareceu'] : ['Paciente', 'Mensagem', 'Status'],
+        rows: r ? [['B. N.', 'Limpeza · 03/12', 'sim · R$ 250'], ['A. D.', 'Clareamento · 05/12', 'sim · R$ 1.200'], ['W. S.', 'Avaliação · 09/12', 'agendado']] : [['B. N.', 'rascunho da IA', 'aguardando aprovação'], ['K. M.', 'rascunho da IA', 'aguardando aprovação']],
+        note: r ? 'Receita conta só o que o paciente pagou na Clinicorp depois de responder à campanha, em até 30 dias.' : 'A IA escreve uma mensagem para cada paciente a partir do modelo. Com a aprovação ligada, nada sai sem alguém da equipe revisar o lote.',
+        actions: c.st[0] === 'Aprovação pendente' ? ['Aprovar lote', 'Revisar um a um'] : r ? ['Exportar resultado', 'Repetir campanha'] : ['Editar', 'Pausar'] }));
+    };
+    return '<button type="button" class="card" style="gap:8px" ' + on(open) + '>' +
+      '<span style="display:flex;justify-content:space-between;width:100%;gap:8px">' + pill(c.kind, 'accent') + pill(c.st[0], c.st[1]) + '</span><b class="ttl" style="font-size:15.5px">' + esc(c.n) + '</b><span class="k-n">' + esc(c.aud) + ' · ' + esc(c.next) + '</span>' +
+      (r ? cfunnel(r) + '<span style="display:flex;justify-content:space-between;width:100%;font-size:13px"><span class="k-n">Receita gerada</span><b style="color:#195C2E">' + brl(r.rev) + '</b></span>' : '<span class="k-n" style="font-style:italic">Resultado aparece depois do primeiro envio.</span>') + '</button>';
+  }).join('');
+  var rows = Object.keys(CRES).map(function (n) { var r = CRES[n]; return '<tr><td style="font-weight:600">' + esc(n) + '</td><td>' + r.sent + '</td><td>' + r.resp + ' (' + Math.round(r.resp / r.sent * 100) + '%)</td><td>' + r.sched + '</td><td>' + r.came + '</td><td style="font-weight:600;color:#195C2E">' + brl(r.rev) + '</td></tr>'; });
+  return pageHead('Campanhas', 'Retorno por procedimento, reativação e falta. Cada campanha mostra quantos responderam, agendaram, vieram e quanto pagaram.') +
+    '<div class="grid">' + [['Mensagens de campanha', num(tot.sent), 'últimos 60 dias'], ['Pacientes que voltaram', num(tot.came), Math.round(tot.came / tot.sent * 100) + '% das mensagens'], ['Receita das campanhas', brl(tot.rev), 'pagamentos na Clinicorp em até 30 dias']].concat(k.slice(0, 1)).map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' + cards + '</div>' +
+    '<section class="box"><h2>Resultado das campanhas</h2>' + table(['Campanha', 'Enviadas', 'Responderam', 'Agendaram', 'Compareceram', 'Receita'], rows) + '</section>' + waAutos();
+}
+
+/* ---------- Cadastro automático na Clinicorp ---------- */
+var AUTOFILL = [
+  ['Cadastro do paciente', 'Nome, telefone, origem do lead', 'Recepção digitava depois da conversa', 'Criado na primeira conversa', 238],
+  ['Agendamento', 'Data, horário, dentista, procedimento', 'Recepção copiava do WhatsApp para a agenda', 'Criado quando a equipe aprova o horário', 112],
+  ['Confirmação da consulta', 'Status confirmada / remarcar', 'Marcado à mão depois de ligar', 'Atualizado pela resposta do paciente', 318],
+  ['Falta e reagendamento', 'Status e novo horário', 'Lançado no fim do dia, quando lembravam', 'Lançado na hora', 66],
+  ['Origem e campanha', 'Anúncio, post ou campanha que trouxe o paciente', 'Não era registrado', 'Gravado no cadastro', 157],
+  ['Resumo da conversa', 'Interesse, orçamento, melhor horário', 'Anotado em papel ou no WhatsApp', 'Resumo curto no cadastro, sem dado clínico', 201],
+  ['Tentativas de contato', 'Canal, data e resultado', 'Não era registrado', 'Registrado a cada mensagem e ligação', 412]
+];
+function autofillBox() {
+  var total = AUTOFILL.reduce(function (s, a) { return s + a[4]; }, 0);
+  var rows = AUTOFILL.map(function (a) { return '<tr><td style="font-weight:600">' + esc(a[0]) + '<div class="k-n" style="font-weight:400">' + esc(a[1]) + '</div></td><td style="white-space:normal;color:#57514C">' + esc(a[2]) + '</td><td style="white-space:normal">' + pill('IA', 'accent') + ' ' + esc(a[3]) + '</td><td style="text-align:right;font-weight:600">' + num(a[4]) + '</td></tr>'; });
+  return '<div class="grid">' + [['Preenchimentos feitos pela IA', num(total), 'na Clinicorp, em novembro'], ['Digitação economizada', '≈ ' + Math.round(total * 45 / 3600) + ' h', 'contando 45 segundos por campo'], ['Cadastro novo esquecido', '0', 'todo lead do WhatsApp entra na Clinicorp']].map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
+    '<section class="box"><h2>O que a IA preenche sozinha na Clinicorp</h2>' + table(['Campo', 'Antes', 'Com a Parsero', 'Nov'], rows) +
+    '<p class="lead" style="margin-top:12px;font-size:13px">A equipe para de digitar a mesma informação duas vezes, e o cadastro fica completo mesmo quando muda a pessoa da recepção. Depende de a API da Clinicorp aceitar criar paciente e agendamento (outras ferramentas já criam agendamentos por ela) e respeita o limite de requisições. Nada de dado clínico é gravado pela IA.</p></section>';
+}
 
 function drawer() {
   if (!state.stack.length) return '';

@@ -151,6 +151,11 @@ body.is-mobile .overlay:not(.m-sheet-bg){align-items:flex-end}
 body.is-mobile .drawer>div:nth-child(2){grid-template-columns:1fr 1fr !important}
 body.is-mobile .seg{display:none}
 .m-sheet .navg{flex-direction:column !important}.m-sheet .navg-t{display:flex !important}.m-sheet .navi{white-space:normal;min-height:46px;font-size:15px}
+.post{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid #E2DDD7;border-radius:12px;padding:12px;font:inherit;color:inherit;width:100%}
+.post:hover{border-color:#AFAAA4;box-shadow:0 4px 12px rgba(35,30,25,.08)}
+.post-thumb{width:56px;height:56px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#fff}
+.post-thumb.meta-ad{background:linear-gradient(135deg,#8A3AA0,#C65B93)}.post-thumb.ig-post{background:linear-gradient(135deg,#C65B93,#C69D63)}.post-thumb.g-ads{background:#5E86C8}.post-thumb.g-gbp{background:#2C974F}
+.post-m{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#68625C}.post-m b{color:#231E19}
 </style>
 </head>
 <body>
@@ -298,7 +303,7 @@ function leadsTab() {
 var CONVS = [
   { id: 'c1', name: 'Eduarda V.', phone: '(11) 9••••-4821', time: '14:32', unread: 2, origin: 'Instagram · appCRC', seg: ['Novo', '#F1EAF7', '#5B2B73'],
     stage: ['Qualificando', '#EAF2FF', '#2F4C7E'], status: 'aguardando aprovação · 6 min', statusColor: '#611C74',
-    facts: [['Interesse', 'Facetas / lentes de contato'], ['Orçamento', 'até R$ 8 mil'], ['Melhor horário', 'sábado de manhã'], ['Como chegou', 'anúncio do Instagram']],
+    facts: [['Interesse', 'Facetas / lentes de contato'], ['Orçamento', 'até R$ 8 mil'], ['Melhor horário', 'sábado de manhã'], ['Como chegou', 'anúncio "Lentes de contato dental" (Meta)']],
     tasks: ['Enviar fotos de antes e depois de facetas'], events: [],
     msgs: [
       ['in', 'Oi! Vi o anúncio de vocês no Instagram. Quanto custa fazer lente de contato nos dentes?', '14:21'],
@@ -716,6 +721,8 @@ var INTEG = [
   { n: 'Clinicorp', what: 'Agenda, pacientes, orçamentos e financeiro', st: ['A conectar', 'warn'], how: 'API REST (Usuário API + Token API, módulo API Externa)', feeds: ['Agenda', 'Retrabalho', 'Painel', 'Fluxos', 'Notas fiscais'], note: 'Limite informado de 25 requisições por hora: a sincronização roda em lotes e guarda cópia local. A confirmar: se a API expõe as notas fiscais (NFS-e) e o PDF de cada uma.' },
   { n: 'appCRC', what: 'Leads e origem de cada lead', st: ['Aguardando ICOM', 'neutral'], how: 'API a confirmar com a ICOM; sem API, importação de planilha', feeds: ['Funis', 'Origens dos leads'], note: 'Sem documentação pública. Pendente de conversa com a ICOM.' },
   { n: 'Digisac', what: 'WhatsApp da clínica', st: ['A conectar', 'warn'], how: 'API REST com token de acesso pessoal', feeds: ['Conversas', 'Campanhas', 'Lembretes'], note: 'Alternativa: levar o número para o WhatsApp da Parsero (Whatsmiau).' },
+  { n: 'Meta (Instagram e anúncios)', what: 'Publicações, Reels, Stories e anúncios de clique para WhatsApp', st: ['A conectar', 'warn'], how: 'Login com o Facebook da clínica: API do Instagram (conta profissional) e API de anúncios (Marketing API)', feeds: ['Marketing e origens', 'Funis'], note: 'O ID do anúncio chega na primeira mensagem só pela API oficial do WhatsApp. Pela Digisac ou pelo Whatsmiau, confirmar se esse dado é repassado; se não for, usar o código na mensagem pronta.' },
+  { n: 'Google (Ads e Perfil da Empresa)', what: 'Campanhas de pesquisa e o perfil no Maps e na Busca', st: ['A conectar', 'warn'], how: 'Login com a conta Google da clínica: Google Ads API e Business Profile Performance API', feeds: ['Marketing e origens'], note: 'O Perfil da Empresa informa ligações, rotas e cliques em totais por dia, não por pessoa. A API do perfil precisa de liberação de acesso pelo Google.' },
   { n: 'Parsero', what: 'IA de atendimento, qualificação, campanhas e tarefas', st: ['Pronto', 'good'], how: 'Já em produção (app.parsero.co)', feeds: ['Todas as telas'], note: '' }
 ];
 function integracoesTab() {
@@ -730,12 +737,63 @@ function integracoesTab() {
 var NAV = [
   { g: 'Hoje', items: [['overview', 'Painel'], ['conversas', 'Conversas'], ['tarefas', 'Tarefas'], ['agenda', 'Agenda']] },
   { g: 'Vender mais', items: [['funis', 'Funis'], ['clientes', 'Clientes'], ['campanhas', 'Campanhas']] },
-  { g: 'Sob medida · Kurita', k: true, items: [['returns', 'Retrabalho'], ['fluxos', 'Fluxos de trabalho'], ['leads', 'Origens dos leads'], ['integ', 'Integrações']] },
+  { g: 'Sob medida · Kurita', k: true, items: [['returns', 'Retrabalho'], ['fluxos', 'Fluxos de trabalho'], ['leads', 'Marketing e origens'], ['integ', 'Integrações']] },
   { g: 'Meu negócio', items: [['procs', 'Procedimentos']] }
 ];
 var ICONS = { overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', conversas: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5A8.4 8.4 0 1 1 21 11.5z', tarefas: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', agenda: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', funis: 'M3 3h5v18H3zM10 3h5v12h-5zM17 3h4v8h-4z', clientes: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 .01M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', campanhas: 'M3 11l18-8v18L3 13zM7 13v6a2 2 0 0 0 4 0v-5', returns: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5', fluxos: 'M5 6a2 2 0 1 0 0 .01M19 18a2 2 0 1 0 0 .01M5 8v4a4 4 0 0 0 4 4h8', leads: 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z', integ: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', procs: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01' };
 function icon(k) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (ICONS[k] || '') + '"/></svg>'; }
 function conversasTab() { if (MOB.on && WA.mopen) return waInbox(); return pageHead('Conversas', 'Atendimento no WhatsApp com a IA da Parsero. Clique no ✦ para ver a sugestão de resposta.') + waInbox(); }
+
+var POSTS = [
+  { id: 'p1', ch: 'meta-ad', title: 'Lentes de contato dental — avaliação gratuita', fmt: 'Anúncio · vídeo · clique para WhatsApp', date: '03/11', reach: 48200, act: 612, actL: 'conversas iniciadas', leads: 41, sched: 19, won: 8, rev: 39200, cost: 1850, how: 'A Meta manda o ID do anúncio na primeira mensagem do WhatsApp (anúncio de clique para WhatsApp).' },
+  { id: 'p2', ch: 'ig-post', title: 'Reels "Antes e depois: facetas em 2 sessões"', fmt: 'Reels orgânico', date: '12/11', reach: 31400, act: 1840, actL: 'interações', leads: 22, sched: 9, won: 4, rev: 15600, cost: 0, how: 'Link do WhatsApp na legenda e no perfil com mensagem pronta contendo um código do post (#R12).' },
+  { id: 'p3', ch: 'meta-ad', title: 'Clareamento em 1 sessão — dezembro', fmt: 'Anúncio · imagem · clique para WhatsApp', date: '18/11', reach: 22900, act: 287, actL: 'conversas iniciadas', leads: 18, sched: 7, won: 4, rev: 4800, cost: 720, how: 'ID do anúncio na primeira mensagem do WhatsApp.' },
+  { id: 'p4', ch: 'ig-post', title: 'Carrossel "5 dúvidas sobre implante"', fmt: 'Post orgânico · carrossel', date: '07/11', reach: 9800, act: 402, actL: 'interações', leads: 9, sched: 4, won: 1, rev: 7000, cost: 0, how: 'Link com código do post (#C07).' },
+  { id: 'p5', ch: 'ig-post', title: 'Stories "Horários aos sábados"', fmt: 'Stories orgânico', date: '22/11', reach: 3100, act: 96, actL: 'toques no link', leads: 6, sched: 3, won: 0, rev: 0, cost: 0, how: 'Link do stories com código (#S22). Métricas de stories só ficam disponíveis por 24 h e precisam ser salvas no dia.' },
+  { id: 'p6', ch: 'g-ads', title: 'Pesquisa: "dentista jardim esmeralda"', fmt: 'Google Ads · pesquisa', date: 'novembro', reach: 6400, act: 512, actL: 'cliques', leads: 27, sched: 14, won: 9, rev: 21500, cost: 1240, how: 'Clique no anúncio leva ao site com marcação de campanha (UTM / gclid); o botão de WhatsApp do site leva o código junto.' },
+  { id: 'p7', ch: 'g-ads', title: 'Pesquisa: "implante dentário são paulo"', fmt: 'Google Ads · pesquisa', date: 'novembro', reach: 3900, act: 233, actL: 'cliques', leads: 14, sched: 6, won: 3, rev: 21000, cost: 1580, how: 'Marcação de campanha no site, levada até o WhatsApp.' },
+  { id: 'p8', ch: 'g-gbp', title: 'Perfil da Empresa no Google (Maps e Busca)', fmt: 'Orgânico · Google Maps', date: 'novembro', reach: 14700, act: 318, actL: 'ligações, rotas e cliques', leads: 20, sched: 11, won: 6, rev: 10400, cost: 0, how: 'Link do WhatsApp e do site no perfil com código próprio. O Google informa ligações, rotas e cliques no total do dia, não por pessoa.' }
+];
+var CH = { 'meta-ad': ['Anúncio Meta', 'accent'], 'ig-post': ['Instagram orgânico', 'warn'], 'g-ads': ['Google Ads', 'info'], 'g-gbp': ['Google Perfil da Empresa', 'good'] };
+var MK = { ch: 'all', sort: 'leads' };
+function brl(v) { return 'R$ ' + Math.round(v).toLocaleString('pt-BR'); }
+function num(v) { return Math.round(v).toLocaleString('pt-BR'); }
+function postDetail(p) {
+  var cpl = p.cost ? brl(p.cost / p.leads) : 'sem custo';
+  var roi = p.cost ? (p.rev / p.cost).toFixed(1).replace('.', ',') + 'x' : '—';
+  return det({ tag: CH[p.ch][0] + ' · ' + p.fmt, title: p.title, sub: 'Publicado em ' + p.date,
+    stats: [st('Alcance / visualizações', num(p.reach)), st(p.actL.charAt(0).toUpperCase() + p.actL.slice(1), num(p.act)), st('Leads no WhatsApp', p.leads), st('Agendaram avaliação', p.sched + ' (' + Math.round(p.sched / p.leads * 100) + '%)'), st('Fecharam tratamento', p.won, '#195C2E'), st('Receita gerada', brl(p.rev), '#195C2E'), st('Investimento', p.cost ? brl(p.cost) : 'orgânico'), st('Custo por lead · retorno', cpl + ' · ' + roi)],
+    list: 'Leads que vieram desta publicação', hs: ['Lead', 'Situação', 'Quando'], rows: [['Eduarda V.', 'avaliação proposta pela IA', 'hoje'], ['S. O.', 'orçamento enviado · R$ 9.800', '12 dias'], ['D. W.', 'tratamento fechado', '1 mês']].slice(0, Math.min(3, p.leads)),
+    note: 'Como o lead foi identificado: ' + p.how, actions: ['Abrir no ' + (p.ch.charAt(0) === 'g' ? 'Google' : 'Instagram'), 'Ver só esses leads em Conversas'] });
+}
+function mktTab() {
+  var list = POSTS.filter(function (p) { return MK.ch === 'all' || p.ch === MK.ch; }).slice().sort(function (a, b) { return b[MK.sort] - a[MK.sort]; });
+  var tot = POSTS.reduce(function (a, p) { a.l += p.leads; a.w += p.won; a.r += p.rev; a.c += p.cost; return a; }, { l: 0, w: 0, r: 0, c: 0 });
+  var paid = POSTS.filter(function (p) { return p.cost; }).reduce(function (a, p) { a.c += p.cost; a.r += p.rev; return a; }, { c: 0, r: 0 });
+  var kpi = [['Leads identificados', num(tot.l), 'de 238 no mês · o resto é indicação e site direto'], ['Fecharam tratamento', num(tot.w), Math.round(tot.w / tot.l * 100) + '% dos leads identificados'], ['Investimento em anúncios', brl(paid.c), 'Meta + Google Ads'], ['Retorno dos anúncios', (paid.r / paid.c).toFixed(1).replace('.', ',') + 'x', brl(paid.r) + ' em tratamentos fechados']];
+  var byCh = Object.keys(CH).map(function (k) { var ps = POSTS.filter(function (p) { return p.ch === k; }); var l = ps.reduce(function (s, p) { return s + p.leads; }, 0); return [k, l]; });
+  var maxL = Math.max.apply(null, byCh.map(function (x) { return x[1]; }));
+  var bars = byCh.map(function (x) { return '<button type="button" class="card flat" ' + on(function () { MK.ch = x[0]; render(); }) + '><span style="width:180px;font-size:13px;flex-shrink:0">' + pill(CH[x[0]][0], CH[x[0]][1]) + '</span><span class="bar" style="height:22px"><span style="background:#8A3AA0;width:' + Math.round(x[1] / maxL * 100) + '%"></span></span><span style="width:70px;text-align:right;font-weight:600">' + x[1] + ' leads</span></button>'; }).join('');
+  var chips = [['all', 'Todos']].concat(Object.keys(CH).map(function (k) { return [k, CH[k][0]]; })).map(function (c) { return '<button type="button" class="chipbtn' + (MK.ch === c[0] ? ' on' : '') + '" ' + on(function () { MK.ch = c[0]; render(); }) + '>' + c[1] + '</button>'; }).join('');
+  var sorts = [['leads', 'Mais leads'], ['won', 'Mais tratamentos'], ['rev', 'Mais receita'], ['reach', 'Mais alcance']];
+  var cards = list.map(function (p) {
+    var conv = Math.round(p.won / p.leads * 100);
+    return '<button type="button" class="post" ' + on(function () { show(postDetail(p)); }) + '>' +
+      '<span class="post-thumb ' + p.ch + '">' + (p.ch === 'g-ads' || p.ch === 'g-gbp' ? 'G' : p.fmt.indexOf('Reels') >= 0 || p.fmt.indexOf('vídeo') >= 0 ? '▶' : '◻') + '</span>' +
+      '<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' + pill(CH[p.ch][0], CH[p.ch][1]) + '<span class="k-n">' + esc(p.fmt) + ' · ' + esc(p.date) + '</span></span>' +
+      '<b style="font-size:14.5px">' + esc(p.title) + '</b>' +
+      '<span class="post-m"><span><b>' + num(p.reach) + '</b> alcance</span><span><b>' + num(p.act) + '</b> ' + esc(p.actL) + '</span><span><b>' + p.leads + '</b> leads</span><span><b>' + p.won + '</b> fecharam (' + conv + '%)</span><span><b>' + brl(p.rev) + '</b> receita</span>' + (p.cost ? '<span><b>' + brl(p.cost / p.leads) + '</b> por lead</span>' : '') + '</span></span></button>';
+  }).join('');
+  var how = [['Anúncio de clique para WhatsApp (Meta)', 'A Meta envia o ID do anúncio na primeira mensagem. Com ele, a Parsero busca nome, campanha e métricas do anúncio.'], ['Post, Reels e Stories orgânicos', 'Cada publicação ganha um link de WhatsApp com mensagem pronta e um código curto. A IA reconhece o código e marca a origem; as métricas vêm da API do Instagram.'], ['Google Ads', 'Marcação de campanha (UTM/gclid) no site, levada até o botão de WhatsApp.'], ['Google Perfil da Empresa', 'Link próprio no perfil. Ligações, rotas e cliques vêm em totais por dia.']];
+  return pageHead('Marketing e origens', 'De qual publicação ou anúncio veio cada lead, e quanto cada um virou em tratamento.', kuritaTag()) +
+    '<div class="grid">' + kpi.map(function (r) { return '<div class="card" style="cursor:default"><span class="k-l">' + r[0] + '</span><span class="k-v">' + r[1] + '</span><span class="k-n">' + r[2] + '</span></div>'; }).join('') + '</div>' +
+    '<section class="box"><h2>Leads por canal</h2><div style="display:flex;flex-direction:column;gap:4px">' + bars + '</div></section>' +
+    '<section class="box"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px"><h2 style="margin:0">Publicações e anúncios</h2><label style="display:flex;gap:6px;align-items:center;font-size:12.5px;color:#68625C">Ordenar<select id="mk-sort" data-sort="1">' + sorts.map(function (s) { return '<option value="' + s[0] + '"' + (MK.sort === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label></div>' +
+    '<div class="m-scroll" style="margin-bottom:12px;flex-wrap:wrap">' + chips + '</div><div style="display:flex;flex-direction:column;gap:8px">' + cards + '</div></section>' +
+    '<section class="box"><h2>Como cada lead é identificado</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' + how.map(function (h) { return '<div class="stat"><b style="font-size:13.5px">' + esc(h[0]) + '</b><p style="margin:6px 0 0;font-size:13px;color:#68625C;line-height:1.45">' + esc(h[1]) + '</p></div>'; }).join('') + '</div></section>' +
+    leadsTab().replace(/^[\s\S]*?<section class="box">/, '<section class="box">');
+}
+document.addEventListener('change', function (e) { if (e.target.id === 'mk-sort') { MK.sort = e.target.value; render(); } });
 
 function drawer() {
   if (!state.stack.length) return '';
@@ -761,7 +819,7 @@ var TABBAR = [['overview', 'Painel'], ['conversas', 'Conversas'], ['agenda', 'Ag
 function render() {
   H = [];
   detectMobile();
-  var views = { overview: overview, conversas: conversasTab, tarefas: tarefasTab, agenda: agendaTab, funis: funisTab, clientes: clientesTab, campanhas: campanhasTab, returns: returnsTab, fluxos: fluxosTab, leads: leadsTab, integ: integracoesTab, procs: procedimentosTab };
+  var views = { overview: overview, conversas: conversasTab, tarefas: tarefasTab, agenda: agendaTab, funis: funisTab, clientes: clientesTab, campanhas: campanhasTab, returns: returnsTab, fluxos: fluxosTab, leads: mktTab, integ: integracoesTab, procs: procedimentosTab };
   var body = views[state.tab]();
   if (MOB.on) {
     var inTab = TABBAR.some(function (t) { return t[0] === state.tab; });

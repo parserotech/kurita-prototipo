@@ -967,8 +967,10 @@ function toast(msg) {
   t.textContent = msg; t.className = 'show'; clearTimeout(TT); TT = setTimeout(function () { t.className = ''; }, 3200);
 }
 document.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (b && !b.hasAttribute('data-h') && !b.disabled) { toast('Ilustrativo no protótipo: na versão real, "' + b.textContent.trim() + '" funciona de verdade.'); return; }
   var el = e.target.closest('[data-h]');
-  if (!el) { var b = e.target.closest('button'); if (b && !b.disabled) toast('Ilustrativo no protótipo: na versão real, "' + b.textContent.trim() + '" funciona de verdade.'); return; }
+  if (!el) return;
   if (el.dataset.bg && e.target !== el) return;
   H[+el.dataset.h]();
 });

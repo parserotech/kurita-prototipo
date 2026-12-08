@@ -397,7 +397,30 @@ var CONVS = [
     sugg: 'Oi, Karina! Separei dois horários para sua limpeza: quarta às 14h ou sexta às 9h. Algum deles fica bom?' }
 ];
 CONVS.unshift(CONVS.splice(CONVS.map(function (c) { return c.id; }).indexOf('c6'), 1)[0]);
-var WA = { view: 'inbox', conv: 'c1', draft: '', sugg: false };
+var WA = { view: 'inbox', conv: 'c1', draft: '', sugg: false, filter: 'all', sign: true, conflict: null };
+var TEAM = { ana: { n: 'Ana', r: 'Recepção' }, bia: { n: 'Bia', r: 'CRC' }, rafael: { n: 'Dr. Rafael', r: 'Dentista' }, carlos: { n: 'Carlos', r: 'Financeiro' } };
+var ME = 'ana';
+function whoIs(u) { return u === ME ? 'Você (' + TEAM[u].n + ' · ' + TEAM[u].r + ')' : TEAM[u].n + ' · ' + TEAM[u].r; }
+function hhmm() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+(function () {
+  var own = { c1: 'bia', c2: 'ana', c5: 'ana' };
+  CONVS.forEach(function (c) { c.owner = own[c.id] || null; });
+  var c2 = CONVS.filter(function (c) { return c.id === 'c2'; })[0];
+  c2.typing = 'rafael';
+  c2.race = { u: 'rafael', text: 'Maria, aqui é o Dr. Rafael. Pode vir amanhã às 10h que eu dou uma olhada. Até lá, evite bebida gelada desse lado.' };
+  var c1 = CONVS.filter(function (c) { return c.id === 'c1'; })[0];
+  c1.msgs.splice(2, 0, ['tm', 'Oi, Eduarda! Aqui é a Bia, da Kurita. Vou te mandar umas fotos de casos parecidos com o seu, tá?', '14:26', 'bia', 'Bia (CRC):']);
+})();
+function doSend(c, t) {
+  var m = ['me', t, hhmm(), ME, WA.sign ? TEAM[ME].n + ' (' + TEAM[ME].r.toLowerCase() + '):' : '', true];
+  c.msgs.push(m);
+  var took = !c.owner; c.owner = ME;
+  c.status = 'respondida agora'; c.statusColor = '#195C2E'; c.time = 'agora'; WA.draft = ''; WA.sugg = false; WA.conflict = null;
+  render();
+  var th = document.querySelector('.wa-thread'); if (th) th.scrollTop = th.scrollHeight;
+  if (took) toast('Você assumiu a conversa. A IA não responde sozinha enquanto ela estiver com você.');
+  setTimeout(function () { if (m[5]) { m[5] = false; render(); } }, 5000);
+}
 
 function waConv() { return CONVS.filter(function (c) { return c.id === WA.conv; })[0]; }
 function badge(b) { return '<span class="pill" style="background:' + b[1] + ';color:' + b[2] + '">' + esc(b[0]) + '</span>'; }
@@ -423,33 +446,37 @@ function bubble(m, c) {
   if (m[0] === 'nf') return nfCard(c);
   if (m[0] === 'file') return '<div style="align-self:flex-end;display:flex;flex-direction:column;gap:4px;align-items:flex-end"><div class="file-chip">📄 ' + esc(m[1]) + '<span>PDF · 84 KB</span></div><span style="font-size:11.5px;color:#57514C">Assistente Parsero · ' + esc(m[2]) + '</span></div>';
   var out = m[0] !== 'in';
-  var who = m[0] === 'ai' ? 'Assistente Parsero' : m[0] === 'me' ? 'Você' : m[0] === 'sel' ? 'Enviado pelo WhatsApp do celular' : '';
+  var who = m[0] === 'ai' ? 'Assistente Parsero' : (m[0] === 'me' || m[0] === 'tm') ? whoIs(m[3] || ME) : m[0] === 'sel' ? 'Enviado pelo celular · sem nome' : '';
+  var sig = (m[0] === 'me' || m[0] === 'tm') && m[4] ? '<b>' + esc(m[4]) + '</b>\n' : '';
+  var pend = m[0] === 'me' && m[5] ? ' · <b style="color:#694500">sai em 5 s</b> <button type="button" class="lnk" style="min-height:0;font-size:11.5px" ' + on(function () { c.msgs.splice(c.msgs.indexOf(m), 1); WA.draft = m[1]; render(); toast('Envio desfeito. A mensagem voltou para o campo de resposta.'); }) + '>Desfazer</button>' : '';
   return '<div style="display:flex;flex-direction:column;gap:4px;max-width:74%;align-self:' + (out ? 'flex-end' : 'flex-start') + '">' +
-    '<div style="padding:10px 14px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.45;border:1px solid ' + (out ? '#F1E2F5' : '#C9C3BC') + ';background:' + (out ? '#F9F2FB' : '#fff') + ';border-radius:' + (out ? '12px 12px 2px 12px' : '12px 12px 12px 2px') + '">' + esc(m[1]) + '</div>' +
-    '<span style="font-size:11.5px;color:#57514C;align-self:' + (out ? 'flex-end' : 'flex-start') + '">' + (who ? esc(who) + ' · ' : '') + esc(m[2]) + '</span></div>';
+    '<div style="padding:10px 14px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.45;border:1px solid ' + (out ? '#F1E2F5' : '#C9C3BC') + ';background:' + (out ? '#F9F2FB' : '#fff') + ';border-radius:' + (out ? '12px 12px 2px 12px' : '12px 12px 12px 2px') + ';opacity:' + (m[5] ? '.7' : '1') + '">' + sig + esc(m[1]) + '</div>' +
+    '<span style="font-size:11.5px;color:#57514C;align-self:' + (out ? 'flex-end' : 'flex-start') + '">' + (who ? '<b style="font-weight:600;color:' + (m[0] === 'tm' ? '#8A3AA0' : '#57514C') + '">' + esc(who) + '</b> · ' : '') + esc(m[2]) + pend + '</span></div>';
 }
 function railSection(t, body) { return '<div style="display:flex;flex-direction:column;gap:8px;padding-bottom:16px;border-bottom:1px solid #C9C3BC">' + '<span style="font-family:\'IBM Plex Mono\',ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.09em;color:#57514C">' + esc(t) + '</span>' + body + '</div>'; }
 
 function waInbox() {
   var c = waConv();
-  var list = CONVS.map(function (x) {
+  var shown = CONVS.filter(function (x) { return WA.filter === 'all' || (WA.filter === 'mine' ? x.owner === ME : !x.owner); });
+  var list = shown.map(function (x) {
     var on_ = x.id === WA.conv;
     return '<button type="button" class="wa-item" style="background:' + (on_ ? '#F9F2FB' : '#fff') + ';box-shadow:' + (on_ ? 'inset 3px 0 0 #8A3AA0' : 'none') + '" ' + on(function () { WA.conv = x.id; WA.sugg = false; WA.draft = ''; x.unread = 0; WA.mopen = true; render(); window.scrollTo(0, 0); }) + '>' +
       '<span class="wa-av">' + esc(x.name.charAt(0)) + '</span>' +
       '<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">' +
       '<span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">' + esc(x.name) + '</b><span style="font-size:11.5px;color:#57514C">' + esc(x.time) + '</span></span>' +
       '<span style="font-size:13px;color:#57514C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc((function (m) { return m[0] === 'nf' ? 'Pedido de nota fiscal' : m[0] === 'file' ? '📄 ' + m[1] : m[1]; })(x.msgs[x.msgs.length - 1]).replace(/\n/g, ' ')) + '</span>' +
+      '<span style="font-size:12px;color:#57514C">' + (x.owner ? 'com ' + esc(x.owner === ME ? 'você' : TEAM[x.owner].n) : '<b style="color:#B54708">sem responsável</b>') + (x.typing ? ' · <i>' + esc(TEAM[x.typing].n) + ' escrevendo…</i>' : '') + '</span>' +
       '<span style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:600;color:' + x.statusColor + '">' + esc(x.status) + '</span>' + (x.unread ? '<span class="wa-unread">' + x.unread + '</span>' : '') + '</span>' +
       '</span></button>';
   }).join('');
   var unread = CONVS.filter(function (x) { return x.unread; }).length;
   var listCol = '<div class="wa-col wa-list"><div style="padding:16px 16px 12px;border-bottom:1px solid #C9C3BC;display:flex;flex-direction:column;gap:10px"><b class="ttl" style="font-size:18px">Conversas</b>' +
     '<input type="search" placeholder="Buscar por nome ou telefone…" aria-label="Buscar conversa" style="font:inherit;font-size:14px;padding:8px 10px;border:1px solid #8B857F;border-radius:0">' +
-    '<div style="display:flex;gap:6px"><span class="chip" style="background:#1E1A15;color:#fff;border-color:#1E1A15">Todas · ' + CONVS.length + '</span><span class="chip">Não lidas · ' + unread + '</span></div></div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + [['all', 'Todas', CONVS.length], ['mine', 'Minhas', CONVS.filter(function (x) { return x.owner === ME; }).length], ['none', 'Sem responsável', CONVS.filter(function (x) { return !x.owner; }).length]].map(function (f) { var a = WA.filter === f[0]; return '<button type="button" class="chip" style="cursor:pointer;' + (a ? 'background:#1E1A15;color:#fff;border-color:#1E1A15' : '') + '" aria-pressed="' + a + '" ' + on(function () { WA.filter = f[0]; render(); }) + '>' + f[1] + ' · ' + f[2] + '</button>'; }).join('') + '</div></div>' +
     '<div style="overflow-y:auto;flex:1">' + list + '</div></div>';
 
   var head = '<div class="wa-head">' + (MOB.on ? '<button type="button" class="icon-btn" aria-label="Voltar para a lista" ' + on(function () { WA.mopen = false; WA.sugg = false; render(); }) + '>' + backIcon() + '</button>' : '') +
-    '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:12.5px;color:#57514C">' + esc(c.phone) + ' · ' + esc(c.origin) + '</span>' + badge(c.stage) + '</span></div>' +
+    '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:12.5px;color:#57514C">' + esc(c.phone) + ' · ' + esc(c.origin) + '</span>' + badge(c.stage) + (c.owner ? pill('Responsável: ' + (c.owner === ME ? 'você' : TEAM[c.owner].n), 'accent') : pill('Sem responsável', 'warn')) + '</span></div>' +
     (MOB.on ? '<button type="button" class="btn" style="margin-left:auto;padding:0 12px" ' + on(function () { show(det({ tag: 'Ficha do contato', title: c.name, sub: c.phone + ' · ' + c.origin, stats: c.facts.map(function (f) { return st(f[0], f[1]); }).concat(attOf(c.name).length ? [st('Tentativas de contato', attOf(c.name).length + ' · ' + attNext(c.name))] : []), list: 'Consultas recentes · Clinicorp', hs: ['Data', 'Atendimento', ''], rows: c.events.map(function (e) { return [e[0], e[1], '']; }), note: c.tasks.length ? 'Tarefa aberta: ' + c.tasks.join(' · ') : '', actions: [] })); }) + '>Ficha</button>' : (c.done ? '<span class="pill" style="margin-left:auto;background:#E4F8E7;color:#195C2E">Atendimento concluído</span>' : '<button type="button" class="btn" style="margin-left:auto" ' + on(function () { c.done = true; c.status = 'atendimento concluído'; c.statusColor = '#195C2E'; c.unread = 0; toast('Atendimento concluído. Se o paciente escrever de novo, a conversa volta para a fila.'); render(); }) + '>' + (c.human ? 'Fechar atendimento' : 'Concluir') + '</button>')) + '</div>';
   var thread = '<div class="wa-thread">' + (c.human ? '<div style="align-self:center;font-size:12.5px;font-weight:600;color:#862726;background:#FFEBE8;padding:6px 12px">O cliente pediu para falar com uma pessoa. A IA parou de responder nesta conversa.</div>' : '') + c.msgs.map(function (m) { return bubble(m, c); }).join('') + '</div>';
   var suggBox = WA.sugg ? '<div style="border:1px solid #F1E2F5;background:#F8F2EC;padding:12px 14px;display:flex;flex-direction:column;gap:8px">' +
@@ -457,22 +484,46 @@ function waInbox() {
     '<p style="margin:0;font-size:14px;line-height:1.5;white-space:pre-wrap">' + esc(c.sugg) + '</p>' +
     '<span style="display:flex;gap:8px"><button type="button" class="btn" style="background:#8A3AA0;border-color:#8A3AA0;color:#fff" ' + on(function () { WA.draft = c.sugg; WA.sugg = false; render(); var t = document.getElementById('wa-draft'); if (t) t.focus(); }) + '>Usar</button>' +
     '<button type="button" class="btn" ' + on(function () { WA.sugg = false; render(); }) + '>Descartar</button></span></div>' : '';
-  var composer = '<div style="border-top:1px solid #C9C3BC;padding:12px 20px 16px;display:flex;flex-direction:column;gap:10px;background:#fff">' + suggBox +
+  var presence = c.typing ? '<span style="font-size:12.5px;color:#611C74;display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#8A3AA0;display:inline-block"></span>' + esc(TEAM[c.typing].n) + ' está escrevendo nesta conversa agora</span>' : '';
+  var conflict = WA.conflict ? '<div role="alert" style="border:1px solid #F79009;background:#FFFAEB;padding:12px 14px;display:flex;flex-direction:column;gap:8px">' +
+    '<b style="font-size:13.5px;color:#694500">Sua mensagem não foi enviada: ' + esc(TEAM[WA.conflict.u].n) + ' acabou de responder a ' + esc(c.name.split(' ')[0]) + '</b>' +
+    '<span style="font-size:13.5px;line-height:1.45">"' + esc(WA.conflict.text) + '"</span>' +
+    '<span style="font-size:12.5px;color:#57514C">Para o paciente não receber duas respostas diferentes, confira antes de mandar a sua.</span>' +
+    '<span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" ' + on(function () { WA.conflict = null; render(); var t = document.getElementById('wa-draft'); if (t) t.focus(); }) + '>Editar a minha</button>' +
+    '<button type="button" class="btn" ' + on(function () { var n = TEAM[WA.conflict.u].n; WA.conflict = null; WA.draft = ''; render(); toast('Mensagem descartada. Ficou só a resposta do ' + n + '.'); }) + '>Descartar a minha</button>' +
+    '<button type="button" class="btn" style="border-color:#B54708;color:#B54708" ' + on(function () { var t = WA.draft; WA.conflict = null; doSend(c, t); }) + '>Enviar mesmo assim</button></span></div>' : '';
+  var composer;
+  if (c.owner && c.owner !== ME) {
+    composer = '<div style="border-top:1px solid #C9C3BC;padding:14px 20px 16px;display:flex;flex-direction:column;gap:10px;background:#F6EFE8">' + presence +
+      '<span style="font-size:14px"><b>Conversa com ' + esc(whoIs(c.owner)) + '.</b> Para responder, assuma a conversa: ' + esc(TEAM[c.owner].n) + ' recebe um aviso.</span>' +
+      '<span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn pri" ' + on(function () { var prev = TEAM[c.owner].n; c.owner = ME; c.typing = null; render(); toast(prev + ' recebeu um aviso de que você assumiu a conversa.'); var t = document.getElementById('wa-draft'); if (t) t.focus(); }) + '>Assumir conversa</button>' +
+      '<button type="button" class="btn" ' + on(function () { WA.sugg = true; render(); }) + '>Ver sugestão da IA</button></span>' + suggBox + '</div>';
+  } else composer = '<div style="border-top:1px solid #C9C3BC;padding:12px 20px 16px;display:flex;flex-direction:column;gap:10px;background:#fff">' + presence + conflict + suggBox +
+    (c.owner ? '' : '<span style="font-size:12.5px;color:#57514C">Sem responsável: ao enviar, a conversa fica com você.</span>') +
     '<div style="display:flex;gap:10px;align-items:flex-end"><textarea id="wa-draft" rows="2" placeholder="Escreva do seu jeito" aria-label="Mensagem" style="flex:1;min-width:0;resize:none;font:inherit;font-size:14.5px;padding:10px 12px;border:1px solid #8B857F;border-radius:0">' + esc(WA.draft) + '</textarea>' +
     '<button type="button" class="btn" aria-label="Sugerir resposta" title="Sugerir resposta" style="color:#611C74;display:flex;align-items:center;gap:6px;white-space:nowrap" ' + on(function () { WA.sugg = true; render(); }) + '>' + sparkle() + (MOB.on ? '' : 'Sugerir resposta') + '</button>' +
     '<button type="button" class="btn" style="background:#8A3AA0;border-color:#8A3AA0;color:#fff" ' + on(function () {
-      var t = (document.getElementById('wa-draft') || {}).value || '';
-      if (!t.trim()) return;
-      var d = new Date(); c.msgs.push(['me', t.trim(), ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2)]);
-      c.status = 'respondida agora'; c.statusColor = '#195C2E'; c.time = 'agora'; WA.draft = ''; WA.sugg = false; render();
-      var th = document.querySelector('.wa-thread'); if (th) th.scrollTop = th.scrollHeight;
-    }) + '>Enviar</button></div></div>';
+      var t = ((document.getElementById('wa-draft') || {}).value || '').trim();
+      if (!t) return;
+      WA.draft = t;
+      if (c.race) {
+        c.msgs.push(['tm', c.race.text, hhmm(), c.race.u, TEAM[c.race.u].n + ':']);
+        WA.conflict = c.race; c.race = null; c.typing = null; render();
+        var th = document.querySelector('.wa-thread'); if (th) th.scrollTop = th.scrollHeight;
+        return;
+      }
+      doSend(c, t);
+    }) + '>Enviar</button></div>' +
+    '<label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#57514C;cursor:pointer"><input type="checkbox" id="wa-sign"' + (WA.sign ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:#8A3AA0"> Assinar como "' + esc(TEAM[ME].n) + ' (' + esc(TEAM[ME].r.toLowerCase()) + ')": o paciente vê quem respondeu</label></div>';
   var mid = '<div class="wa-col wa-mid">' + head + thread + composer + '</div>';
 
   var facts = '<div style="display:flex;flex-direction:column;gap:6px">' + c.facts.map(function (f) { return '<div style="display:flex;flex-direction:column"><span style="font-size:11.5px;color:#57514C">' + esc(f[0]) + '</span><span style="font-size:13.5px">' + esc(f[1]) + '</span></div>'; }).join('') + '</div>';
   var tasks = c.tasks.length ? c.tasks.map(function (t) { return '<span style="display:flex;gap:8px;font-size:13.5px"><span style="width:16px;height:16px;border:1.5px solid #76706A;border-radius:50%;flex:none;margin-top:2px"></span>' + esc(t) + '</span>'; }).join('') : '<span style="font-size:13px;color:#57514C">Nenhuma tarefa aberta</span>';
   var events = c.events.length ? c.events.map(function (e) { return '<span style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' + esc(e[1]) + '</span><span style="color:#57514C">' + esc(e[0]) + '</span></span>'; }).join('') : '<span style="font-size:13px;color:#57514C">Ainda não é paciente</span>';
   var rail = '<div class="wa-col wa-rail"><div style="display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:1px solid #C9C3BC"><b class="ttl" style="font-size:16px">' + esc(c.name) + '</b><span style="font-size:12.5px;color:#57514C">' + esc(c.phone) + '</span>' + badge(c.seg) + '</div>' +
+    railSection('Responsável', '<span style="font-size:13.5px">' + (c.owner ? esc(whoIs(c.owner)) : '<b style="color:#B54708">Ninguém ainda</b>') + '</span>' +
+      '<span style="font-size:12px;color:#57514C">Passar a conversa para:</span><span style="display:flex;gap:6px;flex-wrap:wrap">' + Object.keys(TEAM).filter(function (u) { return u !== c.owner; }).map(function (u) { return '<button type="button" class="chip" style="cursor:pointer" ' + on(function () { c.owner = u; c.typing = null; WA.conflict = null; render(); toast(u === ME ? 'A conversa agora está com você.' : TEAM[u].n + ' recebeu a conversa com uma nota interna, que o paciente não vê.'); }) + '>' + esc(u === ME ? 'Mim' : TEAM[u].n) + '</button>'; }).join('') + '</span>' +
+      (c.owner ? '<span style="font-size:12px;color:#57514C">A IA não responde sozinha enquanto a conversa tem responsável.</span>' : '')) +
     railSection('Qualificação', badge(c.stage) + facts) +
     (attOf(c.name).length ? railSection('Tentativas de contato (' + attOf(c.name).length + ')', attOf(c.name).map(function (x) { return '<span style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' + esc(x[1]) + ' · ' + esc(x[2]) + '</span><span style="color:#57514C">' + esc(x[3]) + '</span></span>'; }).join('')) : '') +
     railSection('Tarefas (' + c.tasks.length + ')', tasks) +
@@ -999,6 +1050,7 @@ document.addEventListener('click', function (e) {
   H[+el.dataset.h]();
 });
 document.addEventListener('input', function (e) { if (e.target.id === 'wa-draft') WA.draft = e.target.value; });
+document.addEventListener('change', function (e) { if (e.target.id === 'wa-sign') WA.sign = e.target.checked; });
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape' && state.stack.length) { state.stack = []; render(); return; }
   if (e.key === 'Tab' && state.stack.length) {

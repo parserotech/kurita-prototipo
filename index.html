@@ -59,6 +59,16 @@ select{font-family:inherit;font-size:14px;padding:7px 10px;border:1px solid #8B8
 .k-f b{color:#8A3AA0}
 .bar{flex:1;background:#E8E2DB;border-radius:6px;display:block}
 .bar span{display:block;border-radius:6px;height:100%}
+.bar .avg{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed #1E1A15}
+.avg-key{display:inline-block;width:0;height:14px;border-left:2px dashed #1E1A15;margin-right:8px;vertical-align:-2px}
+body.is-mobile .scroll table,body.is-mobile .scroll tbody,body.is-mobile .scroll tr,body.is-mobile .scroll td{display:block;width:100%}
+body.is-mobile .scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.is-mobile .scroll tr{border:1px solid #C9C3BC;border-radius:10px;padding:8px 12px;margin-bottom:8px;background:#fff}
+body.is-mobile .scroll td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 0;white-space:normal;text-align:right}
+body.is-mobile .scroll td::before{content:attr(data-label);color:#57514C;font-size:12.5px;text-align:left;flex-shrink:0;max-width:45%}
+body.is-mobile .scroll td:first-child{font-weight:600;font-size:15px}
+body.is-mobile .scroll td:first-child::before{display:none}
+.drawer:focus{outline:none}
 .lnk{font:inherit;font-weight:600;color:#8A3AA0;background:none;border:0;padding:4px 0;min-height:32px;text-decoration:none;text-underline-offset:3px}.lnk:hover,.lnk:focus-visible{text-decoration:underline}
 .lnk:hover{color:#7A2A90}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
@@ -247,14 +257,14 @@ function origin(n) {
     list: 'O que esses leads fecharam', hs: ['Tratamento', 'Fechados', 'Receita'], rows: o.top, actions: ['Ver leads no appCRC'] });
 }
 function simple(tag, title, sub, stats, list, hs, rows, note) { return det({ tag: tag, title: title, sub: sub, stats: stats, list: list, hs: hs, rows: rows, note: note || '' }); }
-function rework() { return simple('Retrabalho · Clinicorp', 'Retornos não previstos', '29 sessões extras em novembro', [st('Taxa de retrabalho', '9%', '#A92227'), st('Custo estimado', 'R$ 14.800', '#A92227'), st('Horas de cadeira', '≈ 49 h'), st('Custo por sessão extra', '≈ R$ 510')], 'Por dentista', ['Dentista', 'Sessões extras', 'Custo estimado'], dentRows(function (n, x) { return [n, x.extra + ' sessões', 'R$ ' + (x.extra * 510).toLocaleString('pt-BR')]; }), 'Custo = horas de cadeira ocupadas por sessões não previstas × valor médio da hora clínica. O valor da hora pode ser ajustado pela clínica.'); }
+function rework() { return simple('Retrabalho · Clinicorp', 'Sessões extras', '29 sessões além do previsto em novembro', [st('Taxa de retrabalho', '9%', '#A92227'), st('Custo estimado', 'R$ 14.800', '#A92227'), st('Horas de cadeira', '≈ 49 h'), st('Custo por sessão extra', '≈ R$ 510')], 'Por dentista', ['Dentista', 'Sessões extras', 'Custo estimado'], dentRows(function (n, x) { return [n, x.extra + ' sessões', 'R$ ' + (x.extra * 510).toLocaleString('pt-BR')]; }), 'Custo = horas de cadeira ocupadas por sessões não previstas × valor médio da hora clínica. O valor da hora pode ser ajustado pela clínica.'); }
 function byProc() { return simple('Retrabalho · Clinicorp', 'Retrabalho por procedimento', '29 sessões extras em novembro', [st('Restauração', '14 sessões', '#A92227'), st('Canal', '6 sessões'), st('Prótese', '5 sessões'), st('Outros', '4 sessões')], 'Detalhe', ['Procedimento', 'Sessões extras', 'Motivo mais comum'], [['Restauração em resina', '14', 'Ajuste / refação'], ['Canal', '6', 'Retratamento'], ['Prótese', '5', 'Ajuste'], ['Coroa / clareamento', '4', 'Recolocação']]); }
 
 var KPIS = [
   { l: 'Faturamento', v: 'R$ 186.400', n: '+8% vs. mês anterior', s: 'Clinicorp', d: function () { return simple('Financeiro · Clinicorp', 'Faturamento de novembro', 'R$ 186.400 · +8% vs. outubro', [st('Recebido', 'R$ 142.100', '#067647'), st('A receber', 'R$ 44.300'), st('Ticket médio', 'R$ 452'), st('Inadimplência', '3,1%', '#A92227')], 'Por dentista', ['Dentista', 'Faturamento', 'Consultas'], dentRows(function (n, x) { return [n, x.fat, x.cons + ' consultas']; })); } },
   { l: 'Consultas realizadas', v: '412', n: 'Faltas: 9,7%', s: 'Clinicorp', d: function () { return simple('Agenda · Clinicorp', 'Consultas de novembro', '412 realizadas', [st('Faltas', '40 (9,7%)', '#A92227'), st('Cancelamentos', '18'), st('Reagendadas', '44'), st('Confirmadas pelo WhatsApp', '86%', '#067647')], 'Por dentista', ['Dentista', 'Consultas', 'Faltas'], dentRows(function (n, x) { return [n, x.cons + ' consultas', x.faltas + ' faltas']; }), 'Dra. Carla tem a maior taxa de faltas (15%). Vale ativar o lembrete de consulta também 2 horas antes.'); } },
   { l: 'Leads novos', v: '238', n: '21% viraram tratamento', s: 'appCRC', d: function () { return simple('Leads · appCRC', 'Leads de novembro', '238 novos leads', [st('Viraram tratamento', '50 (21%)', '#067647'), st('Sem contato há +48 h', '41', '#A92227'), st('Melhor origem', 'Indicação · 38%'), st('Receita gerada', 'R$ 142.200')], 'Por origem', ['Origem', 'Leads', 'Conversão'], Object.keys(ORIG).map(function (n) { return [n, ORIG[n].leads + ' leads', ORIG[n].conv, oOpen(n)]; })); } },
-  { l: 'Retornos não previstos', v: '29', n: '9% dos tratamentos', s: 'Clinicorp', c: '#A92227', d: rework },
+  { l: 'Sessões extras (retrabalho)', v: '29', n: '9% dos tratamentos', s: 'Clinicorp', c: '#A92227', d: rework },
   { l: 'Custo estimado do retrabalho', v: 'R$ 14.800', n: '≈ 49 h de cadeira', s: 'Clinicorp', c: '#A92227', d: rework },
   { l: '1ª resposta no WhatsApp', v: '4 min', n: 'média em horário comercial', s: 'Digisac', d: function () { return simple('Atendimento · Digisac', 'Tempo de 1ª resposta', 'Média de novembro', [st('Horário comercial', '4 min', '#067647'), st('Horário de almoço', '18 min', '#B54708'), st('Fora do horário', '1 min (assistente)', '#067647'), st('Conversas no mês', '1.240')], 'Por atendente', ['Atendente', 'Tempo médio', 'Conversas'], [['Atendente 1', '3 min', '512'], ['Atendente 2', '6 min', '398'], ['Assistente Parsero', '1 min', '330']]); } }
 ];
@@ -307,7 +317,7 @@ function returnsTab() {
   var rk = [{ l: 'Sessões extras no mês', v: '29', n: 'além do previsto no plano', c: '#A92227', d: rework }, { l: 'Taxa de retrabalho', v: '9%', n: 'dos tratamentos concluídos', c: '#A92227', d: rework }, { l: 'Procedimento mais afetado', v: 'Restauração', n: '14 das 29 sessões extras', d: byProc }];
   var bars = Object.keys(DENT).map(function (n) {
     var x = DENT[n];
-    return '<button type="button" class="card flat" ' + on(dOpen(n)) + '><span style="width:120px;font-size:13px;font-weight:600;color:#8A3AA0;flex-shrink:0">' + esc(n) + '</span><span class="bar" style="height:22px"><span style="background:' + (x.rate >= 10 ? '#F04438' : '#8A3AA0') + ';width:' + Math.round(x.rate / 15 * 100) + '%"></span></span><span style="width:150px;font-size:13px;text-align:right"><strong>' + x.rate + '%</strong> · ' + x.extra + ' sessões extras</span></button>';
+    return '<button type="button" class="card flat" ' + on(dOpen(n)) + '><span style="width:120px;font-size:13px;font-weight:600;color:#8A3AA0;flex-shrink:0">' + esc(n) + '</span><span class="bar" style="height:22px;position:relative"><span style="background:' + (x.rate >= 10 ? '#F04438' : '#8A3AA0') + ';width:' + Math.round(x.rate / 15 * 100) + '%"></span><i class="avg" style="left:60%" aria-hidden="true"></i></span><span style="width:150px;font-size:13px;text-align:right"><strong>' + x.rate + '%</strong> · ' + x.extra + ' sessões extras</span></button>';
   }).join('');
   var rows = Object.keys(PAC).map(function (p) {
     var x = PAC[p], c = STATUS[x.status];
@@ -315,7 +325,7 @@ function returnsTab() {
   });
   return pageHead('Retrabalho', 'Compara as sessões previstas no plano de tratamento com as realizadas na Clinicorp. Toda sessão a mais conta como retrabalho.', kuritaTag()) +
     '<div class="grid">' + rk.map(kpiCard).join('') + '</div>' +
-    '<section class="box"><h2>Taxa de retrabalho por dentista</h2><div style="display:flex;flex-direction:column;gap:4px">' + bars + '</div></section>' +
+    '<section class="box"><h2>Taxa de retrabalho por dentista</h2><p class="sub"><span class="avg-key" aria-hidden="true"></span>Linha tracejada: média da clínica, 9%. Em vermelho, quem passa de 10%.</p><div style="display:flex;flex-direction:column;gap:4px">' + bars + '</div></section>' +
     '<section class="box"><h2>Pacientes com sessões além do previsto</h2>' + table(['Paciente', 'Procedimento', 'Dentista', 'Previstas', 'Realizadas', 'Motivo registrado', 'Status'], rows) + '</section>';
 }
 function leadsTab() {
@@ -340,7 +350,7 @@ var CONVS = [
     sugg: 'Atendemos sim, aos sábados de manhã! 😊 Para os dentes da frente, o planejamento costuma caber nesse orçamento, e a avaliação é sem compromisso. Tenho horário neste sábado, 06/12, às 9h ou às 10h30 com a Dra. Ana. Qual fica melhor pra você?' },
   { id: 'c2', name: 'Maria S.', phone: '(11) 9••••-1307', time: '14:05', unread: 1, origin: 'Paciente · Clinicorp', seg: ['Ativa', '#E4F8E7', '#195C2E'], patient: 'M. S.',
     stage: ['Convertido', '#E4F8E7', '#195C2E'], status: 'sem resposta há 27 min', statusColor: '#A92227',
-    facts: [['Tratamento', 'Restauração em resina'], ['Dentista', 'Dr. Rafael'], ['Retornos', '2 além do previsto']],
+    facts: [['Tratamento', 'Restauração em resina'], ['Dentista', 'Dr. Rafael'], ['Sessões extras', '2 além do previsto']],
     tasks: ['Avisar o Dr. Rafael sobre a sensibilidade'], events: [['21/11', 'Retorno — ajuste oclusal'], ['12/11', 'Retorno — sensibilidade'], ['04/11', 'Restauração em resina']],
     msgs: [
       ['ai', 'Oi, Maria! Como você está depois da consulta de ontem?\n\n1 — Tudo bem\n2 — Sinto um pouco de sensibilidade\n3 — Estou com dor', '09:00'],
@@ -467,7 +477,7 @@ function waInbox() {
     (attOf(c.name).length ? railSection('Tentativas de contato (' + attOf(c.name).length + ')', attOf(c.name).map(function (x) { return '<span style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' + esc(x[1]) + ' · ' + esc(x[2]) + '</span><span style="color:#57514C">' + esc(x[3]) + '</span></span>'; }).join('')) : '') +
     railSection('Tarefas (' + c.tasks.length + ')', tasks) +
     railSection('Consultas recentes · Clinicorp', events) +
-    (c.patient ? '<button type="button" class="lnk" style="align-self:flex-start" ' + on(pOpen(c.patient)) + '>Ver histórico de retornos →</button>' : '') + '</div>';
+    (c.patient ? '<button type="button" class="lnk" style="align-self:flex-start" ' + on(pOpen(c.patient)) + '>Ver sessões do tratamento →</button>' : '') + '</div>';
 
   if (MOB.on) return '<div class="wa-inbox m">' + (WA.mopen ? mid : listCol) + '</div>';
   return '<div class="wa-inbox">' + listCol + mid + rail + '</div>';
@@ -750,12 +760,12 @@ function integracoesTab() {
 var NAV = [
   { g: 'Hoje', items: [['overview', 'Painel'], ['conversas', 'Conversas'], ['tarefas', 'Tarefas'], ['agenda', 'Agenda']] },
   { g: 'Vender mais', items: [['funis', 'Funis'], ['clientes', 'Pacientes'], ['campanhas', 'Campanhas']] },
-  { g: 'Sob medida · Kurita', k: true, items: [['returns', 'Retrabalho'], ['fluxos', 'Fluxos de trabalho'], ['leads', 'Marketing e origens'], ['integ', 'Integrações']] },
-  { g: 'Meu negócio', items: [['procs', 'Procedimentos']] }
+  { g: 'Sob medida · Kurita', k: true, items: [['returns', 'Retrabalho'], ['fluxos', 'Fluxos de trabalho'], ['leads', 'Marketing e origens']] },
+  { g: 'Meu negócio', items: [['procs', 'Procedimentos'], ['integ', 'Integrações']] }
 ];
 var ICONS = { overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', conversas: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5A8.4 8.4 0 1 1 21 11.5z', tarefas: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', agenda: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', funis: 'M3 3h5v18H3zM10 3h5v12h-5zM17 3h4v8h-4z', clientes: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 .01M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', campanhas: 'M3 11l18-8v18L3 13zM7 13v6a2 2 0 0 0 4 0v-5', returns: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5', fluxos: 'M5 6a2 2 0 1 0 0 .01M19 18a2 2 0 1 0 0 .01M5 8v4a4 4 0 0 0 4 4h8', leads: 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z', integ: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', procs: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01' };
 function icon(k) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (ICONS[k] || '') + '"/></svg>'; }
-function conversasTab() { if (MOB.on && WA.mopen) return waInbox(); return pageHead('Conversas', 'Atendimento no WhatsApp com a IA da Parsero. Use "Sugerir resposta" para ver o que a IA escreveria.') + waInbox(); }
+function conversasTab() { if (MOB.on && WA.mopen) return waInbox(); return pageHead('Conversas', 'Atendimento no WhatsApp com a IA Parsero. Use "Sugerir resposta" para ver o que a IA escreveria.') + waInbox(); }
 
 var POSTS = [
   { id: 'p1', ch: 'meta-ad', title: 'Lentes de contato dental — avaliação gratuita', fmt: 'Anúncio · vídeo · clique para WhatsApp', date: '03/11', reach: 48200, act: 612, actL: 'conversas iniciadas', leads: 41, sched: 19, won: 8, rev: 39200, cost: 3850, how: 'A Meta manda o ID do anúncio na primeira mensagem do WhatsApp (anúncio de clique para WhatsApp).' },
@@ -918,7 +928,7 @@ function drawer() {
   if (!state.stack.length) return '';
   var d = state.stack[state.stack.length - 1];
   var rows = d.rows.map(function (r) { return '<tr><td>' + (r[3] ? lnk(r[0], r[3]) : esc(r[0])) + '</td><td style="white-space:normal">' + esc(r[1]) + '</td><td style="white-space:normal">' + esc(r[2]) + '</td></tr>'; });
-  return '<div class="overlay" ' + on(function () { state.stack = []; render(); }) + ' data-bg="1"><div class="drawer" role="dialog" aria-modal="true" aria-label="' + esc(d.title) + '">' +
+  return '<div class="overlay" ' + on(function () { state.stack = []; render(); }) + ' data-bg="1"><div class="drawer" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + esc(d.title) + '">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#8A3AA0">' + esc(d.tag) + '</span><span style="font-size:22px;font-weight:700">' + esc(d.title) + '</span><span style="font-size:14px;color:#57514C">' + esc(d.sub) + '</span></div>' +
     '<div style="display:flex;gap:8px;flex-shrink:0">' + (state.stack.length > 1 ? '<button type="button" class="btn" ' + on(function () { state.stack.pop(); render(); }) + '>← Voltar</button>' : '') +
     '<button type="button" class="btn" style="width:44px;padding:0;display:flex;align-items:center;justify-content:center" aria-label="Fechar" ' + on(function () { state.stack = []; render(); }) + '><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1A15" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
@@ -936,6 +946,9 @@ function backIcon() { return '<svg width="20" height="20" viewBox="0 0 24 24" fi
 function go(tab) { state.tab = tab; state.stack = []; MOB.more = false; if (tab === 'conversas') WA.mopen = false; render(); window.scrollTo(0, 0); }
 var TABBAR = [['overview', 'Painel'], ['conversas', 'Conversas'], ['agenda', 'Agenda'], ['tarefas', 'Tarefas']];
 function render() {
+  var prevLen = FOCUS.len; renderInner(); FOCUS.len = state.stack.length; afterRender(prevLen);
+}
+function renderInner() {
   H = [];
   detectMobile();
   var views = { overview: overview, conversas: conversasTab, tarefas: tarefasTab, agenda: agendaTab, funis: funisTab, clientes: clientesTab, campanhas: campanhasTab, returns: returnsTab, fluxos: fluxosTab, leads: mktTab, integ: integracoesTab, procs: procedimentosTab };
@@ -959,6 +972,16 @@ function render() {
     '<label for="periodo" style="font-size:12px;color:#57514C;margin-left:6px">Período</label><select id="periodo"><option>Novembro/2026</option><option>Outubro/2026</option><option>Últimos 90 dias</option></select></div>' +
     '<main class="content">' + body + '</main></div></div>' + drawer();
 }
+function afterRender(prevLen) {
+  document.querySelectorAll('#app table').forEach(function (t) {
+    var hs = [].map.call(t.querySelectorAll('thead th'), function (h) { return h.textContent; });
+    t.querySelectorAll('tbody tr').forEach(function (tr) { [].forEach.call(tr.children, function (td, i) { if (hs[i]) td.setAttribute('data-label', hs[i]); }); });
+  });
+  var len = state.stack.length, dr = document.querySelector('#app .drawer');
+  if (len && len !== prevLen && dr) { dr.focus(); }
+  else if (!len && prevLen && FOCUS.back != null) { var bs = document.querySelectorAll('#app button'); if (bs[FOCUS.back]) bs[FOCUS.back].focus(); FOCUS.back = null; }
+}
+var FOCUS = { len: 0, back: null };
 MQ.addEventListener ? MQ.addEventListener('change', render) : MQ.addListener(render);
 var TT;
 function toast(msg) {
@@ -972,11 +995,19 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-h]');
   if (!el) return;
   if (el.dataset.bg && e.target !== el) return;
+  if (!state.stack.length) FOCUS.back = [].indexOf.call(document.querySelectorAll('#app button'), el);
   H[+el.dataset.h]();
 });
 document.addEventListener('input', function (e) { if (e.target.id === 'wa-draft') WA.draft = e.target.value; });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape' && state.stack.length) { state.stack = []; render(); }
+  if (e.key === 'Escape' && state.stack.length) { state.stack = []; render(); return; }
+  if (e.key === 'Tab' && state.stack.length) {
+    var dr = document.querySelector('#app .drawer'); if (!dr) return;
+    var f = dr.querySelectorAll('button,select,input,textarea,a[href]'); if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === dr)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
 });
 render();
 </script>

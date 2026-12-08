@@ -508,7 +508,7 @@ function waInbox() {
       WA.draft = t;
       if (c.race) {
         c.msgs.push(['tm', c.race.text, hhmm(), c.race.u, TEAM[c.race.u].n + ':']);
-        WA.conflict = c.race; c.race = null; c.typing = null; render();
+        WA.conflict = c.race; c.status = 'respondida por ' + TEAM[c.race.u].n; c.statusColor = '#195C2E'; c.time = 'agora'; c.race = null; c.typing = null; render();
         var th = document.querySelector('.wa-thread'); if (th) th.scrollTop = th.scrollHeight;
         return;
       }
